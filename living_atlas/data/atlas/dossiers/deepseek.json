@@ -1,0 +1,32 @@
+{
+ "provider": "DeepSeek",
+ "org": "org:deepseek",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "the privacy policy names no cloud or hosting provider"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the policy refers to unnamed service providers and group entities"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the policy states where data is stored (the People's Republic of China) but not where the controlling company is incorporated"
+  }
+ },
+ "unresolved": [
+  "Which entity owns Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+  "Where model API traffic is processed for customers outside China."
+ ]
+}

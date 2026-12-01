@@ -1,0 +1,22 @@
+source: https://huggingface.co/privacy
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Legal entity and address**
+- Entity: "Hugging Face, Inc. (the “Company”)". The policy does not state its place of incorporation.
+- EU establishment: "Hugging Face, SAS, a French société par actions simplifiée à associé unique registered in the Paris Trade and Companies Register"
+- EU headquarters: "whose headquarters are located on 9 rue des Colonnes, 75002 Paris, France."
+
+**Last updated date**
+- The page has no "last updated" date. The closest is "Effective Date: March 28, 2023".
+
+**Data processing and transfer location**
+- "The Company and its servers are located in the United States."
+- "Personal Information collected by the Services may be stored and processed in the United States or any other country"
+
+**Named service providers**
+- "Amazon Web Services, Inc. | Hosting/Infrastructure | United States"
+- "AWS SES | Emails | United States"
+- "Google Cloud Platform | Hosting/Infrastructure | United States/EMEA"
+- "OVHCloud | Hosting/Infrastructure | France"

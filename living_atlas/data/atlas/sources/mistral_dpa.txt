@@ -1,0 +1,10 @@
+source: https://legal.mistral.ai/terms/data-processing-addendum
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Legal entity:** "Mistral AI, a French limited joint-stock corporation, incorporated in Paris, under number 952 418 325" (Exhibit 1, List of Parties).
+
+**Effective date:** The page states "Effective: July 27, 2026." It does not list a separate last-updated date.
+
+**Sub-processors:** The page does not include a sub-processor list or entity names or locations. The list is held externally. Exhibit 1 says "The list of subprocessors is available here," linking to https://trust.mistral.ai/subprocessors. Section 7.1 also says Mistral AI keeps an up-to-date list on its website, including in the Trust Center.

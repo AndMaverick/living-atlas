@@ -1,0 +1,32 @@
+{
+ "provider": "Groq",
+ "org": "org:groq-inc",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "the sub-processor list is held at trust.groq.com, which the fetch tool cannot read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "as for infrastructure"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the customer data processing addendum, effective 2025-10-15, does not name the Groq party"
+  }
+ },
+ "unresolved": [
+  "Which Groq entity contracts with customers.",
+  "Groq's sub-processor list."
+ ]
+}

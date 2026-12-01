@@ -1,0 +1,28 @@
+{
+ "provider": "Qdrant",
+ "org": "org:qdrant-solutions",
+ "category": "vector",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "the approved sub-processor list is held at a trust center the fetch tool cannot read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "as for infrastructure"
+  }
+ },
+ "unresolved": [
+  "Qdrant's sub-processor list.",
+  "The commercial register entry for Qdrant Solutions GmbH."
+ ]
+}

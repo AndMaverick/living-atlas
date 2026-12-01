@@ -1,0 +1,23 @@
+{
+ "provider": "Vercel",
+ "org": "org:vercel-inc",
+ "category": "cloud",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the full sub-processor list is held at security.vercel.com, which the fetch tool cannot read"
+  }
+ },
+ "unresolved": [
+  "Vercel's sub-processor list at security.vercel.com."
+ ]
+}

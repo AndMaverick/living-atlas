@@ -1,0 +1,24 @@
+{
+ "provider": "Adyen",
+ "org": "org:adyen-nv",
+ "category": "payments",
+ "researched": "2026-12-01",
+ "relationships": {
+  "governance": {
+   "state": "gap",
+   "reason": "the register records a shareholding, not who controls the board"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "no hosting or sub-processor list has been read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "as for infrastructure"
+  }
+ },
+ "unresolved": [
+  "Only one substantial holder (T. Rowe Price Group, Inc., 4.81%) has been read; other holders on the register are not yet recorded.",
+  "Adyen's own annual report and sub-processor list."
+ ]
+}

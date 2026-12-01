@@ -1,0 +1,28 @@
+{
+ "provider": "Hugging Face",
+ "org": "org:hugging-face-inc",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the privacy policy lists hosting and email providers only"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the policy does not state where Hugging Face, Inc. is incorporated; only the French establishment is documented"
+  }
+ },
+ "unresolved": [
+  "The privacy policy is dated 2023-03-28 and may no longer describe current hosting.",
+  "Where Hugging Face, Inc. is incorporated."
+ ]
+}

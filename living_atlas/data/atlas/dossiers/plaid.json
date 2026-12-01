@@ -1,0 +1,27 @@
+{
+ "provider": "Plaid",
+ "org": "org:plaid-inc",
+ "category": "payments",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the policy names Google reCAPTCHA but no full sub-processor list was read"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the policy names Plaid Inc., Plaid Financial Ltd. and Plaid, B.V. but not where Plaid Inc. is incorporated"
+  }
+ },
+ "unresolved": [
+  "Plaid's sub-processor list."
+ ]
+}

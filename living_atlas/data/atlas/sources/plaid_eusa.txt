@@ -1,0 +1,10 @@
+source: https://plaid.com/legal/end-user-services-agreement/
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- **Legal entities:** The policy states: "This Policy applies to Plaid Inc., Plaid Financial Ltd., and Plaid, B.V." The page does not state any state of incorporation for these entities.
+- **Address:** For users outside the EEA or UK, the page lists: "San Francisco, California 94120-7775" (with "PO Box 7775 #35278" above it).
+- **Effective date:** "Effective Date: December 8, 2025"
+- **Named cloud provider:** Amazon Web Services, cited as "store data in AWS regions located in the United States."
+- **Named service provider:** Google, for reCAPTCHA: "we typically use Google’s reCAPTCHA service to help detect fraud and abuse."

@@ -1,0 +1,31 @@
+{
+ "provider": "Moonshot AI",
+ "org": "org:moonshot-ai",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "the Kimi policy mentions hosting and cloud providers without naming them"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the policy names Stripe, Apple Pay, Google Pay and Google Analytics for the Kimi service; the link between that service operator and Moonshot AI is not stated on the page"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the policy does not state where data is stored or where the operator is incorporated"
+  }
+ },
+ "unresolved": [
+  "The Kimi privacy policy dated 2026-11-25 says NOVASCENT PRIVATE LIMITED operates Kimi's services. Whether and how that company relates to Moonshot AI is not stated."
+ ]
+}

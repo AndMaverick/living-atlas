@@ -1,0 +1,8 @@
+source: https://cloud.qdrant.io/dpa
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- **Legal entity and address:** "Qdrant Solutions GmbH, Chausseestraße 86, 10115 Berlin, Germany"
+- **Document date:** No date appears in the content.
+- **Sub-processors:** No sub-processor names or locations are listed. Annex 2 states that "The current list of approved Sub-processors is published at" https://qdrant.to/trust-center

@@ -1,0 +1,9 @@
+source: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- **Data controller:** "The Services are provided and controlled by Hangzhou DeepSeek Artificial Intelligence Co., Ltd."
+- **Last updated:** "Last Update: Feb 10, 2026"
+- **Data storage location:** "we directly collect, process and store your Personal Data in People's Republic of China."
+- **Service providers and business partners:** The policy does not name any specific service providers. It refers generally to "service providers that help us provide, support, and develop the Services," and its example list is missing from the text. It also mentions unnamed entities within the corporate group. The only named organization is the privacy representative: "appointed Prighter Group" for EU and UK data subject requests.

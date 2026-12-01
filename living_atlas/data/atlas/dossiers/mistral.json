@@ -1,0 +1,28 @@
+{
+ "provider": "Mistral AI",
+ "org": "org:mistral-ai",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "sub-processors are listed on a trust site the fetch tool cannot read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "as for infrastructure"
+  }
+ },
+ "unresolved": [
+  "Mistral's sub-processor list at its trust center.",
+  "Which cloud providers host the API, and in which regions."
+ ]
+}

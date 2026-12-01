@@ -25,7 +25,7 @@ from living_atlas.store import Atlas  # noqa: E402
 
 SRC = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources")
 OUT = os.path.join(ROOT, "living_atlas", "data", "atlas", "claims.jsonl")
-RECORDED_AT = "2026-12-01T07:15:11Z"
+RECORDED_AT = "2026-12-01T07:18:42Z"
 TODAY = date(2026, 12, 1)  # the date freshness is measured from, fixed so the build is repeatable
 
 # Each entry: subject, predicate, object, valid_from, attrs, support=[(extract, [quotes])]
@@ -414,6 +414,59 @@ CLAIMS += [
          attrs={"state": "Cayman Islands", "basis": "the annual report states that the company is incorporated in the Cayman Islands and calls it a Cayman Islands holding company; the fetch summary did not show a cover page jurisdiction line",
                 "specificity": 0.9, "spec_note": "read from the introduction and Item 3, not the cover page"},
          support=[("alibaba_20f", ['a company incorporated in the Cayman Islands with limited liability on June 28, 1999', 'Alibaba Group Holding Limited is a Cayman Islands holding company'])]),
+]
+
+
+CLAIMS += [
+    # DeepSeek: where the company says it stores data
+    dict(s="org:deepseek", p="operates", o="region:cn", vf="2026-02-10",
+         attrs={"named_as": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.", "basis": "the privacy policy says the service collects, processes and stores personal data in the People's Republic of China"},
+         support=[("deepseek_privacy", ["The Services are provided and controlled by Hangzhou DeepSeek Artificial Intelligence Co., Ltd.", "we directly collect, process and store your Personal Data in People's Republic of China."])]),
+    dict(s="region:cn", p="sits_in", o="jur:CN", vf="2026-02-10", attrs={"basis": "the region is named in the same policy sentence"},
+         support=[("deepseek_privacy", ["People's Republic of China"])]),
+    # Mistral
+    dict(s="org:mistral-ai", p="domiciled_in", o="jur:FR", vf="2026-07-27",
+         attrs={"state": "France (Paris)", "basis": "the data processing addendum names Mistral AI as a French limited joint-stock corporation incorporated in Paris, registration 952 418 325"},
+         support=[("mistral_dpa", ["Mistral AI, a French limited joint-stock corporation, incorporated in Paris, under number 952 418 325"])]),
+    # Hugging Face
+    dict(s="org:hugging-face-sas", p="domiciled_in", o="jur:FR", vf="2023-03-28",
+         attrs={"state": "France (Paris)", "basis": "the privacy policy names Hugging Face, SAS as registered in the Paris Trade and Companies Register",
+                "specificity": 0.85, "spec_note": "an EU establishment; the policy does not state where Hugging Face, Inc. is incorporated"},
+         support=[("huggingface_privacy", ["registered in the Paris Trade and Companies Register"])]),
+    _runs_on("org:hugging-face-inc", AWS, "huggingface_privacy", ["Amazon Web Services, Inc. | Hosting/Infrastructure | United States"], "2023-03-28", "US", 0.85,
+             "from a privacy policy effective March 2023", named_as="Amazon Web Services, Inc."),
+    _runs_on("org:hugging-face-inc", GOOG, "huggingface_privacy", ["Google Cloud Platform | Hosting/Infrastructure | United States/EMEA"], "2023-03-28", "US", 0.85,
+             "from a privacy policy effective March 2023; EMEA is not a country", named_as="Google Cloud Platform", coverage="partial",
+             alias_basis="Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors"),
+    _runs_on("org:hugging-face-inc", "org:ovhcloud", "huggingface_privacy", ["OVHCloud | Hosting/Infrastructure | France"], "2023-03-28", "FR", 0.85,
+             "from a privacy policy effective March 2023", named_as="OVHCloud"),
+    # Vercel
+    dict(s="org:vercel-inc", p="domiciled_in", o="jur:US", vf="2026-03-17",
+         attrs={"state": "Delaware", "basis": "the data processing addendum names Vercel Inc. as a Delaware corporation"},
+         support=[("vercel_dpa", ["Vercel Inc., a Delaware corporation."])]),
+    _runs_on("org:vercel-inc", AWS, "vercel_dpa", ["Amazon Web Services (AWS):** Operates the Services and hosts Customer Data and backups"], "2026-03-17", "", 0.85,
+             "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations", named_as="Amazon Web Services (AWS)", coverage="partial"),
+    _runs_on("org:vercel-inc", MSFT, "vercel_dpa", ["Microsoft Azure:** Hosts the Services and backups"], "2026-03-17", "", 0.85,
+             "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations", named_as="Microsoft Azure", coverage="partial"),
+    _runs_on("org:vercel-inc", GOOG, "vercel_dpa", ["Google Cloud Platform (GCP):** Hosts the Services and backups"], "2026-03-17", "", 0.85,
+             "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations", named_as="Google Cloud Platform (GCP)", coverage="partial",
+             alias_basis="Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors"),
+    # Qdrant
+    dict(s="org:qdrant-solutions", p="domiciled_in", o="jur:DE", vf="2026-12-01",
+         attrs={"state": "Germany (Berlin)", "basis": "the data processing agreement names Qdrant Solutions GmbH with a Berlin address; the commercial register entry was not read",
+                "specificity": 0.8, "spec_note": "company form and address, not a register entry; the page carries no date"},
+         support=[("qdrant_dpa", ["Qdrant Solutions GmbH, Chausseestraße 86, 10115 Berlin, Germany"])]),
+    # Plaid
+    _runs_on("org:plaid-inc", AWS, "plaid_eusa", ["store data in AWS regions located in the United States"], "2025-12-08", "US", 0.9,
+             "stated in a privacy policy, not a sub-processor list", named_as="Amazon Web Services"),
+    # Adyen
+    dict(s="org:adyen-nv", p="domiciled_in", o="jur:NL", vf="2026-02-12",
+         attrs={"state": "Netherlands (Amsterdam)", "basis": "the Dutch regulator's register shows Adyen N.V. with place of residence Amsterdam",
+                "specificity": 0.85, "spec_note": "the register field is place of residence; incorporation is not stated on it"},
+         support=[("afm_adyen", ["Issuing institution Adyen N.V.", "Place of residence Amsterdam"])]),
+    dict(s="org:t-rowe-price-group-inc", p="owns", o="org:adyen-nv", vf="2026-02-12",
+         attrs={"share": 0.0481, "voting": 0.0463, "basis": "substantial holding notification to the Dutch regulator; date is the transaction date"},
+         support=[("afm_adyen", ["Person obliged to notify T. Rowe Price Group, Inc.", "Total holding4,81 %", "Date of transaction 12 feb 2026"])]),
 ]
 
 

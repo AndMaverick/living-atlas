@@ -1,0 +1,10 @@
+source: https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=188265
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- **Issuer and location:** "Issuing institution Adyen N.V." with "Place of residence Amsterdam"
+- **Notifying party:** "Person obliged to notify T. Rowe Price Group, Inc."
+- **Capital interest:** 4,81%, shown as "Total holding4,81 %" under the capital interest table.
+- **Voting rights:** 4,63%, shown as "Total holding4,63 %" under the voting rights table.
+- **Date of transaction:** "Date of transaction 12 feb 2026"

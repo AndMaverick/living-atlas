@@ -389,5 +389,76 @@
   "sha256": "6265efbac3be959ceaa02982d1ed072a2532a2102dd97c727f67410f1a9f3e36",
   "tier": "regulatory_filing",
   "origin": "alibaba:fy2026-annual-report"
+ },
+ "deepseek_privacy.txt": {
+  "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "f3725ec245b56e62620cdc5e5d354f374486a33afbc88a2aab70fa7b17129a53",
+  "tier": "official_documentation",
+  "origin": "deepseek:privacy-policy",
+  "published": "2026-02-10"
+ },
+ "kimi_privacy.txt": {
+  "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "4197c04c5d2e05e207956a081285619047b700cbf49fa7bb2b25e663762644f2",
+  "tier": "official_documentation",
+  "origin": "kimi:privacy-policy",
+  "published": "2026-11-25"
+ },
+ "huggingface_privacy.txt": {
+  "url": "https://huggingface.co/privacy",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+  "tier": "official_documentation",
+  "origin": "huggingface:privacy-policy",
+  "published": "2023-03-28"
+ },
+ "mistral_dpa.txt": {
+  "url": "https://legal.mistral.ai/terms/data-processing-addendum",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "83bec4495292cf1560c5259e98d2c96e889795a5eb1012b603295cf5b929df88",
+  "tier": "contractual_disclosure",
+  "origin": "mistral:dpa",
+  "published": "2026-07-27"
+ },
+ "vercel_dpa.txt": {
+  "url": "https://vercel.com/legal/dpa",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+  "tier": "contractual_disclosure",
+  "origin": "vercel:dpa",
+  "published": "2026-03-17"
+ },
+ "qdrant_dpa.txt": {
+  "url": "https://cloud.qdrant.io/dpa",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "686326dbcf0ea71c493ae902870603814cfa89af4a344a094ccd0856e3d109a6",
+  "tier": "contractual_disclosure",
+  "origin": "qdrant:dpa"
+ },
+ "plaid_eusa.txt": {
+  "url": "https://plaid.com/legal/end-user-services-agreement/",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "b989ba4047188adaf072a2c2ba83aad55089f50a5bff9c1211d52f49c15f64b9",
+  "tier": "official_documentation",
+  "origin": "plaid:legal-policy",
+  "published": "2025-12-08"
+ },
+ "afm_adyen.txt": {
+  "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=188265",
+  "retrieved_at": "2026-12-01T07:18:02Z",
+  "hash_of": "extract",
+  "sha256": "cc2eee5876a034280e5cc95a66c19e3eb04f75798692dd6c8ae6cfdea3e6b3f8",
+  "tier": "corporate_registry",
+  "origin": "afm:substantial-holdings-adyen",
+  "published": "2026-02-12"
  }
 }

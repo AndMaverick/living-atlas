@@ -1,0 +1,17 @@
+source: https://platform.kimi.ai/docs/agreement/userprivacy
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Controller:** "NOVASCENT PRIVATE LIMITED operates Kimi's services" (no registered address is given in the policy. The only address is for the EU GDPR representative, EDPO, in Dublin.)
+
+**Last updated:** "Last Updated: November 25, 2026"
+
+**Where data is stored or processed:** "Your information may be transferred to and stored on servers located outside of your country of residence." The policy does not name any specific country.
+
+**Named providers:**
+- **Payment processors:** "Stripe, Apple Pay, or Google Pay"
+- **Analytics:** "Google Analytics"
+- **GDPR representative:** "European Data Protection Office (EDPO) (Irish Representative Office)"
+
+The policy mentions "Hosting and cloud infrastructure providers" but does not name any cloud provider.

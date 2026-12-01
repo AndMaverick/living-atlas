@@ -1,0 +1,18 @@
+source: https://vercel.com/legal/dpa
+retrieved_at: 2026-12-01T07:18:02Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**The sub-processor list is not in this page content.** It is held elsewhere:
+
+- **Location:** Section 7.2 says the list "is available at https://security.vercel.com" and may be updated from time to time. Schedule 3 and Table 3 (Annex III) point to the same URL.
+- **Document date:** "Last Updated March 17, 2026"; "Effective Date March 31, 2026."
+- **Vercel party:** "Vercel Inc., a Delaware corporation."
+
+**Infrastructure providers named in the page (not a formal sub-processor list):**
+
+The page does not designate these as sub-processors, and it gives no per-provider locations.
+
+- **Amazon Web Services (AWS):** Operates the Services and hosts Customer Data and backups. Also provides AWS KMS for encryption. Location is described only as "fault-independent AWS availability zones in geographic regions."
+- **Microsoft Azure:** Hosts the Services and backups. No specific location is given.
+- **Google Cloud Platform (GCP):** Hosts the Services and backups. No specific location is given.
