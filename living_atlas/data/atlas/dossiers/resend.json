@@ -1,0 +1,27 @@
+{
+ "provider": "Resend",
+ "org": "org:resend",
+ "category": "comms",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list beyond infrastructure rows has not been read"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the page names no Resend legal entity"
+  }
+ },
+ "unresolved": [
+  "Legal entity behind Resend."
+ ]
+}

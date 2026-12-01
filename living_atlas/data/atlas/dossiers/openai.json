@@ -1,0 +1,18 @@
+{
+ "provider": "OpenAI",
+ "org": "org:openai-group-pbc",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the company's page says public benefit corporation and names no state; a registry or filing is needed"
+  }
+ },
+ "unresolved": [
+  "Which OpenAI legal entity does the sub-processor list cover?",
+  "State of incorporation of OpenAI Group PBC and the OpenAI Foundation.",
+  "Whether the 27% Microsoft stake is as converted or fully diluted.",
+  "Who owned and governed the OpenAI for profit entity before 2025-10-28; earlier structure is not recorded."
+ ]
+}

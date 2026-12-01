@@ -1,0 +1,15 @@
+source: https://pinecone.io/dpa
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote the Pinecone legal entity, how sub-processors are listed and any cloud providers named.
+---
+**Legal entity and location**
+- "Pinecone Systems, Inc., a Delaware (USA) corporation"
+- "1375 Broadway, 11th Fl, New York, NY 10018" (listed as the Data Importer's address in Schedule 1)
+
+**Sub-processor listing**
+- "The Subprocessor List includes, or links to, a mechanism to subscribe for notifications of new Subprocessors"
+- The list is published at https://www.pinecone.io/legal/subprocessors/.
+
+**Cloud infrastructure providers**
+- The document does not name any specific cloud providers. It refers generically to "Cloud Providers": "Cloud Designation does not preclude Pinecone from using other Cloud Providers"

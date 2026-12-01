@@ -1,0 +1,14 @@
+source: https://datadoghq.com/ja/legal/subprocessors
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote infrastructure or hosting sub-processors with purpose and location, the last updated date and the legal entity named. Exact words only inside quotation marks.
+---
+**Cloud infrastructure or hosting subprocessors:**
+
+- "Amazon Web Services, Inc." (purpose: "Infrastructure services"; location: United States, Australia, Italy, Japan, and United Kingdom)
+- "Google LLC" (purpose: "Infrastructure services"; location: United States and Germany)
+- "Microsoft Corporation (Azure)" (purpose: "Infrastructure services"; location: United States)
+
+**Last updated:** "11月 20, 2026"
+
+**Datadog legal entity:** The page doesn't name a single Datadog legal entity as the party responsible for the list. It has a "Datadog Affiliates" section that lists entities such as Datadog Japan G.K., but it doesn't identify one as the contracting entity.

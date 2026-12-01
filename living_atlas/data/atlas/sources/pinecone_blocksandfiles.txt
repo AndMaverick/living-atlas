@@ -1,0 +1,10 @@
+source: https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote which cloud providers Pinecone runs on or supports, the article date and anything on ownership.
+---
+**Cloud providers:** The article says Pinecone has "released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds" (AWS, Azure, and Google Cloud).
+
+**Article date:** "Published thu 24 Sep 2026 // 12:12 UTC" (September 24, 2026).
+
+**Ownership or funding:** The article says nothing about Pinecone's ownership or funding.

@@ -1,0 +1,28 @@
+{
+ "provider": "New Relic",
+ "org": "org:new-relic-inc",
+ "category": "observability",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "the company is named only in a copyright line; ownership not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list beyond infrastructure rows has not been read"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "incorporation not yet sourced"
+  }
+ },
+ "unresolved": [
+  "The sub-processor page shows no date.",
+  "Whether New Relic is still independently owned."
+ ]
+}

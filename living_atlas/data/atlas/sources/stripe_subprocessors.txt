@@ -1,0 +1,18 @@
+source: https://stripe.com/en-be/legal/service-providers
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote infrastructure or hosting sub-processors with purpose and location, the last updated date and the legal entity named. Exact words only inside quotation marks.
+---
+**Cloud infrastructure/hosting sub-processors:**
+
+- "Amazon Web Services, Inc." | "Cloud service provider" | "United States"
+- "Amazon Internet Services Private Limited" | "Cloud service provider" | "India"
+- "Microsoft Corporation (Microsoft Azure)" | "Cloud Service Provider" | "United States"
+- "Snowflake, Inc." | "Cloud Service Provider" | "United States"
+- Data Pipeline section: "Cloud service provider for Stripe Data Pipeline" for Amazon Web Services, Inc., "Databricks, Inc.", "Google LLC", "Microsoft Corporation", and "Snowflake Inc." | "United States"
+
+**Total number of sub-processors:** The page does not state a total.
+
+**Last updated:** "Last updated: September 27, 2026"
+
+**Stripe legal entity named:** "© 2026 Stripe, LLC"

@@ -1,0 +1,16 @@
+source: https://newrelic.com/sub-processors
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote infrastructure or hosting sub-processors with purpose and location, the last updated date and the legal entity named. Exact words only inside quotation marks.
+---
+**Infrastructure and hosting sub-processors:**
+
+- **Amazon Web Services (AWS):** Purpose is "Infrastructure, Cloud service provider, including AI services for intelligence features." Location is "Multiple worldwide."
+- **Microsoft Azure:** Purpose is "Infrastructure, Cloud service provider, including AI services for intelligence features." Location is "Multiple Worldwide."
+- **Google:** Purpose is "Infrastructure; Cloud service provider; including AI services for intelligence features." Locations are listed at "https://cloud.google.com/terms/subprocessors."
+- **CloudFlare (traffic routing and security):** Purpose is "Traffic routing, TLS Termination and security services." Location is "Global - See."
+- **Fastly (traffic routing):** Purpose is "Traffic routing & TLS Termination." Location is "Global - See."
+
+**Date:** The page does not list an effective or last-updated date. The only date reference is the copyright line, "©2008-26 New Relic, Inc. All rights reserved."
+
+**New Relic legal entity:** "New Relic, Inc."

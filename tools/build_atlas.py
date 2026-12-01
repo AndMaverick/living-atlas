@@ -25,7 +25,7 @@ from living_atlas.store import Atlas  # noqa: E402
 
 SRC = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources")
 OUT = os.path.join(ROOT, "living_atlas", "data", "atlas", "claims.jsonl")
-RECORDED_AT = "2026-12-01T06:56:00Z"
+RECORDED_AT = "2026-12-01T07:03:00Z"
 TODAY = date(2026, 12, 1)  # the date freshness is measured from, fixed so the build is repeatable
 
 # Each entry: subject, predicate, object, valid_from, attrs, support=[(extract, [quotes])]
@@ -156,6 +156,98 @@ CLAIMS = [
          attrs={"specificity": 0.9, "spec_note": "the summary of the table may be partial", "purpose": "Content delivery network and web hosting", "jurs": "US", "named_as": "Cloudflare, Ltd.",
                 "entity_note": "the list is headed OpenAI; the operating entity is not named"},
          support=[("openai_processors", ['"Cloudflare, Ltd."', '"Content delivery network provider"', '"Web Hosting"'])]),
+]
+
+
+def _runs_on(subject, host, extract, quotes, vf, jurs="", spec=1.0, note="", **extra):
+    attrs = {"coverage": "stated"}
+    if jurs:
+        attrs["jurs"] = jurs
+    if spec < 1.0:
+        attrs["specificity"], attrs["spec_note"] = spec, note
+    attrs.update(extra)
+    return dict(s=subject, p="runs_on", o=host, vf=vf, attrs=attrs, support=[(extract, quotes)])
+
+
+def _domicile(subject, extract, quotes, vf, state="Delaware", **extra):
+    attrs = {"state": state, "basis": "cover page of the annual report"}
+    attrs.update(extra)
+    return dict(s=subject, p="domiciled_in", o="jur:US", vf=vf, attrs=attrs, support=[(extract, quotes)])
+
+
+AWS, MSFT, GOOG, CF = "org:amazon-web-services-inc", "org:microsoft-corp", "org:google-llc", "org:cloudflare-inc"
+CLAIMS += [
+    # Domicile from annual report cover pages
+    _domicile("org:snowflake-inc", "snowflake_10k", ['"SNOWFLAKE INC."', '"Delaware"', '"For the fiscal year ended January 31, 2025"'], "2025-01-31",
+              basis="cover page of the annual report, read from a copy on the company's investor site"),
+    _domicile("org:mongodb-inc", "mongodb_10k", ['"MONGODB, INC."', '"Delaware"', '"For the fiscal year ended January 31, 2026"'], "2026-01-31"),
+    _domicile("org:datadog-inc", "datadog_10k", ['"Datadog, Inc."', '"Delaware"', '"For the fiscal year ended December 31, 2020"'], "2020-12-31"),
+    _domicile("org:okta-inc", "okta_10k", ['"Okta, Inc."', '"Delaware"', '"For the fiscal year ended January 31, 2021"'], "2021-01-31"),
+    dict(s="org:pinecone-systems-inc", p="domiciled_in", o="jur:US", vf="2026-12-01",
+         attrs={"state": "Delaware", "basis": "stated in the data processing addendum", "date_basis": "first observed, the page shows no date"},
+         support=[("pinecone_dpa", ['"Pinecone Systems, Inc., a Delaware (USA) corporation"'])]),
+    # Stripe
+    _runs_on("org:stripe", AWS, "stripe_subprocessors", ['"Amazon Web Services, Inc."', '"Cloud service provider"', '"United States"'], "2026-09-27", "US",
+             0.9, "the operating entity is named only as Stripe, LLC in the page footer", entity_note="the list names Stripe, LLC only in its footer"),
+    _runs_on("org:stripe", "org:amazon-internet-services-private-limited", "stripe_subprocessors", ['"Amazon Internet Services Private Limited"', '"India"'], "2026-09-27", "IN",
+             0.9, "the operating entity is named only as Stripe, LLC in the page footer"),
+    _runs_on("org:stripe", MSFT, "stripe_subprocessors", ['"Microsoft Corporation (Microsoft Azure)"', '"Cloud Service Provider"'], "2026-09-27", "US",
+             0.9, "the operating entity is named only as Stripe, LLC in the page footer"),
+    _runs_on("org:stripe", "org:snowflake-inc", "stripe_subprocessors", ['"Snowflake, Inc."', '"Cloud Service Provider"'], "2026-09-27", "US",
+             0.9, "the operating entity is named only as Stripe, LLC in the page footer"),
+    _runs_on("org:stripe", "org:databricks-inc", "stripe_subprocessors", ['"Databricks, Inc."', '"Cloud service provider for Stripe Data Pipeline"'], "2026-09-27", "US",
+             0.9, "the operating entity is named only as Stripe, LLC in the page footer", scope="Stripe Data Pipeline only"),
+    _runs_on("org:stripe", GOOG, "stripe_subprocessors", ['"Google LLC"', '"Cloud service provider for Stripe Data Pipeline"'], "2026-09-27", "US",
+             0.9, "the operating entity is named only as Stripe, LLC in the page footer", scope="Stripe Data Pipeline only"),
+    # Datadog
+    _runs_on("org:datadog-inc", AWS, "datadog_subprocessors", ['"Amazon Web Services, Inc."', '"Infrastructure services"', 'Australia', 'United Kingdom'], "2026-11-20", "US,AU,IT,JP,GB",
+             0.9, "the list names no single contracting entity"),
+    _runs_on("org:datadog-inc", GOOG, "datadog_subprocessors", ['"Google LLC"', '"Infrastructure services"', 'Germany'], "2026-11-20", "US,DE",
+             0.9, "the list names no single contracting entity"),
+    _runs_on("org:datadog-inc", MSFT, "datadog_subprocessors", ['"Microsoft Corporation (Azure)"', '"Infrastructure services"'], "2026-11-20", "US",
+             0.9, "the list names no single contracting entity"),
+    # Okta and Auth0
+    _runs_on("org:okta-inc", AWS, "okta_subprocessors", ['Amazon Web Services, Inc.', 'hosting and cloud infrastructure', '"Standard Service – USA"'], "2026-05-01", "US,CA,IN,DE,IE,AU,JP",
+             0.9, "the page is dated May 2026 with no day", date_basis="page says Effective Date May 2026"),
+    _runs_on("org:okta-inc", GOOG, "okta_subprocessors", ['Google, Inc.', 'Okta Identity Governance and Privileged Access'], "2026-05-01", "US,CA,IN,DE,BE,AU,JP",
+             0.85, "named Google, Inc. on the page, and for two products only", scope="Okta Identity Governance and Privileged Access"),
+    _runs_on("org:okta-inc", "org:mongodb-inc", "okta_subprocessors", ['MongoDB, Inc.', 'Privileged Access'], "2026-05-01", "US,DE,BE,NL",
+             0.9, "the page is dated May 2026 with no day", scope="Privileged Access"),
+    _runs_on("org:auth0-llc", AWS, "okta_subprocessors", ['"Public Cloud: USA, Canada, United Kingdom, European Union, Japan, Australia."', 'Auth0, LLC'], "2026-05-01", "US,CA,GB,EU,JP,AU",
+             0.85, "Auth0 is named as an affiliate on a list headed Okta"),
+    _runs_on("org:auth0-llc", MSFT, "okta_subprocessors", ['"a regional failover component is hosted on Microsoft Azure"'], "2026-05-01", "CA,JP,AU",
+             0.85, "named Microsoft, Inc. on the page, and for failover only", scope="regional failover"),
+    _runs_on("org:auth0-llc", CF, "okta_subprocessors", ['Cloudflare, Inc.', '"Global."', 'not core hosting'], "2026-05-01", "",
+             0.85, "listed for content delivery and DDoS protection, not core hosting", scope="content delivery and DDoS protection"),
+    # Supabase
+    *[_runs_on("org:supabase-inc", host, "supabase_subprocessors", [q], "2026-06-01", "", 0.9,
+               "a newer list dated 2026-10-12 exists on the company's site and was not read; this list shows no locations")
+      for host, q in [(AWS, '"Amazon Web Services, Inc Provision of hosting services"'), (CF, '"Cloudflare, Inc Provision of hosting services"'),
+                      (GOOG, '"Google, LLC Provision of hosting services"'), ("org:fly-io-inc", '"Fly.io, Inc Provision of hosting services"'),
+                      ("org:vercel-inc", '"Vercel, Inc Provision of hosting services"'), ("org:upstash-inc", '"Upstash, Inc Provision of serverless data hosting services"')]],
+    # Resend
+    *[_runs_on("org:resend", host, "resend_subprocessors", [q], "2026-11-05", "US", 0.9, "the page does not name the Resend legal entity")
+      for host, q in [(AWS, '"Amazon Web Services, Inc. (USA): Third party hosting and sending provider"'), ("org:vercel-inc", '"Vercel Inc. (USA): Server hosting"'),
+                      ("org:planetscale-inc", '"PlanetScale, Inc. (USA): Database hosting"'), ("org:datadog-inc", '"Datadog, Inc. (USA): Infrastructure monitoring"'),
+                      (CF, '"Cloudflare, Inc. (USA): Web application firewall"')]],
+    # New Relic
+    *[_runs_on("org:new-relic-inc", host, "newrelic_subprocessors", qs, "2026-12-01", "", 0.9,
+               "named by short name or product; the entity appears only in the copyright line; the page shows no date", date_basis="first observed, the page shows no date", named_as=named)
+      for host, qs, named in [(AWS, ['Amazon Web Services (AWS)', '"Multiple worldwide."'], "Amazon Web Services (AWS)"),
+                              (MSFT, ['Microsoft Azure', '"Multiple Worldwide."'], "Microsoft Azure"),
+                              (GOOG, ['Purpose is "Infrastructure; Cloud service provider; including AI services for intelligence features."'], "Google"),
+                              (CF, ['CloudFlare (traffic routing and security)'], "CloudFlare"),
+                              ("org:fastly-inc", ['Fastly (traffic routing)'], "Fastly")]],
+    # Pinecone
+    *[_runs_on("org:pinecone-systems-inc", host, "pinecone_blocksandfiles",
+               ['"released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds"'], "2026-09-24", "", 0.85,
+               "independent reporting of support for the clouds, not a statement of where the service runs")
+      for host in (AWS, MSFT, GOOG)],
+    # Anthropic
+    *[_runs_on("org:anthropic", host, "anthropic_conductatlas", [q], "2026-10-15", "", 0.8,
+               "a model generated summary on a third party page; the company's own list was not read")
+      for host, q in [(AWS, '"Amazon Web Services cloud infrastructure worldwide"'), (GOOG, '"Google Cloud Platform cloud infrastructure worldwide"'),
+                      (MSFT, '"Microsoft Azure cloud infrastructure worldwide"')]],
 ]
 
 

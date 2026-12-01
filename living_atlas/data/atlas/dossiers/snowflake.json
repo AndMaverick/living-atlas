@@ -1,0 +1,23 @@
+{
+ "provider": "Snowflake",
+ "org": "org:snowflake-inc",
+ "category": "data",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list beyond infrastructure rows has not been read"
+  }
+ },
+ "unresolved": [
+  "The 10-K read is for the year ended 2025-01-31, a copy on the company's site."
+ ]
+}

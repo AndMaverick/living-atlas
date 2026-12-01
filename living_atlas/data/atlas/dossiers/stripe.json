@@ -1,0 +1,28 @@
+{
+ "provider": "Stripe",
+ "org": "org:stripe",
+ "category": "payments",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "only infrastructure rows were captured from the sub-processor list; the remaining sub-processors were not read"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the page names Stripe, LLC only in its footer; incorporation not yet sourced"
+  }
+ },
+ "unresolved": [
+  "Which Stripe entity contracts in each region.",
+  "Remaining sub-processors on the list."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "provider": "Segment",
+ "org": "org:segment-io-inc",
+ "category": "observability",
+ "researched": "2026-12-01",
+ "relationships": {
+  "governance": {
+   "state": "gap",
+   "reason": "operated as part of Twilio; no separate governance claim sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "Segment.io, Inc. incorporation not yet sourced"
+  }
+ },
+ "unresolved": []
+}

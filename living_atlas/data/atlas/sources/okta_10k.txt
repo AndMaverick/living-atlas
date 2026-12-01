@@ -1,0 +1,8 @@
+source: https://www.sec.gov/Archives/edgar/data/1660134/000166013421000007/okta-20210131.htm
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote from the cover page: registrant's exact name, state or other jurisdiction of incorporation, fiscal year ended. Exact words only inside quotation marks.
+---
+- **Registrant's exact name:** "Okta, Inc."
+- **State or other jurisdiction of incorporation:** "Delaware"
+- **Fiscal year ended date:** "For the fiscal year ended January 31, 2021"

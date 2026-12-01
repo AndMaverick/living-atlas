@@ -1,0 +1,18 @@
+source: https://supabase.com/legal/subprocessor-list/June-1-2026.pdf
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote infrastructure or hosting sub-processors with purpose and location, the last updated date and the legal entity named. Exact words only inside quotation marks.
+---
+**Hosting sub-processors:**
+- "Amazon Web Services, Inc Provision of hosting services"
+- "Cloudflare, Inc Provision of hosting services"
+- "Google, LLC Provision of hosting services"
+- "Fly.io, Inc Provision of hosting services"
+- "Vercel, Inc Provision of hosting services"
+- "Upstash, Inc Provision of serverless data hosting services"
+
+**Location:** The page does not list processing locations for any sub-processor.
+
+**Date:** "June 1, 2026"
+
+**Supabase legal entity:** "Supabase, Inc. Provision of support services"

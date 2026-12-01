@@ -52,7 +52,7 @@ def _map(args) -> int:
     try:
         atlas = load_atlas()
         fp_html = _fingerprint(compute_fingerprint(report, result.evidence, atlas, date.today().isoformat()))
-        exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report), placed_by_vendor(report))
+        exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report), placed_by_vendor(report), _categories(result.evidence))
         behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of)
     except (OSError, ValueError):
         behind = ""
@@ -61,6 +61,11 @@ def _map(args) -> int:
         f.write(page)
     print(f"  map written to {out}")
     return 0
+
+
+def _categories(evidence) -> dict:
+    from .sovereignty import category_of
+    return {v: category_of(v, evidence) for v in vendors_in(evidence)}
 
 
 def _exposure(args) -> int:
@@ -94,7 +99,7 @@ def _exposure(args) -> int:
                 print(f"  Jurisdictions tied to it: {', '.join(jur_label(j) for j in ja) or 'none recorded'} -> {', '.join(jur_label(j) for j in jb) or 'none recorded'}.")
         print(f"  The repository did not change. AndMaverick Living Atlas, snapshot {snap.id}.")
         return 0
-    exp = build_exposure(names, atlas, args.as_of, placed, placed_by_vendor(report))
+    exp = build_exposure(names, atlas, args.as_of, placed, placed_by_vendor(report), _categories(result.evidence))
     if args.json:
         print(json.dumps({
             "as_of": exp.as_of, "snapshot": snap.id, "placed": list(exp.placed), "unknown": list(exp.unknown),
@@ -122,6 +127,7 @@ def _end(text: str) -> str:
 def _resolve_org(atlas, query: str, as_of: str):
     """An organization id, a Atlas name, or part of one. Returns (id, None) or (None, why)."""
     from .exposure import NAMES
+    from .relations import subsidiaries
     known = {o for c in atlas.true_at(as_of) for o in (c.subject, c.object) if o.startswith("org:")}
     if query in known:
         return query, None
@@ -130,7 +136,8 @@ def _resolve_org(atlas, query: str, as_of: str):
     if len(hits) > 1:
         owned = {c.object for c in atlas.true_at(as_of, predicate="owns") if (c.attr("share") is None or c.attr("share") > 0.5)}
         top = [h for h in hits if h not in owned]
-        hits = top if len(top) == 1 else hits
+        parents = [h for h in top if subsidiaries(atlas, h, as_of) - {h}]
+        hits = top if len(top) == 1 else parents if len(parents) == 1 else hits
     if len(hits) == 1:
         return hits[0], None
     return None, (f"no organization in the Atlas matches {query!r}" if not hits else f"{query!r} matches several: {', '.join(hits)}")
@@ -180,39 +187,114 @@ def _fingerprint_cmd(args) -> int:
     if args.json:
         print(json.dumps({"as_of": fp.as_of, "method": fp.version, "providers": fp.providers, "ultimate_parents": fp.ultimate_parents,
                           "jurisdictions": fp.jurisdictions,
+                          "research_coverage": [{"label": l, "done": k, "of": m} for l, k, m in fp.coverage],
                           "dimensions": [{"name": d.label, "score": d.score, "arithmetic": d.why} for d in fp.dimensions]}, indent=2))
         return 0
     print(f"Sovereignty Fingerprint, method {fp.version}, as of {fp.as_of}")
     for d in fp.dimensions:
         print(f"  {d.label:<28}{(str(d.score) + '/100') if d.score is not None else 'not scorable':<14}{d.why}")
     print(f"  Providers {fp.providers}   Ultimate parents {fp.ultimate_parents}   Jurisdictions {fp.jurisdictions}")
+    for label, k, m in fp.coverage:
+        print(f"  Research coverage, separate from the scores: {k} of {m} {label}")
     return 0
 
 
 def _coverage(args) -> int:
-    from .relations import relationships
+    from . import dossier as dz
     atlas = load_atlas()
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "atlas", "targets.json")
     targets = json.load(open(path, encoding="utf-8"))["targets"]
-    names = ("ownership", "governance", "infrastructure", "processing", "jurisdiction")
-    rows, filled = [], 0
+    notes = dz.load()
+    names = dz.RELS
+    rows, documented, researched, cells = [], 0, 0, 0
     for t in targets:
-        rel = relationships(atlas, t["org"], args.as_of)
-        have = tuple(bool(rel[n]) for n in names)
+        st = dz.states(atlas, t["org"], args.as_of, notes.get(t["org"]))
         inherited = bool(t.get("product_of_org"))
+        rows.append((t["name"], t["category"], tuple(st[n][0] for n in names), inherited))
         if not inherited:
-            filled += sum(have)
-        rows.append((t["name"], t["category"], have, inherited))
+            cells += 5
+            documented += sum(1 for n in names if st[n][0] == "documented")
+            researched += sum(1 for n in names if dz.researched(st[n][0]))
     if args.json:
-        print(json.dumps({"as_of": args.as_of, "cells_filled": filled, "cells": len(rows) * 5,
-                          "providers": [{"name": n, "category": c, **dict(zip(names, h))} for n, c, h, _ in rows]}, indent=2))
+        print(json.dumps({"as_of": args.as_of, "cells": cells, "documented": documented, "researched": researched,
+                          "providers": [{"name": n, "category": c, **dict(zip(names, s))} for n, c, s, _ in rows]}, indent=2))
         return 0
+    mark = {"documented": "x", "not_disclosed": "n", "gap": "o", "unresearched": "."}
     print(f"{'provider':<22}{'category':<15}" + "".join(f"{n[:5]:<7}" for n in names))
-    for n, c, h, inh in rows:
-        print(f"{n:<22}{c:<15}" + "".join(f"{('~' if inh else 'x') if x else '.':<7}" for x in h))
+    for n, c, s, inh in rows:
+        print(f"{n:<22}{c:<15}" + "".join(f"{('~' if inh and v == 'documented' else mark[v]):<7}" for v in s))
     own = sum(1 for r in rows if not r[3])
-    print(f"{filled} of {own * 5} cells documented across {own} providers that are companies in their own right.")
-    print(f"{len(rows) - own} are products of a larger company and show ~ where only the parent is documented.")
+    print("x documented   n researched, the provider does not disclose it   o researched, not yet found   . not researched   ~ parent company only")
+    print(f"{documented} of {cells} cells documented, {researched} researched, across {own} providers that are companies in their own right.")
+    return 0
+
+
+def _dossier(args) -> int:
+    from . import dossier as dz
+    from .exposure import NAMES
+    from .relations import relationships
+    atlas = load_atlas()
+    org, why = _resolve_org(atlas, args.provider, args.as_of)
+    notes = dz.load()
+    if not org:
+        hit = [o for o, d in notes.items() if args.provider.lower() in d.provider.lower() or args.provider.lower() in o.lower()]
+        org, why = (hit[0], None) if len(hit) == 1 else (None, why)
+    if not org:
+        print(f"living-atlas: {why}", file=sys.stderr)
+        return 2
+    d = notes.get(org)
+    st = dz.states(atlas, org, args.as_of, d)
+    rel = relationships(atlas, org, args.as_of)
+    snap = atlas.snapshot()
+    title = org_label(org)
+    if args.json:
+        print(json.dumps({"org": org, "as_of": args.as_of, "snapshot": snap.id,
+                          "states": {k: {"state": v[0], "note": v[1]} for k, v in st.items()},
+                          "unresolved": list(d.unresolved) if d else []}, indent=2))
+        return 0
+    def rows(name, direction="behind"):
+        out = []
+        for r in rel[name]:
+            if r.direction != direction:
+                continue
+            a = dict(r.attrs)
+            bits = [r.status, f"since {r.since}"]
+            if a.get("share"):
+                bits.insert(0, ("roughly " if a.get("precision") == "roughly" else "") + f"{round(a['share'] * 100)}%")
+            for k in ("purpose", "scope", "state"):
+                if a.get(k):
+                    bits.append(str(a[k]))
+            if a.get("jurs"):
+                bits.append("in " + ", ".join(a["jurs"].split(",")))
+            out.append(f"    {org_label(r.other)} ({', '.join(bits)})")
+        return out
+    print(f"{title}   dossier as of {args.as_of}   {snap.id}")
+    sections = [("Corporate structure", "ownership"), ("Governance", "governance"), ("Infrastructure", "infrastructure"),
+                ("Subprocessors", "processing")]
+    for label, key in sections:
+        s, why = st[key]
+        print(f"  {label}: {s}" + (f" ({why})" if s != "documented" and why else ""))
+        for line in rows(key):
+            print(line)
+    s, why = st["jurisdiction"]
+    print(f"  Jurisdictions: {s}" + (f" ({why})" if s != "documented" and why else ""))
+    for r in rel["jurisdiction"]:
+        a = dict(r.attrs)
+        print(f"    {r.other.split(':', 1)[1]}{' (' + a['state'] + ')' if a.get('state') else ''} ({r.status}, since {r.since})")
+    stands = [r for r in rel["ownership"] + rel["infrastructure"] + rel["processing"] if r.direction == "under"]
+    if stands:
+        print(f"  Others that rely on or are owned by it: {len(stands)}")
+    print("  Historical changes:")
+    for vf, vt, sub, pred, obj, status, sup in dz.history(atlas, org):
+        end = f", until {vt}" if vt else ""
+        retired = f", retired {sup[:10]}" if sup else ""
+        print(f"    {vf}{end}: {org_label(sub)} {pred.replace('_', ' ')} {org_label(obj) if obj.startswith('org:') else obj} ({status}{retired})")
+    print("  Unresolved questions:")
+    for q in (d.unresolved if d else ()):
+        print(f"    {q}")
+    for rname, (state, why) in st.items():
+        if state in ("gap", "not_disclosed"):
+            print(f"    {rname}: {why}")
     return 0
 
 
@@ -238,6 +320,8 @@ def main(argv=None) -> int:
     sp.add_argument("path"); sp.add_argument("org"); sp.add_argument("--as-of", default=date.today().isoformat()); sp.add_argument("--json", action="store_true")
     fpc = sub.add_parser("fingerprint", help="the Sovereignty Fingerprint of a repository")
     fpc.add_argument("path"); fpc.add_argument("--as-of", default=date.today().isoformat()); fpc.add_argument("--json", action="store_true")
+    dsr = sub.add_parser("dossier", help="the standard research dossier for one provider")
+    dsr.add_argument("provider"); dsr.add_argument("--as-of", default=date.today().isoformat()); dsr.add_argument("--json", action="store_true")
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
     cv.add_argument("--as-of", default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
@@ -247,6 +331,8 @@ def main(argv=None) -> int:
         return _fingerprint_cmd(args)
     if args.cmd == "coverage":
         return _coverage(args)
+    if args.cmd == "dossier":
+        return _dossier(args)
     if args.cmd == "map":
         return _map(args)
     if args.cmd == "exposure":

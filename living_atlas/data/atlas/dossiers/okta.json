@@ -1,0 +1,23 @@
+{
+ "provider": "Okta",
+ "org": "org:okta-inc",
+ "category": "identity",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list beyond infrastructure rows has not been read"
+  }
+ },
+ "unresolved": [
+  "Auth0, LLC is listed as an Okta affiliate; the acquisition and its date are not yet sourced as an ownership claim."
+ ]
+}

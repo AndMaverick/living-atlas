@@ -265,8 +265,10 @@ def _fingerprint(fp) -> str:
     counts = (f'<div class="fpc"><span><b>{fp.providers}</b> providers</span><span><b>{fp.ultimate_parents}</b> ultimate parents</span>'
               f'<span><b>{fp.jurisdictions}</b> jurisdictions</span></div>')
     note = (f'<p class="why">Method {_e(fp.version)}, as of {_e(fp.as_of)}. Every score is plain arithmetic on what the repository states and what the '
-            f'Atlas documents, shown beside the score. A low ownership score can mean the Atlas has not researched a provider yet.</p>')
-    return f'<h2>Sovereignty fingerprint</h2>{counts}<div class="fp">{"".join(cells)}</div>{note}'
+            f'Atlas documents, shown beside the score. Providers the Atlas has not researched are left out of the scores, not counted against you.</p>')
+    cov = "".join(f'<span><b>{k}</b> of {m} {_e(label)}</span>' for label, k, m in fp.coverage)
+    covrow = f'<h2>Research coverage</h2><div class="fpc">{cov}</div><p class="why">How much of this repository the Atlas has researched. It is separate from the five scores and says nothing about the architecture.</p>' if cov else ""
+    return f'<h2>Sovereignty fingerprint</h2>{counts}<div class="fp">{"".join(cells)}</div>{note}{covrow}'
 
 
 def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: str) -> str:

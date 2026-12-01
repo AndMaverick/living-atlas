@@ -133,5 +133,116 @@
   "sha256": "a96bf4e8fe40134062d705bb5af2b0a05ea6349a607a2967b22ff3ab6586f952",
   "tier": "company_statement",
   "origin": "openai:structure"
+ },
+ "stripe_subprocessors.txt": {
+  "url": "https://stripe.com/en-be/legal/service-providers",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+  "tier": "contractual_disclosure",
+  "origin": "stripe:sub-processor-list",
+  "published": "2026-09-27"
+ },
+ "datadog_subprocessors.txt": {
+  "url": "https://datadoghq.com/ja/legal/subprocessors",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "559f90d745df22f5864f2a6dadab467547ec2df8b63a156b5eb11a82be41cfd0",
+  "tier": "contractual_disclosure",
+  "origin": "datadog:sub-processor-list",
+  "published": "2026-11-20"
+ },
+ "okta_subprocessors.txt": {
+  "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "435536f738e0927e4bb879bdb07eb4d42f31e7c88bbf726344164e45e04ea124",
+  "tier": "contractual_disclosure",
+  "origin": "okta:sub-processor-list",
+  "published": "2026-05-01"
+ },
+ "supabase_subprocessors.txt": {
+  "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "0a9cfd8d6a7788887e8aa0715d292816e59b9aa4eeac01314f6a48b196eb413f",
+  "tier": "contractual_disclosure",
+  "origin": "supabase:sub-processor-list",
+  "published": "2026-06-01"
+ },
+ "resend_subprocessors.txt": {
+  "url": "https://resend.com/legal/subprocessors.md",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+  "tier": "contractual_disclosure",
+  "origin": "resend:sub-processor-list",
+  "published": "2026-11-05"
+ },
+ "newrelic_subprocessors.txt": {
+  "url": "https://newrelic.com/sub-processors",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+  "tier": "contractual_disclosure",
+  "origin": "newrelic:sub-processor-list"
+ },
+ "anthropic_conductatlas.txt": {
+  "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+  "tier": "independent_reporting",
+  "origin": "conductatlas:anthropic-sub-processors",
+  "published": "2026-10-15"
+ },
+ "pinecone_dpa.txt": {
+  "url": "https://pinecone.io/dpa",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "947f0a58f7e293f91bb35ee4208b616686ec5f3a987fc6210079fb9eec08543d",
+  "tier": "contractual_disclosure",
+  "origin": "pinecone:dpa"
+ },
+ "pinecone_blocksandfiles.txt": {
+  "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "ffa5dab542f325ddb0e3fb6ad52db7207a95e3981ccea94aacc0d98ff1ca4d74",
+  "tier": "independent_reporting",
+  "origin": "blocksandfiles:pinecone-2026-09-24",
+  "published": "2026-09-24"
+ },
+ "snowflake_10k.txt": {
+  "url": "https://s26.q4cdn.com/463892824/files/doc_financials/2025/q4/663fb935-b123-4bbb-8827-905bcbb8953c.pdf",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "b8fe781cf22fcd0126ee1747d2c88fede7d6b6ee6d7c35d2368c9232d5e52b0d",
+  "tier": "regulatory_filing_mirror",
+  "origin": "snowflake:fy2025-annual-report"
+ },
+ "mongodb_10k.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "002e7fd3a6f3ef2ab5c5a0c3a846f0a5ea4631ad6ab9fb83fcb42291ab127011",
+  "tier": "regulatory_filing",
+  "origin": "mongodb:fy2026-annual-report"
+ },
+ "datadog_10k.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156459021009770/ddog-10k_20201231.htm",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "a6621d144e427f95884025d9e38e21fec01cab6e9ab6de2c9be00b2f3e98a9b4",
+  "tier": "regulatory_filing",
+  "origin": "datadog:fy2020-annual-report"
+ },
+ "okta_10k.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013421000007/okta-20210131.htm",
+  "retrieved_at": "2026-12-01T07:00:00Z",
+  "hash_of": "extract",
+  "sha256": "2d97da117063a82c06484887c43b02b4410e5346a728349abde2481f1a1ba269",
+  "tier": "regulatory_filing",
+  "origin": "okta:fy2021-annual-report"
  }
 }

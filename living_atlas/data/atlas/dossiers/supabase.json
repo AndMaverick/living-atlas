@@ -1,0 +1,28 @@
+{
+ "provider": "Supabase",
+ "org": "org:supabase-inc",
+ "category": "data",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list beyond infrastructure rows has not been read"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the page names Supabase, Inc.; incorporation not yet sourced"
+  }
+ },
+ "unresolved": [
+  "A newer sub-processor list dated 2026-10-12 exists and was not read.",
+  "The June list shows no processing locations."
+ ]
+}

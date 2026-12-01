@@ -51,7 +51,23 @@ Five dimensions from 0 to 100, with the arithmetic printed beside each, and "not
 
 Counts shown beside it: providers, ultimate parents, jurisdictions.
 
-Known limit: dimensions 2 to 4 depend on Atlas coverage, so a low score can mean the Atlas has not researched a provider yet. The page says so.
+Research coverage is a separate measure and never enters a score. Ownership transparency is computed only over providers whose ownership has been researched (documented, or recorded as not disclosed by the provider). A provider the Atlas has not researched is left out of the arithmetic and counted under coverage: "providers with a dossier" and "relationships documented". A customer's fingerprint describes their architecture, not how far AndMaverick has got.
+
+## The dossier
+
+Every provider gets the same record: corporate structure, governance, infrastructure, sub-processors, jurisdictions, historical changes and unresolved questions. The first five come from claims, so a dossier cannot say more than the claims do. A file in `living_atlas/data/atlas/dossiers/` records what claims cannot: for each relationship not yet documented, whether the provider does not disclose it (`not_disclosed`) or the research has not found it (`gap`), with a reason. Anything else is `unresearched`. A dossier cannot declare a relationship documented by hand. `python3 -m living_atlas dossier NAME` prints one.
+
+## Provider convergence
+
+Where several providers in one role (model APIs, vector databases) each document infrastructure that leads to the same ultimate parent, `exposure` says so: choosing between them does not diversify that dependency. It appears only where claims support it, and it names the providers and the parent.
+
+## Keeping sources current
+
+`python3 tools/review.py due` lists every saved source past its review interval, with the claims that rest on it. Intervals follow how often each kind of source changes: sub-processor lists 90 days, documentation and company statements 180, filings and registries 400, independent reporting 365.
+
+`python3 tools/review.py check NAME NEWFILE` compares a freshly fetched answer with the saved extract and lists the claims whose quoted words are gone. It writes nothing. A changed source is saved with `tools/save_extract.py --replace`, the claims are updated, and the rebuild records the change as a new snapshot with the old claim retired, so the change itself is history.
+
+Scale: the 50 providers are reviewed by hand. Beyond a few hundred the same two commands would be driven from a schedule with a human reading only the claims that `check` flags. Registries and filings with structured feeds (EDGAR, company registers) would be fetched directly rather than through summaries. That is a different operation and is not built.
 
 ## Depth before breadth
 
@@ -61,6 +77,6 @@ The first 50 providers are listed in `living_atlas/data/atlas/targets.json` acro
 
 - OpenAI Group PBC: state of incorporation not stated on its own page.
 - Google Cloud Platform is treated as Google LLC on the strength of Sentry's page.
-- Anthropic, Pinecone, Stripe, Auth0, New Relic, Datadog: not yet documented.
+- Anthropic and Pinecone publish sub-processors on trust sites the fetch tool cannot read. Stripe, Auth0 and most private providers have ownership and governance not yet sourced.
 - Amazon and Microsoft domicile are read from mirrors of their filings.
 - The fetch tool returns summaries with short quotes. Extracts are labelled as such.

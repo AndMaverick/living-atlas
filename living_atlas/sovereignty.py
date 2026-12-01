@@ -5,8 +5,9 @@ A dimension that cannot be scored from what is known says so and shows no number
 Nothing is learned or tuned: the formulas below are the whole method, version 0.1.
 
 Geographic visibility        providers whose location the repository states, as a share of all providers.
-Ownership transparency       providers whose ownership chain the Atlas resolves to ultimate parents with a
-                             documented domicile, as a share of all providers.
+Ownership transparency       among providers whose ownership has been researched, the share whose ownership chain
+                             resolves to ultimate parents with a documented domicile. Providers nobody has
+                             researched yet are left out, never counted against the repository.
 Infrastructure independence  100 x (1 - the largest share of providers, among those with known infrastructure,
                              that rest on one ultimate parent). Needs at least two such providers.
 Jurisdictional diversity     100 x (1 - sum of squared shares), the Simpson index, of the jurisdictions that
@@ -19,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
+from . import dossier as dz
 from .exposure import VENDOR_ORG, org_label, placed_by_vendor, vendors_in
 from .findings import CLASS_BASE, MODEL_VENDORS, VECTOR_VENDORS, Report, _consequence, signals
 from .store import Atlas, ultimate_parents
@@ -43,13 +45,14 @@ class Fingerprint:
     ultimate_parents: int
     jurisdictions: int
     names: tuple
+    coverage: tuple = ()      # Research coverage, kept apart from the five scores: (label, number, of)
 
 
 def _pct(n: float, d: float) -> int:
     return int(round(100 * n / d))
 
 
-def _category(name: str, evidence) -> str:
+def category_of(name: str, evidence) -> str:
     for e in evidence:
         if e.kind == "endpoint" and e.get("vendor") == name and e.get("category"):
             return e.get("category")
@@ -95,12 +98,15 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
         dims.append(Dimension("geographic", "Geographic visibility", _pct(located, n), f"{located} of {n} providers state where they run"))
     else:
         dims.append(Dimension("geographic", "Geographic visibility", None, "no outside providers were found"))
-    # 2 ownership transparency
-    if n:
-        k = len(resolved)
-        dims.append(Dimension("ownership", "Ownership transparency", _pct(k, n), f"the Atlas resolves {k} of {n} providers to ultimate parents with a documented domicile"))
+    # 2 ownership transparency, over providers whose ownership has been researched
+    notes = dz.load()
+    studied = [v for v in names if VENDOR_ORG.get(v) and dz.states(atlas, VENDOR_ORG[v], as_of, notes.get(VENDOR_ORG[v]))["ownership"][0] in ("documented", "not_disclosed")]
+    if studied:
+        k = sum(1 for v in studied if v in resolved)
+        dims.append(Dimension("ownership", "Ownership transparency", _pct(k, len(studied)),
+                              f"of {len(studied)} provider{'s' if len(studied) != 1 else ''} with researched ownership, {k} {'resolves' if k == 1 else 'resolve'} to ultimate parents with a documented domicile"))
     else:
-        dims.append(Dimension("ownership", "Ownership transparency", None, "no outside providers were found"))
+        dims.append(Dimension("ownership", "Ownership transparency", None, "no provider here has had its ownership researched yet"))
     # 3 infrastructure independence
     if len(infra_of) >= 2:
         count: dict = {}
@@ -122,7 +128,7 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
         total = sum(share.values())
         simpson = 1.0 - sum((c / total) ** 2 for c in share.values())
         dims.append(Dimension("jurisdictions", "Jurisdictional diversity", int(round(100 * simpson)),
-                              f"the {len(juris_of)} provider{'s' if len(juris_of) != 1 else ''} the Atlas resolves sit{'s' if len(juris_of) == 1 else ''} under {len(share)} jurisdiction{'s' if len(share) != 1 else ''}"))
+                              f"the {len(juris_of)} provider{'s' if len(juris_of) != 1 else ''} the Atlas resolves {'sits' if len(juris_of) == 1 else 'sit'} under {len(share)} jurisdiction{'s' if len(share) != 1 else ''}"))
     else:
         dims.append(Dimension("jurisdictions", "Jurisdictional diversity", None, "the Atlas resolves no providers yet"))
     # 5 data flow visibility
@@ -130,7 +136,7 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
         total_w = seen_w = 0.0
         for v in names:
             ev = tuple(e for e in evidence if e.kind in ("endpoint", "client") and e.get("vendor") == v)
-            cat = _category(v, evidence)
+            cat = category_of(v, evidence)
             w = _consequence(signals(ev), CLASS_BASE.get(cat, 0.5))
             total_w += w
             if placed.get(v):
@@ -139,6 +145,17 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
                               f"placed providers carry {seen_w:.2f} of {total_w:.2f} total consequence"))
     else:
         dims.append(Dimension("flows", "Data flow visibility", None, "no outside providers were found"))
+    cells = got = full = 0
+    for v in names:
+        org = VENDOR_ORG.get(v)
+        if not org:
+            cells += 5
+            continue
+        st = dz.states(atlas, org, as_of, notes.get(org))
+        cells += 5
+        got += sum(1 for x in st.values() if x[0] == "documented")
+        full += all(dz.researched(x[0]) for x in st.values())
+    coverage = (("providers with a dossier", full, n), ("relationships documented", got, cells)) if n else ()
     all_parents = sorted({p for ps in parents_of.values() for p in ps})
     all_juris = sorted({j for js in juris_of.values() for j in js})
-    return Fingerprint(as_of, VERSION, tuple(dims), n, len(all_parents), len(all_juris), names)
+    return Fingerprint(as_of, VERSION, tuple(dims), n, len(all_parents), len(all_juris), names, coverage)

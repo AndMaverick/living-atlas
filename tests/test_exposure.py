@@ -72,10 +72,8 @@ def test_a_quote_missing_from_its_extract_stops_the_build(monkeypatch):
 def test_nothing_in_the_data_names_an_author():
     for root, _, files in os.walk(os.path.join(SRC, "..")):
         for f in files:
-            if f == "targets.json":   # a list of provider names, Anthropic among them
-                continue
             text = open(os.path.join(root, f), encoding="utf-8").read().lower()
-            assert "claude" not in text and "anthropic" not in text
+            assert "claude" not in text and "co-authored" not in text
 
 
 def test_concentration_across_vendors_that_share_a_host():
@@ -93,8 +91,8 @@ def test_a_repo_that_uses_the_host_itself_is_in_the_group():
 
 
 def test_unknown_vendors_are_named_not_guessed():
-    exp = build(["Stripe", "Segment"], load_atlas(), "2026-12-01")
-    assert exp.unknown == ("Stripe",) and [v.name for v in exp.vendors] == ["Segment"]
+    exp = build(["Mailgun", "Segment"], load_atlas(), "2026-12-01")
+    assert exp.unknown == ("Mailgun",) and [v.name for v in exp.vendors] == ["Segment"]
 
 
 def test_history_shows_a_change_the_repo_did_not_make():

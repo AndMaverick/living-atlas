@@ -1,0 +1,27 @@
+{
+ "provider": "Cloudflare",
+ "org": "org:cloudflare-inc",
+ "category": "cloud",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "its own infrastructure providers not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list beyond infrastructure rows has not been read"
+  }
+ },
+ "unresolved": [
+  "The OpenAI list names Cloudflare, Ltd.; its link to Cloudflare, Inc. is not sourced."
+ ]
+}

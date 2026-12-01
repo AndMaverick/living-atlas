@@ -1,0 +1,22 @@
+source: https://www.okta.com/legal/trustandcompliance/subprocessors/
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote infrastructure or hosting sub-processors with purpose and location, the last updated date and the legal entity named. Exact words only inside quotation marks.
+---
+**Okta infrastructure sub-processors (Workforce and Customer Identity):**
+- **Amazon Web Services, Inc.** (hosting and cloud infrastructure): "Standard Service – USA" for the standard service, plus regional cells in Canada, India, Germany/Ireland, Australia, and Japan.
+- **Google, Inc.** (hosting and cloud infrastructure for Okta Identity Governance and Privileged Access): USA standard service, with cells in Canada, India, Germany/Belgium, Australia, and Japan.
+- **MongoDB, Inc.** (listed as hosting and cloud infrastructure for Privileged Access): USA standard service, with cells in several regions including Germany, Belgium, and the Netherlands.
+- **Government offerings:** Okta for Government Moderate uses AWS and Google, both USA-only. Okta for Government High and US Military use AWS, USA-only.
+
+**Auth0 infrastructure sub-processors:**
+- **Amazon Web Services, Inc.** (hosting and cloud infrastructure): "Public Cloud: USA, Canada, United Kingdom, European Union, Japan, Australia." Private cloud regions are also available, and customers choose during deployment.
+- **Microsoft, Inc.** (hosting and cloud infrastructure): "a regional failover component is hosted on Microsoft Azure" for customers on AWS in Canada, Japan, and Australia. Microsoft also provides private cloud regions.
+- **Aiven Ltd and MongoDB, Inc.** (managed database services): the data center location matches the region the customer selects for AWS or Azure.
+- **Cloudflare, Inc.** (content delivery network and DDoS protection, not core hosting): "Global."
+
+**Effective/posted date:** The page lists "Effective Date: May 2026" and "Posted Date: May 2026." It does not use the label "last updated." An unlabeled "04 August 2025" also appears near the top of the page, which may be a separate date.
+
+**Legal entities named:**
+- Okta, Inc. is the contracting party. The page also lists Okta affiliates, including Okta International, LLC; Okta UK LTD; Okta GmbH; Okta Japan K.K.; Auth0, LLC; Auth0 Ltd.; and Spera Cybersecurity, Inc. (among others).
+- Other sub-processors: Splunk, Inc.; Salesforce.com, Inc.; Twilio, Inc.; S.C. Computer Generated Solutions Romania S.R.L.; SendGrid, Inc.; TeleSign Corporation; Snowflake Computing, Inc.; DataDog, Inc.; Sentry; Slack Technologies, LLC; Aiven Ltd; and Cloudflare, Inc.

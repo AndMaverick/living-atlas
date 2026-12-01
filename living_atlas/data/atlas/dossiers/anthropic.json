@@ -1,0 +1,29 @@
+{
+ "provider": "Anthropic",
+ "org": "org:anthropic",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "governance arrangements not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the company's own sub-processor list sits on a trust site the fetch tool cannot read; only a third party summary is held"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "legal entity and state of incorporation not yet sourced"
+  }
+ },
+ "unresolved": [
+  "Read the company's own sub-processor list and replace the third party summary.",
+  "Legal entity name and state of incorporation.",
+  "Investors and any governance trust."
+ ]
+}

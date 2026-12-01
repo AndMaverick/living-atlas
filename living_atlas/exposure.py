@@ -23,7 +23,9 @@ ATLAS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "a
 VENDOR_ORG = {
     "OpenAI": "org:openai-group-pbc", "PostHog": "org:posthog-inc", "Sentry": "org:sentry",
     "Segment": "org:segment-io-inc", "Twilio": "org:twilio-inc", "AWS": "org:amazon-web-services-inc",
-    "Cloudflare R2": "org:cloudflare-inc", "GitHub": "org:github",
+    "Cloudflare R2": "org:cloudflare-inc", "GitHub": "org:github", "Anthropic": "org:anthropic", "Pinecone": "org:pinecone-systems-inc",
+    "Stripe": "org:stripe", "Datadog": "org:datadog-inc", "New Relic": "org:new-relic-inc", "Supabase": "org:supabase-inc",
+    "Resend": "org:resend", "Okta": "org:okta-inc", "Auth0": "org:auth0-llc",
 }
 
 
@@ -41,6 +43,11 @@ NAMES = {
     "org:cerebras": "Cerebras", "org:snowflake-inc": "Snowflake, Inc.", "org:taskus-llc": "TaskUs, LLC", "org:salesforce": "Salesforce",
     "org:pylon-labs": "Pylon Labs", "org:accenture-international-limited": "Accenture International Limited",
     "org:fivetran-inc": "Fivetran, Inc.", "org:cinder-technologies-inc": "Cinder Technologies, Inc.",
+    "org:anthropic": "Anthropic", "org:pinecone-systems-inc": "Pinecone Systems, Inc.", "org:stripe": "Stripe",
+    "org:amazon-internet-services-private-limited": "Amazon Internet Services Private Limited", "org:databricks-inc": "Databricks, Inc.",
+    "org:datadog-inc": "Datadog, Inc.", "org:okta-inc": "Okta, Inc.", "org:auth0-llc": "Auth0, LLC", "org:mongodb-inc": "MongoDB, Inc.",
+    "org:supabase-inc": "Supabase, Inc.", "org:fly-io-inc": "Fly.io, Inc.", "org:vercel-inc": "Vercel, Inc.", "org:upstash-inc": "Upstash, Inc.",
+    "org:resend": "Resend", "org:planetscale-inc": "PlanetScale, Inc.", "org:new-relic-inc": "New Relic, Inc.", "org:fastly-inc": "Fastly",
     "org:workos-inc": "WorkOS, Inc.", "org:merge-api-inc": "Merge API, Inc.", "org:cloudflare-ltd": "Cloudflare, Ltd.",
 }
 
@@ -106,6 +113,7 @@ class Exposure:
     placed: tuple
     own: tuple = ()            # the repo places this vendor's resources in one jurisdiction; its operator is domiciled in another
     lineage: tuple = ()        # plain sentences: who owns whom, since when, how sure
+    convergence: tuple = ()    # (category, vendors, parents): look independent, rest on the same infrastructure
     crossings: tuple = ()      # a host stores data where the repo places it, and sits under a parent domiciled elsewhere
 
 
@@ -176,7 +184,8 @@ def placed_jurisdictions(report) -> tuple:
     return tuple(sorted(out))
 
 
-def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, placed: Iterable = (), placed_by: Optional[dict] = None) -> Exposure:
+def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, placed: Iterable = (), placed_by: Optional[dict] = None,
+          categories: Optional[dict] = None) -> Exposure:
     as_of = as_of or date.today().isoformat()
     placed = tuple(sorted(set(placed)))
     placed_by = placed_by or {}
@@ -265,7 +274,25 @@ def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, pla
         elsewhere = [d for d in v.domiciles if not any(_same(d[1], j) for j in here)]
         if elsewhere:
             own.append((v.name, tuple(here), tuple(elsewhere)))
-    return Exposure(as_of, tuple(vendors), tuple(unknown), tuple(groups), reach, outside, placed, tuple(own), tuple(lineage), tuple(crossings))
+    return Exposure(as_of, tuple(vendors), tuple(unknown), tuple(groups), reach, outside, placed, tuple(own), tuple(lineage), _convergence(vendors, categories or {}), tuple(crossings))
+
+
+def _convergence(vendors: list, categories: dict) -> tuple:
+    """Providers in one role that look like a choice but share infrastructure parents, where the Atlas documents it."""
+    by_cat: dict = {}
+    for v in vendors:
+        cat = categories.get(v.name)
+        parents = {p for h in v.hosts for p in h.parents}
+        if cat and parents:
+            by_cat.setdefault(cat, []).append((v.name, frozenset(parents)))
+    out = []
+    for cat, members in sorted(by_cat.items()):
+        if len(members) < 2:
+            continue
+        common = frozenset.intersection(*[m[1] for m in members])
+        if common:
+            out.append((cat, tuple(sorted(m[0] for m in members)), tuple(sorted(common))))
+    return tuple(out)
 
 
 def history(vendor_names: Iterable, atlas: Atlas, t1: str, t2: str, placed: Iterable = ()) -> tuple:
@@ -317,6 +344,11 @@ def describe(exp: Exposure) -> list:
             first = [org_label(o) for o, _, _ in v.processors[:4]]
             shown = (", ".join(first) + f" and {len(v.processors) - 4} more") if len(v.processors) > 4 else _list(first)
             lines.append(_end(f"{v.name} documents {len(v.processors)} processors that handle its data, including {shown}"))
+    for cat, vs, common in exp.convergence:
+        noun = {"model_api": "model providers", "vector_db": "vector databases", "telemetry": "observability tools",
+                "storage": "storage services", "external": "outside services"}.get(cat, "providers")
+        lines.append(f"Different {noun} ({_list(list(vs))}) {'both' if len(vs) == 2 else 'all'} document {_list([org_label(p) for p in common])} among their infrastructure. "
+                     f"Choosing between them does not diversify that dependency.")
     for g in exp.groups:
         names = sorted({m[0] for m in g.members})
         rels = {m[0]: m[1] for m in g.members}

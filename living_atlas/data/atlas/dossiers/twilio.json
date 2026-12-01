@@ -1,0 +1,23 @@
+{
+ "provider": "Twilio",
+ "org": "org:twilio-inc",
+ "category": "comms",
+ "researched": "2026-12-01",
+ "relationships": {
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "its own infrastructure providers not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "not yet sourced"
+  }
+ },
+ "unresolved": [
+  "Ownership above Twilio is not recorded; it is public with no controlling holder known to the Atlas."
+ ]
+}

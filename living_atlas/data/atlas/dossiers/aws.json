@@ -1,0 +1,21 @@
+{
+ "provider": "Amazon Web Services",
+ "org": "org:amazon-web-services-inc",
+ "category": "cloud",
+ "researched": "2026-12-01",
+ "relationships": {
+  "governance": {
+   "state": "gap",
+   "reason": "not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "AWS is the infrastructure; its own data center operations are not claimed"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "not applicable until a sub-processor list is read"
+  }
+ },
+ "unresolved": []
+}

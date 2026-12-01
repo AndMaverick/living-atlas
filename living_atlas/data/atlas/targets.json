@@ -10,7 +10,7 @@
   {
    "name": "Anthropic",
    "category": "model",
-   "org": "org:anthropic-pbc"
+   "org": "org:anthropic"
   },
   {
    "name": "Google AI (Gemini)",
@@ -135,7 +135,7 @@
   {
    "name": "Stripe",
    "category": "payments",
-   "org": "org:stripe-inc"
+   "org": "org:stripe"
   },
   {
    "name": "PayPal",

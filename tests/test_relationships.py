@@ -123,7 +123,7 @@ def test_cli_sphere_fingerprint_and_coverage(tmp_path, capsys):
     assert fp["method"] == "0.1" and len(fp["dimensions"]) == 5 and fp["providers"] == 2
     assert main(["coverage", "--json"]) == 0
     cov = json.loads(capsys.readouterr().out)
-    assert len(cov["providers"]) == 50 and cov["cells_filled"] > 0
+    assert len(cov["providers"]) == 50 and cov["documented"] > 0 and cov["researched"] >= cov["documented"]
 
 
 def test_fingerprint_says_not_scorable_instead_of_inventing(tmp_path, capsys):

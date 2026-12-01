@@ -1,0 +1,16 @@
+source: https://resend.com/legal/subprocessors.md
+retrieved_at: 2026-12-01T07:00:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Quote infrastructure or hosting sub-processors with purpose and location, the last updated date and the legal entity named. Exact words only inside quotation marks.
+---
+**Infrastructure or hosting subprocessors** (all listed with USA as location):
+
+- "Amazon Web Services, Inc. (USA): Third party hosting and sending provider"
+- "Vercel Inc. (USA): Server hosting"
+- "PlanetScale, Inc. (USA): Database hosting"
+- "Datadog, Inc. (USA): Infrastructure monitoring"
+- "Cloudflare, Inc. (USA): Web application firewall"
+
+**Date:** "updated_at: '2026-11-05'"
+
+**Resend legal entity:** The content does not name Resend or any Resend legal entity.

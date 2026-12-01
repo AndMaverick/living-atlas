@@ -1,0 +1,108 @@
+"""Dossiers, research coverage kept apart from architecture, provider convergence, and the source review tool."""
+import json
+import os
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+from living_atlas import dossier as dz
+from living_atlas.cli import main
+from living_atlas.exposure import _convergence, build, describe, load_atlas
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import review  # noqa: E402
+
+
+def _write(tmp_path, **over):
+    d = {"provider": "X", "org": "org:x", "category": "payments", "researched": "2026-12-01",
+         "relationships": {"ownership": {"state": "gap", "reason": "not yet sourced"}}, "unresolved": []}
+    d.update(over)
+    (tmp_path / "x.json").write_text(json.dumps(d))
+    return str(tmp_path)
+
+
+def test_shipped_dossiers_load_and_name_real_relationships():
+    loaded = dz.load()
+    assert len(loaded) >= 17
+    assert all(set(r for r, _, _ in d.states) <= set(dz.RELS) for d in loaded.values())
+
+
+def test_a_dossier_cannot_claim_documented_by_hand(tmp_path):
+    with pytest.raises(ValueError, match="documented comes from claims"):
+        dz.load(_write(tmp_path, relationships={"ownership": {"state": "documented", "reason": "trust me"}}))
+
+
+def test_a_dossier_needs_a_reason_and_known_keys(tmp_path):
+    with pytest.raises(ValueError, match="needs a reason"):
+        dz.load(_write(tmp_path, relationships={"ownership": {"state": "gap", "reason": " "}}))
+    with pytest.raises(ValueError, match="unknown relationship"):
+        dz.load(_write(tmp_path, relationships={"vibes": {"state": "gap", "reason": "x"}}))
+    with pytest.raises(ValueError, match="unknown key"):
+        dz.load(_write(tmp_path, score=90))
+
+
+def test_states_come_from_claims_then_the_dossier_then_unresearched():
+    atlas = load_atlas()
+    loaded = dz.load()
+    st = dz.states(atlas, "org:openai-group-pbc", "2026-12-01", loaded.get("org:openai-group-pbc"))
+    assert st["ownership"][0] == "documented"
+    nobody = dz.states(atlas, "org:nobody", "2026-12-01")
+    assert {s for s, _ in nobody.values()} == {"unresearched"}
+
+
+def test_unresearched_vendors_do_not_lower_the_architecture_score(tmp_path, capsys):
+    # PostHog and Segment are in the Atlas; a made-up host is not. The score must rest on researched providers only.
+    (tmp_path / "a.py").write_text('import requests\nrequests.post("https://eu.i.posthog.com/capture", json={})\n')
+    main(["fingerprint", str(tmp_path), "--as-of", "2026-12-01", "--json"])
+    base = {d["name"]: d["score"] for d in json.loads(capsys.readouterr().out)["dimensions"]}
+    (tmp_path / "b.py").write_text('import requests\nrequests.post("https://api.never-researched-vendor.example/v1", json={})\n')
+    main(["fingerprint", str(tmp_path), "--as-of", "2026-12-01", "--json"])
+    more = json.loads(capsys.readouterr().out)
+    assert {d["name"]: d["score"] for d in more["dimensions"]}["Ownership transparency"] == base["Ownership transparency"]
+    assert more["research_coverage"]
+
+
+def test_coverage_is_reported_beside_the_scores(tmp_path, capsys):
+    (tmp_path / "a.py").write_text('import requests\nrequests.post("https://eu.i.posthog.com/capture", json={})\n')
+    main(["fingerprint", str(tmp_path), "--as-of", "2026-12-01"])
+    out = capsys.readouterr().out
+    assert "providers with a dossier" in out and "relationships documented" in out
+
+
+def _vendor(name, *parent_sets):
+    return SimpleNamespace(name=name, hosts=tuple(SimpleNamespace(parents=tuple(p)) for p in parent_sets))
+
+
+def test_convergence_finds_the_parent_every_provider_in_a_role_shares():
+    vs = [_vendor("A", ["org:amazon"], ["org:google"]), _vendor("B", ["org:amazon"])]
+    cats = {"A": "model_api", "B": "model_api"}
+    assert _convergence(vs, cats) == (("model_api", ("A", "B"), ("org:amazon",)),)
+
+
+def test_convergence_is_silent_without_a_shared_parent_or_a_shared_role():
+    assert _convergence([_vendor("A", ["org:amazon"]), _vendor("B", ["org:google"])], {"A": "model_api", "B": "model_api"}) == ()
+    assert _convergence([_vendor("A", ["org:amazon"]), _vendor("B", ["org:amazon"])], {"A": "model_api", "B": "vector_db"}) == ()
+    assert _convergence([_vendor("A", ["org:amazon"])], {"A": "model_api"}) == ()
+
+
+def test_two_real_model_providers_converge_on_the_hyperscalers():
+    exp = build(["OpenAI", "Anthropic"], load_atlas(), "2026-12-01", categories={"OpenAI": "model_api", "Anthropic": "model_api"})
+    assert exp.convergence and exp.convergence[0][0] == "model_api"
+    text = " ".join(describe(exp))
+    assert "Different model providers (Anthropic and OpenAI) both document" in text and "does not diversify" in text
+
+
+def test_review_lists_nothing_on_the_day_of_retrieval_and_something_a_year_later():
+    assert review.due(__import__("datetime").date(2026, 12, 1)) == []
+    later = review.due(__import__("datetime").date(2027, 12, 1))
+    assert later and any(row[5] for row in later)
+
+
+def test_review_check_reports_only_the_claims_whose_words_vanished():
+    text = open(os.path.join(review.ba.SRC, "posthog_terms.txt"), encoding="utf-8").read().split("\n---\n", 1)[1]
+    assert review.check("posthog_terms", text)["broken"] == []
+    changed = review.check("posthog_terms", text.replace("California", "Nevada"))
+    assert len(changed["broken"]) == 1 and "State of California" in changed["broken"][0][1][0]
+    with pytest.raises(SystemExit):
+        review.check("not_an_extract", text)
