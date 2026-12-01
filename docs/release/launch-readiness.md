@@ -1,7 +1,7 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc9, sha256 `543e2b4edc969d8060049bc5a08efd0b97db7fd0bcc0d4a5c232f173ad0cd7d0`.
-Snapshot: 2026-12-01-9d2a96a696cd, 137 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
+Package: sovereign-map.zip, version 1.0.0-rc10, sha256 `f25f9550484ec9c47b1a09bfa245352f24776d4cd37c1f8cfddda57871349053`.
+Snapshot: 2026-12-01-a590a3c4c1da, 140 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
 ## Verdict
@@ -17,7 +17,7 @@ Ready to ship once one external input is supplied: the governing law clause from
 | C3 | Met | All commands succeed with network calls disabled. The build audit refuses any network capable import. |
 | C4 | Met | Allowlist only. No history, superseded claims, derivation, research notes, archives or tooling. One recorded time on every claim. |
 | C5 | Met | Three planted fake secrets (API key, cloud key, token header) appear in no output. Masking is pattern based, stated in the docs. |
-| C6 | Met | All 137 shipped claims are grade A (136) or S (1). The 11 claims graded C or D are withheld. Every claim cites a source. |
+| C6 | Met | All 140 shipped claims are grade A (139) or S (1). The 8 claims graded C or D are withheld. Every claim cites a source. |
 | C7 | Met | Six commands run on four sample repositories. The report opens with the top finding, names its snapshot, says the signature was verified. Read visually. |
 | C8 | Met | SKILL.md has a quick start, how to read output, what it does not see, snapshots, licence. Listing drafted. |
 | C9 | Open, by design | Copyright year added. Governing law is a build input. The gate check C9 fails on this release candidate until it is supplied. |
@@ -41,18 +41,18 @@ Ready to ship once one external input is supplied: the governing law clause from
 
 - P0, false finding: a repository that named a region the product cannot place (a Google Cloud region, for example) was told "This repository doesn't know it". It now says a region is named and cannot be placed.
 - P0, accuracy: eleven shipped claims did not meet the evidence standard (five inferred, six from a model written summary or a news article). They are no longer shipped. The reduced snapshot now ships only grade A, B and S, and the export stops if any claim has no recorded grade.
-- P1, customer experience: with the withdrawn claims, Anthropic would have read as "not linked to an Atlas record". It now reads "in the Atlas, with no relationship documented to its evidence standard yet", and separates that from a provider the Atlas has no record of.
+- P1, customer experience: providers the Atlas holds but cannot document to the evidence standard read "in the Atlas, with no relationship documented to its evidence standard yet", which is kept separate from a provider the Atlas has no record of. Anthropic has since been documented from its own sub-processor list (see the Anthropic section below).
 - P1, licence: copyright year added; governing law is now a build input.
 - P1, documentation: quick start added to SKILL.md; unlinked and unplaced wording documented.
 - A Stripe flag from the reassessment was raised as a defect and then checked against the archived page. Microsoft and Snowflake are listed generally by Stripe, so those claims were right. The note in the reassessment record was wrong and is corrected.
 
 ## Evidence composition (quote with any figure)
 
-Of 148 claims reviewed: A 136, C 6, D 5, S 1, B 0. Shipped: 136 A and 1 S. The 13 claims marked verified are all grade A. Grade B (two independent authoritative sources) does not yet occur.
+Of 148 claims reviewed: A 139, C 3, D 5, S 1, B 0. Shipped: 139 A and 1 S. The 13 claims marked verified are all grade A. Grade B (two independent authoritative sources) does not yet occur.
 
 ## Limitations
 
-1. The Anthropic claims are withheld. Anthropic's own sub-processor list is at trust.anthropic.com. Its other legal pages confirm that it uses multiple cloud providers and point to that list, but do not name them. The page could not be read from this environment (no site permission in the browser extension). Reading it would let three claims be restored at grade A.
+1. Anthropic's three hosting claims (Amazon Web Services, Google Cloud Platform, Microsoft Azure) rest on Anthropic's own sub-processor list and are graded A. That page shows no date and names no regions, so each claim is dated from the day it was first observed (2026-12-01) and states that it covers all products worldwide with no regions given. Anthropic's regions are therefore not placed.
 2. Reassessment was done by one AI reviewer. No human second read has happened for the C and D claims, the flagged claims, or a sample of the A claims.
 3. 218 of 268 saved quotations do not match the archived page text word for word, because the earlier extracts were summaries from a fetch tool. The grades were set from the archived pages, not the quotations. The quotations are not shipped. They have not been rebuilt.
 4. Fourteen claims carry reviewer flags: Stripe (scope, now checked), Upstash on Vercel (listed for the website), Datadog and Okta domicile (filings from fiscal 2020 and 2021), and six annual reports read from a third party mirror, not sec.gov.
@@ -74,10 +74,9 @@ Of 148 claims reviewed: A 136, C 6, D 5, S 1, B 0. Shipped: 136 A and 1 S. The 1
 ## Decisions that need AndMaverick
 
 1. Governing law and venue: counsel decides. Supply the text and run `python3 tools/build_release.py OUTDIR SNAPDIR 1.0.0 --governing-law-file FILE`. The snapshot is unchanged and needs no re-signing.
-2. Anthropic's sub-processor page: allow the Chrome extension on trust.anthropic.com, or paste the table, and three claims can be restored.
-3. Listing copy: put it in your voice. I had no samples of your writing. Confirm research@andmaverick.com as the support address.
-4. Approval to contact Agensi and submit. Nothing has been sent.
-5. Save the new key backup passphrase from your MacBook to your password manager and delete the file, if not already done.
+2. Listing copy: put it in your voice. I had no samples of your writing. Confirm research@andmaverick.com as the support address.
+3. Approval to contact Agensi and submit. Nothing has been sent.
+4. Save the new key backup passphrase from your MacBook to your password manager and delete the file, if not already done.
 
 ## Art direction pass (rc7)
 
@@ -99,3 +98,7 @@ Brighter landmasses with a glow beneath them. The opening headline for a repo wi
 ## Accuracy wording (rc9)
 
 Two headlines said more than the evidence does. The opening finding now reads "It never says where Anthropic and OpenAI run", which describes the repository and not the providers. The estate headline now reads "Every one of your 16 repositories leads back to at least one of Amazon, Alphabet and Microsoft", which says the estate collectively converges on them and does not say each repository reaches all three. Gate result: tests 329 passed, acceptance 37 of 38, the open check being the governing law clause.
+
+## Anthropic evidence restored (rc10)
+
+Anthropic's own sub-processor list was read first hand, archived with its hash, and the three Anthropic hosting claims were regraded from C (a third party, model written summary) to A. The page lists Amazon Web Services, Google Cloud Platform and Microsoft Azure as cloud infrastructure for all products, with no regions and no date. The snapshot grew from 137 to 140 claims and was signed again by release-2026-12 on the MacBook. The five listing images were re-rendered from the signed rc10 package. Gate result: tests 329 passed, acceptance 37 of 38, the open check being the governing law clause.

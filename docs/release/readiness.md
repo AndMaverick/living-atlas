@@ -12,7 +12,7 @@ Price stays at $40. Nothing here has been sent to Agensi or anyone else. Figures
 | The Atlas covers 50 providers, each with a standard dossier | 50 of 50 have a dossier. 54 of 200 relationship cells are documented, 198 researched. | Yes, always with the coverage figure beside it |
 | Every ownership, hosting and processing statement cites a source and can be traced to a snapshot | Enforced by the claims log. Sources are fetch tool summaries, hashed as saved. | Yes, worded as "cites its source", never "verified" |
 | Any claim marked verified | 13 of 148 are verified by the evidence method, all from filings. None is anchored to an archived primary document yet. | Not as a headline. Say "reported" or "sourced". |
-| Statistics about the AI economy (shared infrastructure, concentration, jurisdictions) | Nine evidence packages, all computed from reported claims. The model provider finding rests on a third party summary for Anthropic. | No, until the Anthropic list is read first hand and the primary documents are archived |
+| Statistics about the AI economy (shared infrastructure, concentration, jurisdictions) | Nine evidence packages, all computed from reported claims. Anthropic's hosting claims now rest on its own sub-processor list; the other headline sources in `docs/source-manifest.txt` are still to be read first hand. | No, until the primary documents behind each statistic are archived |
 | Any claim about what a law requires | None. The product records relationships and says so on the page. | Never |
 
 ## Release candidate 0.1.0-rc2
@@ -29,7 +29,7 @@ Built by `tools/build_release.py` from a reduced snapshot signed with the perman
 | The release key | Done. Generated on AndMaverick's computer, kept outside every repository. Backup is his to make. |
 | Cryptography | Uses the `cryptography` package for signing and verification. No custom cryptography in the product. |
 | First scheduled source review | Run once by hand on GitHub. 54 of 54 primary pages fetched, including SEC filings. See `docs/findings/primary-verification-2026-12-01.md`. |
-| Claims graded against primary pages | 136 of 147 evidenced claims grade A, 6 grade C, 5 grade D. See `docs/findings/evidence-reassessment-2026-12-01.md`. A second human read is open. |
+| Claims graded against primary pages | 139 of 147 evidenced claims grade A, 3 grade C, 5 grade D. See `docs/findings/evidence-reassessment-2026-12-01.md`. A second human read is open. |
 | Primary quotes confirmed | 50 of 268 quoted passages found in the primary words. No claim is re-anchored yet. |
 | Key backup | Encrypted backup in Drive and beside the key. Rotation and recovery in `docs/release/key-rotation.md`. |
 | Independent audit | Not done. The package was inspected by hand from the unzipped archive by the same author, which is not independent. |
@@ -39,7 +39,7 @@ Built by `tools/build_release.py` from a reduced snapshot signed with the perman
 
 ## Order of work before the research is cited
 
-1. Anthropic's own sub-processor list, then the other six headline sources in `docs/source-manifest.txt`.
+1. The other six headline sources in `docs/source-manifest.txt` (Anthropic's own sub-processor list is done).
 2. Archive primary documents for the public company filings with `tools/archive.py`, then re-run `tools/dispatch_analysis.py --evidence`.
 3. Publish nothing that quotes a statistic until its evidence package shows primary document anchors.
 

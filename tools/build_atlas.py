@@ -244,10 +244,13 @@ CLAIMS += [
                "independent reporting of support for the clouds, not a statement of where the service runs")
       for host in (AWS, MSFT, GOOG)],
     # Anthropic
-    *[_runs_on("org:anthropic", host, "anthropic_conductatlas", [q], "2026-10-15", "", 0.8,
-               "a model generated summary on a third party page; the company's own list was not read")
-      for host, q in [(AWS, '"Amazon Web Services cloud infrastructure worldwide"'), (GOOG, '"Google Cloud Platform cloud infrastructure worldwide"'),
-                      (MSFT, '"Microsoft Azure cloud infrastructure worldwide"')]],
+    *[dict(_runs_on("org:anthropic", host, "anthropic_subprocessors", [q, "Products: All Products"], "2026-12-01", "", 0.95,
+               "the company's own sub-processor list names the provider as cloud infrastructure for all products, worldwide, with no regions; the page shows no date",
+               named_as=named, date_basis="first observed, the page shows no date"),
+              recorded="2026-12-01T10:35:00Z")
+      for host, q, named in [(AWS, 'Amazon Web Services • Cloud Infrastructure', "Amazon Web Services"),
+                             (GOOG, 'Google Cloud Platform • Cloud infrastructure', "Google Cloud Platform"),
+                             (MSFT, 'Microsoft Azure • Cloud Infrastructure', "Microsoft Azure")]],
 ]
 
 
@@ -505,11 +508,11 @@ def build() -> Atlas:
                     raise SystemExit(f"{c['s']} {c['p']} {c['o']}: quoted words not found in {name}: {q}")
             srcs.append(Source(meta["url"], meta["retrieved_at"], meta["sha256"], meta["hash_of"],
                                meta.get("tier", ""), meta.get("origin", ""), meta.get("published", "")))
-        draft = Claim(subject=c["s"], predicate=c["p"], object=c["o"], valid_from=c["vf"], recorded_at=RECORDED_AT,
+        draft = Claim(subject=c["s"], predicate=c["p"], object=c["o"], valid_from=c["vf"], recorded_at=c.get("recorded", RECORDED_AT),
                       sources=tuple(srcs), status="reported", attrs=tuple(c["attrs"].items()))
         status = assess(draft, TODAY).status
         atlas.add(Claim(subject=c["s"], predicate=c["p"], object=c["o"], valid_from=c["vf"],
-                        recorded_at=RECORDED_AT, sources=tuple(srcs), status=status,
+                        recorded_at=c.get("recorded", RECORDED_AT), sources=tuple(srcs), status=status,
                         attrs=tuple(c["attrs"].items())))
     return atlas
 

@@ -460,5 +460,13 @@
   "tier": "corporate_registry",
   "origin": "afm:substantial-holdings-adyen",
   "published": "2026-02-12"
+ },
+ "anthropic_subprocessors.txt": {
+  "hash_of": "extract",
+  "origin": "anthropic:sub-processor-list",
+  "retrieved_at": "2026-12-01T10:30:00Z",
+  "sha256": "9b714b752ae7dc5219dfaa0874ba28de3e9d7c7a3165f8905fe76b2fdec3607d",
+  "tier": "contractual_disclosure",
+  "url": "https://trust.anthropic.com/subprocessors"
  }
 }

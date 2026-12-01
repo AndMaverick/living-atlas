@@ -76,7 +76,10 @@ def test_nothing_in_the_data_names_an_author():
             if f.endswith(".page"):
                 continue  # archived third party documents, kept as retrieved; the research files around them are checked
             text = open(os.path.join(root, f), encoding="utf-8").read().lower()
-            assert "claude" not in text and "co-authored" not in text
+            assert "co-authored" not in text
+            if f == "anthropic_subprocessors.txt":
+                continue  # Anthropic's own list names its products, among them Claude; that is the page's wording, not an author
+            assert "claude" not in text
 
 
 def test_concentration_across_vendors_that_share_a_host():

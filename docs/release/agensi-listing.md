@@ -33,7 +33,7 @@ You also get:
 - Findings tied to the exact lines of your code, such as a replica region in another country, a service called but not declared, or a provider with no stated location.
 - A Sovereignty Fingerprint with every calculation shown beside the score, and a research coverage view that never inflates it.
 - `dossier` for any of 50 providers: owners, governance, hosts, and the processors that handle its data, with where each applies.
-- A signed snapshot of 137 sourced relationships, checked on every run. An altered snapshot is refused.
+- A signed snapshot of 140 sourced relationships, checked on every run. An altered snapshot is refused.
 - Sixteen invented sample apps in the box, so your first report and a full estate view appear before you touch your own code.
 
 Private by design. It runs on your machine. No account, no upload, no usage tracking, no network call during analysis. The report is one self contained file with no outside requests. Secrets it recognises in your code are masked before any line is shown.

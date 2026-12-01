@@ -142,7 +142,8 @@ def test_the_snapshot_withholds_history_and_research_notes(signed):
     believed = {c.id: c for c in private.believed()}
     shipped = [json.loads(x) for x in open(os.path.join(signed["dir"], "claims.jsonl"))]
     keep, held = es.shippable([c for c in private.believed() if c.status != "inferred"])
-    assert len(shipped) == len(keep) and len(held) == 11
+    assert len(shipped) == len(keep) and len(held) == 8
+    assert sum(1 for c in keep if c.subject == "org:anthropic" and c.predicate == "runs_on") == 3  # restored from Anthropic's own list
     assert all(c.status != "inferred" for c in keep)
     assert {r["recorded_at"] for r in shipped} == {private.snapshot().known_at}
     for r in shipped:
