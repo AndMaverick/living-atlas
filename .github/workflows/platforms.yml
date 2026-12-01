@@ -25,7 +25,7 @@ jobs:
       - name: Build the release candidate and run the shipped product
         shell: bash
         run: |
-          python tools/build_release.py out/sovereign-map releases/2026-12-01-a590a3c4c1da 1.0.0-rc10
+          python tools/build_release.py out/sovereign-map releases/2026-12-01-a590a3c4c1da 1.0.0-rc11
           cd out && python -c "import zipfile; zipfile.ZipFile('sovereign-map.zip').extractall('unz')"
           cd unz/sovereign-map 2>/dev/null || cd unz
           python -m living_atlas map sample/acme-support-copilot --out ../acme.html

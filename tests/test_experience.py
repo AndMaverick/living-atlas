@@ -1,5 +1,8 @@
 """The chain view, the card and the estate view: what they show, and that nothing from a repository can break out of them."""
 import os
+import sys
+
+import pytest
 import re
 
 from living_atlas import card as cardmod, chain as chainmod, portfolio as pf
@@ -55,6 +58,7 @@ def test_the_page_has_exactly_one_fixed_script_and_no_outside_request(tmp_path, 
     assert not re.search(r'(src|href)="https?:', page) and "<link" not in page and "@import" not in page
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows does not allow these characters in a folder name")
 def test_a_hostile_repository_name_cannot_inject_markup(tmp_path):
     evil = tmp_path / '"><script>alert(1)</script>'
     os.makedirs(evil)

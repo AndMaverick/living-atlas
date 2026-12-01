@@ -145,6 +145,7 @@ def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=
 
     cells = []
     colw = 1072 / len(dims)
+    tag = "INVENTED SAMPLE, NOT A REAL COMPANY" if sample else "PRIVATE BRIEFING"
     for i, d in enumerate(dims):
         x = 64 + colw * i
         bw = colw - 34
@@ -183,7 +184,7 @@ def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=
             f'<rect x="28" y="28" width="1144" height="574" rx="12" fill="none" stroke="{GOLD}" stroke-opacity=".12"/>'
             f'<g transform="translate(70 70) rotate(45)"><rect x="-5" y="-5" width="10" height="10" fill="{GOLD}"/></g>'
             f'<text x="92" y="76" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="6.5" fill="{GOLD}">SOVEREIGN.MAP</text>'
-            f'<text x="1136" y="76" text-anchor="end" font-family="{SANS}" font-size="11" letter-spacing="4" fill="{DIM}">{'INVENTED SAMPLE, NOT A REAL COMPANY' if sample else 'PRIVATE BRIEFING'}  ·  {_e(fp.as_of)}</text>'
+            f'<text x="1136" y="76" text-anchor="end" font-family="{SANS}" font-size="11" letter-spacing="4" fill="{DIM}">{tag}  ·  {_e(fp.as_of)}</text>'
             f'<text x="64" y="118" font-family="{MONO}" font-size="16" fill="{DIM}">{_e(_trim(repo, 40))}</text>'
             f'{head}<rect x="64" y="{rule_y}" width="260" height="2" fill="url(#kc-rule)"/>{find}'
             f'<text x="915" y="112" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="600" letter-spacing="5" fill="{GOLD}">{_e(owner)}</text>'

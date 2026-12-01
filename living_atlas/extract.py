@@ -428,7 +428,7 @@ def scan(root: str) -> ScanResult:
         except OSError:
             continue
         count += 1
-        rel = os.path.relpath(path, root)
+        rel = os.path.relpath(path, root).replace(os.sep, "/")
         if mode == "doc":
             evidence.extend(scan_doc(rel, text))
         else:
