@@ -80,3 +80,69 @@ def test_a_symlink_to_a_file_outside_the_repository_is_not_read(tmp_path):
     root = _repo(tmp_path, "app", {"main.py": "x = 1\n"})
     os.symlink(str(outside), os.path.join(root, "linked.env"))
     assert not any(e.file == "linked.env" for e in scan(root).evidence)
+
+
+def test_a_second_round_of_credential_shapes_is_redacted():
+    for line, secret in (
+        ('boto3.client("s3", aws_access_key_id="AKIAABCDEFGHIJKLMNOP", aws_secret_access_key="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")', "wJalrXUtn"),
+        ('Groq("gsk_abcdefghijklmnopqrstuvwxyz0123")', "gsk_abc"),
+        ('Pinecone("pcsk_abcdefghijklmnopqrstuvwxyz0123")', "pcsk_abc"),
+        ("https://x.blob.core.windows.net/c?sv=2020&sig=AbCdEf%2Fghij123456&se=2030", "AbCdEf"),
+        ("X-Amz-Signature=abcdef0123456789abcdef", "abcdef0123"),
+        ("DB_PASSWORD=hunter2hunter2", "hunter2"),
+        ("client_secret=abc123def456ghi", "abc123def"),
+        ("api_key: sk-notreally1234", "notreally"),
+        ("Authorization: Basic dXNlcjpwYXNz", "dXNlcjpwYXNz"),
+        ("curl -u admin:s3cretpw https://api.openai.com", "s3cretpw"),
+        ('url = "https://hooks.slack.com/services/T000/B000/XXXXXXXX"', "XXXXXXXX"),
+        ('tok = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r"', "eyJhbGci"),
+        ("postgres://u:pa@ss@host/db", "ss@host"),
+        ("hf_abcdefghijklmnopqrstuvwxyz1234", "hf_abc"),
+        ("xai-abcdefghijklmnopqrstuvwx1234", "xai-abc"),
+        ("https://x?pwd=abc12345&client_secret=zzzzzz11", "abc12345"),
+        ('const k = "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7"', "a1B2c3D4"),
+    ):
+        out = redact(line)
+        assert secret not in out and "]]" not in out, (line, out)
+
+
+def test_a_repository_named_for_a_vendor_does_not_hide_other_vendors(tmp_path):
+    code = 'fetch("https://api.plaid.com/x")\nfetch("https://api.clerk.com/y")\n'
+    for name in ("plaid-quickstart", "clerk-nextjs-starter", "neon-todo"):
+        found = [e.get("vendor") for e in scan(_repo(tmp_path, name, {"a.js": code})).evidence if e.kind == "endpoint"]
+        assert len(found) == 2, (name, found)
+
+
+def test_a_private_address_or_service_name_is_not_an_outside_provider(tmp_path):
+    for url in ("http://ollama:11434/v1", "http://172.20.0.5:8000", "http://model.internal/v1"):
+        root = _repo(tmp_path, "r" + str(abs(hash(url))), {"a.py": f'c = OpenAI(base_url="{url}")\n'})
+        assert "OpenAI" not in _vendors(root), url
+
+
+def test_the_documented_sphere_example_resolves(capsys):
+    assert cli.main(["sphere", os.path.join(os.path.dirname(__file__), "fixtures", "ai_startup"), "OpenAI"]) == 0
+    assert "OpenAI" in capsys.readouterr().out
+
+
+def test_the_product_has_no_command_that_reads_an_unsigned_log(capsys):
+    import pytest
+    for cmd in ("verify", "as-of", "chain", "changes"):
+        with pytest.raises(SystemExit):
+            cli.main([cmd, "x.jsonl"])
+        capsys.readouterr()
+
+
+def test_json_output_names_the_snapshot_and_its_signature(capsys, tmp_path):
+    repo = os.path.join(os.path.dirname(__file__), "fixtures", "ai_startup")
+    import json
+    for cmd in (["map", repo, "--json"], ["fingerprint", repo, "--json"], ["coverage", "--json"], ["exposure", repo, "--json"]):
+        assert cli.main(cmd) == 0
+        out = json.loads(capsys.readouterr().out)
+        assert out["snapshot"] and out["signature"], cmd
+
+
+def test_a_bad_date_is_refused_without_a_traceback(capsys):
+    import pytest
+    with pytest.raises(SystemExit) as e:
+        cli.main(["coverage", "--as-of", "2026-13-45"])
+    assert e.value.code == 2 and "YYYY-MM-DD" in capsys.readouterr().err

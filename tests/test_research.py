@@ -90,7 +90,7 @@ def test_two_real_model_providers_converge_on_the_hyperscalers():
     exp = build(["OpenAI", "Anthropic"], load_atlas(), "2026-12-01", categories={"OpenAI": "model_api", "Anthropic": "model_api"})
     assert exp.convergence and exp.convergence[0][0] == "model_api"
     text = " ".join(describe(exp))
-    assert "Different model providers (Anthropic and OpenAI) both document" in text and "does not diversify" in text
+    assert "Different model providers (Anthropic and OpenAI) both document" in text and "they share it" in text
 
 
 def test_review_lists_nothing_on_the_day_of_retrieval_and_something_a_year_later():

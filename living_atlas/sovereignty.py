@@ -101,10 +101,13 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
     # 2 ownership transparency, over providers whose ownership has been researched
     notes = dz.load()
     studied = [v for v in names if VENDOR_ORG.get(v) and dz.states(atlas, VENDOR_ORG[v], as_of, notes.get(VENDOR_ORG[v]))["ownership"][0] in ("documented", "not_disclosed")]
-    if studied:
+    if studied and len(studied) == len(names):
         k = sum(1 for v in studied if dz.states(atlas, VENDOR_ORG[v], as_of, notes.get(VENDOR_ORG[v]))["ownership"][0] == "documented")
         dims.append(Dimension("ownership", "Ownership transparency", _pct(k, len(studied)),
-                              f"{len(names)} provider{'s' if len(names) != 1 else ''} read, {len(studied)} with researched ownership, of which {k} {'has' if k == 1 else 'have'} owners named by a source"))
+                              f"of {len(studied)} provider{'s' if len(studied) != 1 else ''} with researched ownership, {k} {'has' if k == 1 else 'have'} owners named by a source"))
+    elif studied:
+        dims.append(Dimension("ownership", "Ownership transparency", None,
+                              f"not scorable: ownership has been researched for {len(studied)} of {len(names)} providers read"))
     else:
         dims.append(Dimension("ownership", "Ownership transparency", None, "no provider here has had its ownership researched yet"))
     # 3 infrastructure independence

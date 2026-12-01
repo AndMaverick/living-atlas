@@ -142,7 +142,7 @@ def test_fingerprint_dimensions_follow_their_arithmetic(tmp_path, capsys):
     main(["fingerprint", str(tmp_path), "--as-of", "2026-12-01", "--json"])
     d = {x["name"]: x for x in json.loads(capsys.readouterr().out)["dimensions"]}
     assert d["Geographic visibility"]["score"] == 50 and "1 of 2" in d["Geographic visibility"]["arithmetic"]
-    assert d["Ownership transparency"]["score"] == 100
+    assert d["Ownership transparency"]["score"] is None and "1 of 2" in d["Ownership transparency"]["arithmetic"]
     assert d["Jurisdictional diversity"]["score"] == 0
     assert d["Infrastructure independence"]["score"] is None
 

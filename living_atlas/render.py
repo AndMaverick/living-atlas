@@ -273,15 +273,15 @@ def _fingerprint(fp) -> str:
 
 def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: str) -> str:
     if not (lines or lineage or unknown):
-        return ""
+        return (f'<div class="behind"><p class="note">AndMaverick Living Atlas, snapshot {_e(snapshot)}, signature verified.</p></div>')
     rows = "".join(f"<p>{_e(l)}</p>" for l in lines)
     rows += "".join(f'<p class="lin">{_e(l)}</p>' for l in lineage)
     if not rows:
         rows = "<p>Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction.</p>"
-    miss = f" Not yet in the Atlas: {unknown_text(unknown)}." if unknown else ""
+    miss = f" Seen in the repository, not linked to an Atlas record: {unknown_text(unknown)}." if unknown else ""
     return (f"<h2>Who stands behind these providers</h2><div class=\"behind\">{rows}"
             f'<p class="note">As of {_e(as_of)}.{_e(miss)} This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires. '
-            f"AndMaverick Living Atlas, snapshot {_e(snapshot)}.</p></div>")
+            f"AndMaverick Living Atlas, snapshot {_e(snapshot)}, signature verified.</p></div>")
 
 
 def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "", fingerprint: str = "") -> str:

@@ -361,7 +361,7 @@ def describe(exp: Exposure) -> list:
         noun = {"model_api": "model providers", "vector_db": "vector databases", "telemetry": "observability tools",
                 "storage": "storage services", "external": "outside services"}.get(cat, "providers")
         lines.append(f"Different {noun} ({_list(list(vs))}) {'both' if len(vs) == 2 else 'all'} document {_list([org_label(p) for p in common])} among their infrastructure. "
-                     f"Choosing between them does not diversify that dependency.")
+                     f"If you choose between them for resilience, note that they share it.")
     for g in exp.groups:
         names = sorted({m[0] for m in g.members})
         rels = {m[0]: m[1] for m in g.members}

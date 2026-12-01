@@ -19,7 +19,7 @@ From this folder:
 python3 -m living_atlas map PATH --out report.html     a page with findings, who is behind each provider, and the fingerprint
 python3 -m living_atlas exposure PATH                  who owns, hosts and controls the providers PATH uses
 python3 -m living_atlas fingerprint PATH               the Sovereignty Fingerprint, with its arithmetic
-python3 -m living_atlas sphere PATH OpenAI             what one organization touches across the repository (name it in plain words)
+python3 -m living_atlas sphere PATH OpenAI             what one organization touches across the repository (name it in plain words; if it is ambiguous the error says so)
 python3 -m living_atlas dossier PROVIDER               what is documented about one provider
 python3 -m living_atlas coverage                       how deeply each of the 50 providers is documented
 ```
@@ -29,7 +29,8 @@ Run the commands from this folder, or put this folder first on `PYTHONPATH`. `ex
 ## How to read the output
 
 - Every relationship in the snapshot carries a status and its source citations (the document's address, when it was read, and a hash). They are in `claims.jsonl` inside the snapshot folder. The reports name relationships and show the claim they rest on, not the address. "reported" means a source says so. "verified" means it met the evidence bar for its kind of document.
-- Dates on hosting and sub-processor relationships are the date of the source document, not the date the relationship began. "Since" means "as of that document".
+- Dates on hosting and sub-processor relationships are the date of the source document or the day it was read, not the date the relationship began. "Since" means "as of that document".
+- A host listed by a source says nothing about how much of a workload runs there. Where the text says providers share a host, read it as "they share it", not as a measure of risk.
 - A provider listed as a sub-processor or host is a stated relationship. It does not say how much of a workload runs there.
 - "Not documented" means the research has not found it, not that it does not exist. Research coverage is reported separately from the architecture scores and never inflates them.
 - The product records relationships. It makes no statement about what any law requires and is not legal advice.
@@ -37,11 +38,15 @@ Run the commands from this folder, or put this folder first on `PYTHONPATH`. `ex
 
 ## What it does not see
 
-- It reads source, configuration and documentation files as text. It skips folders named `node_modules`, `dist`, `build`, `target`, `vendor`, `test`, `tests`, `coverage` and virtual environments, and lock files.
+- It reads source, configuration and documentation files as text, by file type. It does not read notebooks, `.vue` or `.bicep` files, Makefiles, Gradle files, `go.mod`, or requirements files kept in a `requirements/` folder. It skips files larger than 1 MB, files with `.test.`, `.mock.` or `.min.` in the name, links, folders named `node_modules`, `dist`, `build`, `target`, `vendor`, `test`, `tests`, `coverage`, virtual environments and lock files, and says nothing when it does.
+- It treats a repository named exactly for a domain as using its own address. It does not read an address or key written as a connection string for a database.
 - It recognises specific SDK clients, provider addresses and manifest entries. A provider it does not know is named as not yet in the Atlas, not guessed. An address inside a comment or docstring can be read as a connection.
 - A cloud region it cannot place in a country is not counted as a location. Google Cloud regions are not yet placed, and some Azure regions name a geography group, not a country.
 - A provider's data location, domicile and host appear in the report only when the repository's own configuration or the snapshot's shared owners and hosts make them relevant. Use `dossier PROVIDER` for the full record of one provider.
-- Coverage counts and the ownership transparency score reflect research done so far. Most cells are "not yet documented".
+- Coverage counts reflect research done so far. Most cells are "not yet documented". The ownership transparency score is shown only when ownership has been researched for every provider read.
+- A provider the product sees but cannot link to an Atlas record is reported as "seen in the repository, not linked to an Atlas record". It can still have a dossier or a place in the coverage table.
+- It can misread a repository. A configuration that blocks a provider can look like a connection, a client that points at a different provider's address is reported as the SDK's own vendor, and text about where data stays is quoted as the repository's claim. Check the lines the report cites.
+- A secret it recognises is masked before a line is shown. The masking is pattern based. Read a report before sharing it.
 
 ## Snapshots
 

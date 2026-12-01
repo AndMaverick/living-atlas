@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import stat
 import time
 from dataclasses import dataclass
 from typing import Optional
@@ -73,7 +74,7 @@ CLIENTS = {
     "ChatMistralAI": "Mistral", "ChatGroq": "Groq", "ChatCohere": "Cohere",
 }
 LEGACY_MODULE_CALL = re.compile(r"\b(openai|anthropic)\.(?:chat\.completions|ChatCompletion|Completion|Embedding|embeddings|responses|messages)\b")
-LOCAL_BASE = re.compile(r"(?:base_url|baseURL|baseUrl|api_base|endpoint|azure_endpoint)\s*[:=]\s*[\"']https?://(?:localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|host\.docker\.internal)")
+LOCAL_BASE = re.compile(r"(?:base_url|baseURL|baseUrl|api_base|endpoint|azure_endpoint)\s*[:=]\s*[\"']`?https?://(?:localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|host\.docker\.internal|[A-Za-z0-9-]+(?::\d+)?[/\"'`]|[A-Za-z0-9.-]+\.(?:internal|local|lan|svc|cluster\.local))")
 AWS_CLIENT_CALLS = {"client", "resource", "Session"}
 LOCATION_KEYS = re.compile(
     r"\b(base_url|baseURL|baseUrl|api_base|endpoint|endpoint_url|azure_endpoint|region|region_name|host|url|location)\s*[:=]"
@@ -127,20 +128,23 @@ class ScanResult:
     seconds: float
 
 
+_KEYWORDS = r"(?:secret|passw(?:or)?d|pwd|token|api[_-]?key|apikey|access[_-]?key|private[_-]?key|credential|signature|sig|auth|cred|key)"
+_BORING = r"(?!\[redacted)(?!(?:none|null|true|false|undefined|nil|string|str|env|os)\b)"
 SECRET_PATTERNS = (
-    (re.compile(r"([A-Za-z][A-Za-z0-9+.-]*://)[^\s/@'\"]+@"), r"\1[redacted]@"),
+    (re.compile(r"([A-Za-z][A-Za-z0-9+.-]*://)[^\s/'\"`]*@"), r"\1[redacted]@"),
+    (re.compile(r"(?i)(authorization[\"']?\s*[:=]\s*[\"']?(?:basic|bearer|token|digest)\s+)[^\s\"']+"), r"\1[redacted]"),
+    (re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]{12,}"), r"\1[redacted]"),
+    (re.compile(r"(?i)((?:^|\s)(?:-u|--user)\s+)[^\s\"']+"), r"\1[redacted]"),
+    (re.compile(r"(?i)(hooks\.slack\.com/services/)[A-Za-z0-9/_-]+"), r"\1[redacted]"),
+    (re.compile(r"(?i)(discord(?:app)?\.com/api/webhooks/)[0-9]+/[A-Za-z0-9_-]+"), r"\1[redacted]"),
+    (re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}"), "[redacted]"),
+    (re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"), "[redacted]"),
     (re.compile(r"\bAIza[0-9A-Za-z_-]{30,}"), "[redacted]"),
-    (re.compile(r"(?i)([?&](?:key|api[_-]?key|apikey|access[_-]?token|token|secret|password|auth)=)[^&\s\"']+"), r"\1[redacted]"),
-    (re.compile(r"(?i)\b(x-goog-api-key|x-api-key|api-key)(\s*[:=]\s*)[^\s\"']+"), r"\1\2[redacted]"),
-    (re.compile(r"(?i)\b((?:password|passwd|secret|token|api[_-]?key)\s*=\s*)[^\s\"'#]{6,}"), r"\1[redacted]"),
-    (re.compile(r"(https?://)[^\s/@'\"]+@"), r"\1[redacted]@"),
-    (re.compile(r"(?i)\b(?:sk|pk|rk)[-_](?:live|test|proj|ant)?[-_]?[A-Za-z0-9_-]{16,}"), "[redacted]"),
-    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[redacted]"),
-    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"), "[redacted]"),
-    (re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}"), "[redacted]"),
-    (re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]{16,}"), r"\1[redacted]"),
-    (re.compile(r"(?i)((?:api[_-]?key|secret|token|password|passwd|pwd|authorization)[\"']?\s*[:=]\s*[\"'])[^\"'\s]{6,}([\"'])"),
-     r"\1[redacted]\2"),
+    (re.compile(r"(?i)\b(?:sk|pk|rk|gsk|pcsk|hf|xai|npm|glpat|whsec|github_pat|gh[pousr]|xox[abprs]|sk_live|sk_test)[-_][A-Za-z0-9_-]{16,}"), "[redacted]"),
+    (re.compile(r"(?i)([?&;][A-Za-z0-9_.-]*" + _KEYWORDS + r"[A-Za-z0-9_.-]*=)[^&\s\"'`]+"), r"\1[redacted]"),
+    (re.compile(r"(?i)(x-[a-z-]*(?:key|token|signature|auth)[a-z-]*|api-key)(\s*[:=]\s*[\"']?)[^\s\"',]+"), r"\1\2[redacted]"),
+    (re.compile(r"(?i)([A-Za-z0-9_.-]*" + _KEYWORDS + r"[A-Za-z0-9_.-]*[\"']?\s*[:=]\s*[\"'`]?)" + _BORING + r"[^\s\"',;&#)}\]`]{4,}"), r"\1[redacted]"),
+    (re.compile(r"([\"'])(?=[^\"']*[A-Za-z])(?=[^\"']*\d)[A-Za-z0-9_+=-]{32,}\1"), r"\1[redacted]\1"),
 )
 
 
@@ -401,18 +405,13 @@ def _files(root: str):
                 yield os.path.join(dirpath, name), "doc"
 
 
-def _stem(x: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", x.lower())
-
-
 def scan(root: str) -> ScanResult:
     t0 = time.perf_counter()
     root = os.path.abspath(root)
-    own = _stem(os.path.basename(root))
     evidence, count = [], 0
     for path, mode in _files(root):
         try:
-            if os.path.getsize(path) > MAX_BYTES:
+            if not stat.S_ISREG(os.stat(path).st_mode) or os.path.getsize(path) > MAX_BYTES:
                 continue
             raw = open(path, "rb").read()
             if b"\x00" in raw:
@@ -428,12 +427,12 @@ def scan(root: str) -> ScanResult:
             evidence.extend(scan_text(rel, text))
             evidence.extend(scan_dependencies(rel, text))
             evidence.extend(scan_images(rel, text))
+    own = re.sub(r"[^a-z0-9]", "", os.path.basename(root).lower())
     kept = []
     for e in evidence:
-        if e.kind == "endpoint" and e.get("category") == "external" and len(own) >= 5 and e.get("vendor") not in set(NAMED_EXTERNAL.values()):
-            stem = _stem(e.get("vendor", "").split(".")[0])
-            if stem and (stem == own or stem in own or own in stem):
-                continue  # the repository's own domain is not an outside service
+        if e.kind == "endpoint" and e.get("category") == "external" and len(own) >= 5:
+            if re.sub(r"[^a-z0-9]", "", e.get("vendor", "").split(".")[0].lower()) == own:
+                continue  # the repository is named exactly for this domain: its own address, not an outside service
         kept.append(e)
     kept.sort(key=lambda e: (e.file, e.line, e.kind, e.data))
     return ScanResult(tuple(kept), count, round(time.perf_counter() - t0, 3))

@@ -1,4 +1,4 @@
-"""living-atlas verify | as-of | chain | changes. Exit codes: 0 ok, 2 bad input."""
+"""The command line. Exit codes: 0 ok, 2 bad input or a snapshot that cannot be trusted."""
 from __future__ import annotations
 
 import argparse
@@ -18,18 +18,6 @@ from .sovereignty import compute as compute_fingerprint
 from .store import Atlas, Node
 
 
-def _tree(node: Node) -> dict:
-    return {
-        "org": node.org, "domiciles": list(node.domiciles), "cycle": node.cycle,
-        "owners": [{"share": l.share, "claim": l.claim_id[:12], "owner": _tree(l.owner)} for l in node.owners],
-    }
-
-
-def _row(c) -> dict:
-    return {"id": c.id[:12], "claim": f"{c.subject} {c.predicate} {c.object}", "from": c.valid_from,
-            "to": c.valid_to, "status": c.status, "recorded": c.recorded_at}
-
-
 def _map(args) -> int:
     t0 = time.perf_counter()
     if not os.path.isdir(args.path):
@@ -40,7 +28,7 @@ def _map(args) -> int:
     first = time.perf_counter() - t0
     repo = os.path.basename(os.path.abspath(args.path))
     if args.json:
-        print(json.dumps({
+        print(_dump({
             "repo": repo, "files": result.files_scanned, "seconds": round(first, 3), "fingerprint": report.fingerprint,
             "findings": [{"kind": f.kind, "headline": f.headline, "detail": f.detail, "score": f.score, "fix": f.fix,
                           "evidence": [{"where": e.where, "text": e.text} for e in f.evidence]} for f in report.findings],
@@ -67,6 +55,19 @@ def _map(args) -> int:
     print(f"  map written to {out}")
     print(f"  {_credit()}")
     return 0
+
+
+def _sig() -> str:
+    d = snapshot.current()
+    return f"verified ({d.key_id})" if d.signed else "not signed"
+
+
+def _dump(obj, **kw) -> str:
+    """JSON output always names the snapshot it came from and whether its signature was verified."""
+    d = snapshot.current()
+    head = {"snapshot": d.snapshot_id, "signature": _sig()}
+    body = {**head, **obj} if isinstance(obj, dict) else {**head, "results": obj}
+    return json.dumps(body, **kw)
 
 
 def _credit() -> str:
@@ -103,7 +104,7 @@ def _exposure(args) -> int:
     if args.since:
         rows = exposure_history(names, atlas, args.since, args.as_of, placed)
         if args.json:
-            print(json.dumps([{"vendor": n, "before": list(pa), "after": list(pb), "jurisdictions_before": list(ja), "jurisdictions_after": list(jb)}
+            print(_dump([{"vendor": n, "before": list(pa), "after": list(pb), "jurisdictions_before": list(ja), "jurisdictions_after": list(jb)}
                               for n, pa, pb, ja, jb in rows], indent=2))
             return 0
         if not rows:
@@ -115,11 +116,11 @@ def _exposure(args) -> int:
             print(f"{n}. {was} On {args.as_of}: {(after or 'nothing recorded').rstrip('.')}.")
             if ja != jb:
                 print(f"  Jurisdictions tied to it: {', '.join(jur_label(j) for j in ja) or 'none recorded'} -> {', '.join(jur_label(j) for j in jb) or 'none recorded'}.")
-        print(f"  The repository did not change. AndMaverick Living Atlas, snapshot {snap.id}.")
+        print(f"  The repository did not change. {_credit()}")
         return 0
     exp = build_exposure(names, atlas, args.as_of, placed, placed_by_vendor(report), _categories(result.evidence))
     if args.json:
-        print(json.dumps({
+        print(_dump({
             "as_of": exp.as_of, "snapshot": snap.id, "placed": list(exp.placed), "unknown": list(exp.unknown),
             "lines": _ordered(exp),
             "vendors": [{"name": v.name, "behind": [org_label(p) for p in v.parents],
@@ -132,7 +133,7 @@ def _exposure(args) -> int:
     for l in lines or ["Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction."]:
         print(f"  {l}")
     if exp.unknown:
-        print(f"  Not yet in the Atlas: {unknown_text(exp.unknown)}.")
+        print(f"  Seen in the repository, not linked to an Atlas record: {unknown_text(exp.unknown)}.")
     print("  This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires.")
     print(f"  {_credit()}")
     return 0
@@ -156,9 +157,14 @@ def _resolve_org(atlas, query: str, as_of: str):
         top = [h for h in hits if h not in owned]
         parents = [h for h in top if subsidiaries(atlas, h, as_of) - {h}]
         hits = top if len(top) == 1 else parents if len(parents) == 1 else hits
+    if len(hits) > 1:
+        weight = {h: sum(1 for c in atlas.true_at(as_of) if h in (c.subject, c.object)) for h in hits}
+        best = max(weight.values())
+        leaders = [h for h in hits if weight[h] == best]
+        hits = leaders if len(leaders) == 1 else hits
     if len(hits) == 1:
         return hits[0], None
-    return None, (f"no organization in the Atlas matches {query!r}" if not hits else f"{query!r} matches several: {', '.join(hits)}")
+    return None, (f"no organization in the Atlas matches {query!r}" if not hits else f"{query!r} matches several: {', '.join(org_label(h) for h in hits)}. Say which, in more words.")
 
 
 def _sphere(args) -> int:
@@ -178,7 +184,7 @@ def _sphere(args) -> int:
     inside = sorted(subsidiaries(atlas, org, args.as_of) - {org})
     snap = atlas.snapshot()
     if args.json:
-        print(json.dumps({"org": org, "as_of": args.as_of, "snapshot": snap.id, "controls": inside,
+        print(_dump({"org": org, "as_of": args.as_of, "snapshot": snap.id, "controls": inside,
                           "ties": [{"vendor": t.vendor, "relationship": t.relationship, "note": t.note, "status": t.status,
                                     "claim": t.claim[:12]} for t in ties]}, indent=2))
         return 0
@@ -203,7 +209,7 @@ def _fingerprint_cmd(args) -> int:
     report = analyze(result.evidence)
     fp = compute_fingerprint(report, result.evidence, atlas, args.as_of)
     if args.json:
-        print(json.dumps({"snapshot": snapshot.current().snapshot_id, "as_of": fp.as_of, "method": fp.version, "providers": fp.providers, "ultimate_parents": fp.ultimate_parents,
+        print(_dump({"as_of": fp.as_of, "method": fp.version, "providers": fp.providers, "ultimate_parents": fp.ultimate_parents,
                           "jurisdictions": fp.jurisdictions,
                           "research_coverage": [{"label": l, "done": k, "of": m} for l, k, m in fp.coverage],
                           "dimensions": [{"name": d.label, "score": d.score, "arithmetic": d.why} for d in fp.dimensions]}, indent=2))
@@ -234,7 +240,7 @@ def _coverage(args) -> int:
             documented += sum(1 for n in names if st[n][0] == "documented")
             researched += sum(1 for n in names if dz.researched(st[n][0]))
     if args.json:
-        print(json.dumps({"snapshot": snapshot.current().snapshot_id, "as_of": args.as_of, "cells": cells, "documented": documented, "researched": researched,
+        print(_dump({"as_of": args.as_of, "cells": cells, "documented": documented, "researched": researched,
                           "providers": [{"name": n, "category": c, **dict(zip(names, s))} for n, c, s, _ in rows]}, indent=2))
         return 0
     mark = {"documented": "x", "not_disclosed": "n", "gap": "o", "unresearched": "."}
@@ -267,7 +273,7 @@ def _dossier(args) -> int:
     snap = atlas.snapshot()
     title = org_label(org)
     if args.json:
-        print(json.dumps({"org": org, "as_of": args.as_of, "snapshot": snap.id,
+        print(_dump({"org": org, "as_of": args.as_of, "snapshot": snap.id,
                           "states": {k: {"state": v[0], "note": v[1]} for k, v in st.items()},
                           "unresolved": list(d.unresolved) if d else []}, indent=2))
         return 0
@@ -314,6 +320,7 @@ def _dossier(args) -> int:
     for rname, (state, why) in st.items():
         if state in ("gap", "not_disclosed"):
             print(f"    {rname}: {why}")
+    print(f"  {_credit()}")
     return 0
 
 
@@ -330,31 +337,30 @@ def main(argv=None) -> int:
 
 
 def _main(argv=None) -> int:
+    def _day(text: str) -> str:
+        try:
+            date.fromisoformat(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"{text!r} is not a date; write it as YYYY-MM-DD") from None
+        return text
     p = argparse.ArgumentParser(prog="living-atlas")
     p.add_argument("--snapshot", metavar="DIR", help="read this signed snapshot folder instead of the one installed with the product")
     sub = p.add_subparsers(dest="cmd", required=True)
-    v = sub.add_parser("verify"); v.add_argument("log")
-    a = sub.add_parser("as-of"); a.add_argument("log"); a.add_argument("--valid", required=True)
-    a.add_argument("--known"); a.add_argument("--subject"); a.add_argument("--predicate")
-    c = sub.add_parser("chain"); c.add_argument("log"); c.add_argument("org"); c.add_argument("--valid", required=True)
-    c.add_argument("--known")
-    h = sub.add_parser("changes"); h.add_argument("log"); h.add_argument("--known-from", required=True)
-    h.add_argument("--known-to", required=True)
     m = sub.add_parser("map", help="read a repository and draw where its architecture runs")
     m.add_argument("path"); m.add_argument("--out", help="where to write the HTML page")
     m.add_argument("--json", action="store_true", help="print the findings as JSON instead of text")
     x = sub.add_parser("exposure", help="who owns, hosts and controls the providers a repository uses")
-    x.add_argument("path"); x.add_argument("--as-of", default=date.today().isoformat(), help="a date, YYYY-MM-DD")
-    x.add_argument("--since", help="compare with this earlier date instead")
+    x.add_argument("path"); x.add_argument("--as-of", type=_day, default=date.today().isoformat(), help="a date, YYYY-MM-DD")
+    x.add_argument("--since", type=_day, help="compare with this earlier date instead")
     x.add_argument("--json", action="store_true")
     sp = sub.add_parser("sphere", help="what one organization touches across a repository")
-    sp.add_argument("path"); sp.add_argument("org"); sp.add_argument("--as-of", default=date.today().isoformat()); sp.add_argument("--json", action="store_true")
+    sp.add_argument("path"); sp.add_argument("org"); sp.add_argument("--as-of", type=_day, default=date.today().isoformat()); sp.add_argument("--json", action="store_true")
     fpc = sub.add_parser("fingerprint", help="the Sovereignty Fingerprint of a repository")
-    fpc.add_argument("path"); fpc.add_argument("--as-of", default=date.today().isoformat()); fpc.add_argument("--json", action="store_true")
+    fpc.add_argument("path"); fpc.add_argument("--as-of", type=_day, default=date.today().isoformat()); fpc.add_argument("--json", action="store_true")
     dsr = sub.add_parser("dossier", help="the standard research dossier for one provider")
-    dsr.add_argument("provider"); dsr.add_argument("--as-of", default=date.today().isoformat()); dsr.add_argument("--json", action="store_true")
+    dsr.add_argument("provider"); dsr.add_argument("--as-of", type=_day, default=date.today().isoformat()); dsr.add_argument("--json", action="store_true")
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
-    cv.add_argument("--as-of", default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
+    cv.add_argument("--as-of", type=_day, default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
     if args.snapshot is not None:
         snapshot.use(args.snapshot)
@@ -368,24 +374,7 @@ def _main(argv=None) -> int:
         return _dossier(args)
     if args.cmd == "map":
         return _map(args)
-    if args.cmd == "exposure":
-        return _exposure(args)
-    try:
-        atlas = Atlas.load(args.log)
-        if args.cmd == "verify":
-            s = atlas.snapshot()
-            out = {"claims": len(atlas), "snapshot": s.id, "root": s.root}
-        elif args.cmd == "as-of":
-            out = [_row(x) for x in atlas.true_at(args.valid, args.known, subject=args.subject, predicate=args.predicate)]
-        elif args.cmd == "chain":
-            out = _tree(atlas.chain(args.org, args.valid, args.known))
-        else:
-            added, retired = atlas.changes_known(args.known_from, args.known_to)
-            out = {"added": [_row(x) for x in added], "retired": [_row(x) for x in retired]}
-    except (OSError, ValueError, KeyError) as e:
-        print(f"living-atlas: {e}", file=sys.stderr)
-        return 2
-    print(json.dumps(out, indent=2, sort_keys=True))
+    return _exposure(args)
     return 0
 
 

@@ -1,11 +1,12 @@
 import json
 
-from living_atlas.cli import main
+from living_atlas.cli import main as product_main
+import atlas_log
 from test_store import acquisition_atlas
 
 
 def run(capsys, *args):
-    code = main(list(args))
+    code = atlas_log.main(list(args))
     out = capsys.readouterr()
     return code, out.out, out.err
 
