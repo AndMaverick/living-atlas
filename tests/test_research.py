@@ -170,3 +170,37 @@ def test_the_package_imports_nothing_that_can_reach_the_network():
     banned = re.compile(r"^\s*(import|from)\s+(urllib|socket|requests|http|subprocess|ssl|ftplib|smtplib|telnetlib)\b", re.M)
     hits = [f for f in os.listdir(root) if f.endswith(".py") and banned.search(open(os.path.join(root, f), encoding="utf-8").read())]
     assert hits == []
+
+
+# --- snapshot export: what the commercial product receives ---------------------------------------------
+
+import export_snapshot as es  # noqa: E402
+
+
+def test_exported_snapshot_verifies_and_carries_only_shipping_files(tmp_path):
+    out = str(tmp_path / "snap")
+    meta = es.export(out)
+    assert es.verify(out) == []
+    assert meta["snapshot_id"] == load_atlas().snapshot().id
+    names = set(meta["files"])
+    assert "claims.jsonl" in names and "targets.json" in names
+    private = ("sources/", "OBSERVATIONS", "findings", "evidence", "manifest")
+    assert not any(p in n for n in names for p in private)
+    assert sorted(os.listdir(out)) == ["SNAPSHOT.json", "claims.jsonl", "dossiers", "targets.json"]
+
+
+def test_a_changed_or_extra_file_fails_verification(tmp_path):
+    out = str(tmp_path / "snap")
+    es.export(out)
+    with open(os.path.join(out, "targets.json"), "a") as f:
+        f.write("\n")
+    assert any("targets.json has changed" in p for p in es.verify(out))
+    (tmp_path / "snap" / "extra.txt").write_text("x")
+    assert any("extra.txt is not listed" in p for p in es.verify(out))
+
+
+def test_a_snapshot_is_written_once(tmp_path):
+    out = str(tmp_path / "snap")
+    es.export(out)
+    with pytest.raises(SystemExit):
+        es.export(out)

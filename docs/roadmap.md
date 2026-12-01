@@ -93,3 +93,11 @@ The first 50 providers are listed in `living_atlas/data/atlas/targets.json` acro
 
 
 Method 0.2 replaced 0.1 after a real repository showed ownership transparency at 0 for a provider whose owners are documented, because one owner's domicile had not been researched. That penalised the Atlas's gap, not the architecture.
+
+## Decisions of 2026-12-01 (end of this development cycle)
+
+1. No telemetry. The scanner stays local with no account, upload, external processing, usage tracking or network call. Measurement comes from the marketplace's aggregate figures. See `docs/release/readiness.md`.
+2. The Atlas and sovereign.map are separate. The product receives versioned snapshots cut by `tools/export_snapshot.py`. See `docs/architecture/separation.md`.
+3. The Agensi conversation is prepared, not started. See `docs/release/agensi-brief.md`. The price stays at $40.
+
+Feature development is frozen until the first paying customer. The remaining work is research, not features: first hand reading of the primary sources, then the private home for scheduled observations.

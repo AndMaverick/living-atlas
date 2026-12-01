@@ -21,16 +21,34 @@ Price stays at $40. Nothing here has been sent to Agensi or anyone else. Figures
 2. Archive primary documents for the public company filings with `tools/archive.py`, then re-run `tools/dispatch_analysis.py --evidence`.
 3. Publish nothing that quotes a statistic until its evidence package shows primary document anchors.
 
+## No telemetry
+
+Decided by AndMaverick, 2026-12-01. This is part of what the product is, not a setting.
+
+The scanner stays entirely local:
+
+- No account.
+- No repository uploads.
+- No external processing.
+- No usage tracking.
+- No network calls during analysis.
+
+The package imports no network or process modules, and a test enforces it. There is no opt in reporting and no feedback line in the output. Anything that would send a signal off the machine is out of scope for this product, including in later versions, unless AndMaverick reverses this decision in writing.
+
 ## What the first release measures
 
-| Question | Measurable without telemetry | How |
-| --- | --- | --- |
-| First run completion | Partly | The tool is read only and local. Agensi's own install and purchase counts show reach. Completion needs the reader to say so, so the output should end with one plain line asking whether the first discovery was a surprise. That line is not built yet. |
-| Voluntary second run | Not from the tool | Distinct run fingerprints appear on every page. A second run can be counted only if the user shares or returns it, or if opt in reporting is added. |
-| Free to paid conversion | Yes, if Agensi reports it | Ask Agensi for downloads of the free runs against paid purchases. |
-| Organic sharing | Yes | Count public pages and posts carrying "AndMaverick Living Atlas, snapshot" or a run fingerprint. |
+Measurement comes from the marketplace, not from the tool.
 
-Adding any automatic reporting would change the promise that nothing leaves the machine, so it is a decision for AndMaverick, not a default.
+| Question | Where the answer comes from |
+| --- | --- |
+| Reach | Agensi's own page views, installs and purchases |
+| Free to paid conversion | Aggregate figures from Agensi, if it reports downloads of any free offer against paid purchases |
+| Price response | Purchases at $40 held constant. No discount is tested before there is customer evidence. |
+| Organic sharing | Public pages and posts that carry "AndMaverick Living Atlas, snapshot" or a run fingerprint, counted by searching public sources |
+| Returns and refunds | Agensi's aggregate figures, if available |
+| Customer comments | Reviews and messages the customer chooses to send through the marketplace |
+
+First run completion and voluntary second run cannot be measured, because measuring them would need tracking. They are given up on purpose. Reviews and the marketplace's aggregate numbers stand in for them. What analytics Agensi can provide is the first question in `docs/release/agensi-brief.md`.
 
 ## Keeping history from the first day
 
