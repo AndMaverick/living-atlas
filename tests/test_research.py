@@ -230,3 +230,18 @@ def test_archive_reads_text_out_of_a_pdf():
     out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)
     assert ar.grade("Amazon Web Services, Inc. Delaware", ar.to_text(out)) == "exact"
     assert ar.to_text(b"%PDF-1.4 not really a pdf") == ""
+
+
+def test_reassessment_record_covers_every_claim_with_a_known_grade():
+    import json
+    import os
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    rec = json.load(open(os.path.join(root, "docs", "findings", "evidence-reassessment-2026-12-01.json"), encoding="utf-8"))
+    believed = [json.loads(l) for l in open(os.path.join(root, "living_atlas", "data", "atlas", "claims.jsonl"), encoding="utf-8")]
+    assert len(rec["claims"]) == len(believed)
+    keys = {(c["subject"], c["predicate"], c["object"], c["valid_from"]) for c in believed}
+    assert {(r["s"], r["p"], r["o"], r["vf"]) for r in rec["claims"]} == keys
+    for r in rec["claims"]:
+        assert r["grade"] in {"A", "B", "C", "D", "U", "S"}
+        if r["grade"] in {"C", "D", "U"}:
+            assert r.get("note") or r["tier"] == "independent_reporting"

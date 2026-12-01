@@ -29,6 +29,7 @@ Built by `tools/build_release.py` from a reduced snapshot signed with the perman
 | The release key | Done. Generated on AndMaverick's computer, kept outside every repository. Backup is his to make. |
 | Cryptography | Uses the `cryptography` package for signing and verification. No custom cryptography in the product. |
 | First scheduled source review | Run once by hand on GitHub. 54 of 54 primary pages fetched, including SEC filings. See `docs/findings/primary-verification-2026-12-01.md`. |
+| Claims graded against primary pages | 136 of 147 evidenced claims grade A, 6 grade C, 5 grade D. See `docs/findings/evidence-reassessment-2026-12-01.md`. A second human read is open. |
 | Primary quotes confirmed | 50 of 268 quoted passages found in the primary words. No claim is re-anchored yet. |
 | Key backup | Encrypted backup in Drive and beside the key. Rotation and recovery in `docs/release/key-rotation.md`. |
 | Independent audit | Not done. The package was inspected by hand from the unzipped archive by the same author, which is not independent. |
