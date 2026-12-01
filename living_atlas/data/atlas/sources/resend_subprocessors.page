@@ -1,0 +1,31 @@
+---
+title: Subprocessors
+slug: subprocessors
+description: 'See the full list of data subprocessors.'
+updated_at: '2026-11-05'
+---
+
+## List of Subprocessors
+
+- **Amazon Web Services, Inc. (USA)**: Third party hosting and sending provider
+- **Anthropic, PBC (USA)**: Artificial Intelligence
+- **Attio Limited (USA)**: Customer relationship management
+- **Cloudflare, Inc. (USA)**: Web application firewall
+- **Datadog, Inc. (USA)**: Infrastructure monitoring
+- **Elastic N.V. (USA)**: In-app search
+- **Estuary Technologies, Inc. (USA)**: Data pipeline
+- **Google, Inc. (USA)**: Email communications and analytics
+- **Inngest Inc (USA)**: Background jobs
+- **Liveblocks, Inc. (USA)**: In-app collaboration
+- **Metabase, Inc. (USA)**: Product analytics
+- **Not Just Tickets Limited (USA)**: Support platform (Plain)
+- **PlanetScale, Inc. (USA)**: Database hosting
+- **Retool, Inc. (USA)**: Internal admin tools
+- **Salesforce, Inc. (USA)**: Team communication (Slack)
+- **Snowflake Inc. (USA)**: Data warehouse
+- **Stripe, Inc. (USA)**: Payment processing
+- **Supabase, Inc (USA)**: Database and user authentication
+- **Svix Inc. (USA)**: Webhook services
+- **Tinybird Inc. (USA)**: Data analytics
+- **TypeSafe AI, Inc. (USA)**: Artificial Intelligence
+- **Vercel Inc. (USA)**: Server hosting

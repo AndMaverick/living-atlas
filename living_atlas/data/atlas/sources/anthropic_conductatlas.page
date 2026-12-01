@@ -1,0 +1,1522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthropic Sub-Processors | ConductAtlas</title>
+  <link rel="canonical" href="https://conductatlas.com/platform/anthropic/anthropic-sub-processors/">
+  
+  <meta name="description" content="Track changes to Anthropic's Sub-Processors. View version history, summaries, and get alerted when this document is updated. Monitored daily by ConductAtlas.">
+  <meta property="og:title" content="Anthropic Sub-Processors | ConductAtlas">
+  <meta property="og:description" content="Track changes to Anthropic's Sub-Processors. This document lists the outside companies Anthropic sends user data to, what each company does with it, and which Anthropic products are involved. Ev…">
+  <meta property="og:url" content="https://conductatlas.com/platform/anthropic/anthropic-sub-processors/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ConductAtlas">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Anthropic Sub-Processors | ConductAtlas">
+  <meta name="twitter:description" content="This document lists the outside companies Anthropic sends user data to, what each company does with it, and which Anthropic products are involved. Every Anthropic product routes data through at least…">
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://conductatlas.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Platforms", "item": "https://conductatlas.com/platforms/"},
+      {"@type": "ListItem", "position": 3, "name": "Anthropic", "item": "https://conductatlas.com/platform/anthropic/"},
+      {"@type": "ListItem", "position": 4, "name": "Anthropic Sub\u002DProcessors", "item": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"}
+    ]
+  }</script>
+
+  
+  <!-- Article JSON-LD (only when summary exists, and not when its analysis is withdrawn) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Anthropic Sub\u002DProcessors",
+    "description": "This document lists the outside companies Anthropic sends user data to, what each company does with it, and which Anthropic products are involved. Every Anthropic product routes data through at least…",
+    "author": {
+      "@type": "Organization",
+      "name": "ConductAtlas",
+      "url": "https://conductatlas.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ConductAtlas",
+      "url": "https://conductatlas.com/"
+    },
+    "datePublished": "2026-07-06T22:43:25.902421+00:00",
+    "dateModified": "2026-07-09T14:51:04.518278+00:00",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    },
+    "about": {
+      "@type": "Organization",
+      "name": "Anthropic"
+    },
+    "articleSection": "Policy Analysis",
+    "keywords": "Anthropic, Anthropic Sub\u002DProcessors, platform policy, terms of service, privacy policy"
+  }
+  </script>
+
+  <!-- FAQPage JSON-LD — gated like Key Facts: every answer quotes a verified excerpt, then labels our reading (atlas/key_facts.py) -->
+  
+  
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--body, #334155);
+      background: var(--bg, #f6f7f9);
+      padding-bottom: 64px;
+    }
+
+    /* Page */
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--muted,#64748b);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .breadcrumb a { color:var(--ink); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { color: var(--line-2); }
+    .breadcrumb .current { color: var(--faint,#94a3b8); }
+
+    /* Header */
+    .page-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-header h1 {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 600;
+      color: #F1F5F9;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .header-entity {
+      font-size: 16px;
+      color: var(--muted,#64748b);
+      margin-bottom: 10px;
+    }
+    .header-entity a {
+      color:var(--ink);
+      text-decoration: none;
+    }
+    .header-entity a:hover { text-decoration: underline; }
+    .header-meta {
+      font-size: 13px;
+      color: var(--faint,#94a3b8);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats-section {
+      display: flex;
+      background: var(--surface,#ffffff);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+    .stat {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink,#0f172a);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat-number.high   { color: var(--danger,#b91c1c); }
+    .stat-number.medium { color: var(--warn,#b45309); }
+    .stat-number.low    { color: var(--ok,#15803d); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted,#64748b);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Severity sections */
+    .severity-section { margin-bottom: 24px; }
+    .severity-heading {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 6px 6px 0 0;
+      margin-bottom: 0;
+      border: 1px solid;
+      border-bottom: none;
+    }
+    .severity-heading.high   { background: var(--sev-high-bg,var(--sev-high-bg)); color: var(--sev-high,var(--sev-high)); border-color: var(--sev-high-bg,var(--sev-high-bg)); }
+    .severity-heading.medium { background:var(--sev-medium-bg); color: var(--sev-medium,var(--sev-medium)); border-color: #fde68a; }
+    .severity-heading.low    { background: var(--sev-low-bg,var(--sev-low-bg)); color: var(--sev-low,var(--sev-low)); border-color: var(--sev-low-bg,var(--sev-low-bg)); }
+
+    /* Provision cards */
+    .provision-list { list-style: none; }
+    .provision-card {
+      background: var(--surface,#ffffff);
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      margin-bottom: 0;
+      border-top: none;
+      transition: background 0.15s;
+    }
+    .provision-card:last-child {
+      border-radius: 0 0 6px 6px;
+    }
+    .provision-card:hover { background: var(--surface-2,var(--surface-2,#f8fafc)); }
+    .provision-card + .provision-card { border-top: 1px solid var(--line); }
+
+    .provision-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink,#0f172a);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .provision-name:hover { color:var(--ink); }
+    .provision-excerpt {
+      font-size: 14px;
+      color: var(--body,#334155);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+    .provision-date {
+      font-size: 12px;
+      color: var(--faint,#94a3b8);
+    }
+
+    /* Change history */
+    .change-history { margin-bottom: 40px; }
+    .change-history-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink,#0f172a);
+      margin-bottom: 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+    .section-intro {
+      font-size: 14px;
+      color: var(--muted,#64748b);
+      margin-bottom: 16px;
+    }
+    .change-event-card {
+      background: var(--surface,#ffffff);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--line-2);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .event-header h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink,#0f172a);
+      margin: 0;
+    }
+    .event-field {
+      font-size: 14px;
+      color: var(--body,#334155);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .event-field:last-child { margin-bottom: 0; }
+    .event-field strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--faint,#94a3b8);
+      margin-bottom: 3px;
+    }
+    .no-changes {
+      font-size: 14px;
+      color: var(--muted,#64748b);
+      padding: 16px 0;
+    }
+
+    /* Evidence provenance */
+    .provenance { margin-bottom: 32px; }
+    .provenance-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink,#0f172a);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+    .provenance-card {
+      background: var(--surface,#ffffff);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .provenance-row {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--body,#334155);
+      margin-bottom: 10px;
+      align-items: baseline;
+    }
+    .provenance-row:last-child { margin-bottom: 0; }
+    .provenance-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--faint,#94a3b8);
+      white-space: nowrap;
+      min-width: 100px;
+    }
+    .provenance-hash {
+      font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+      font-size: 12px;
+      color: var(--body,#334155);
+      word-break: break-all;
+    }
+    .provenance-url {
+      color:var(--ink);
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 13px;
+    }
+    .provenance-url:hover { text-decoration: underline; }
+    .provenance-checks {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .provenance-check {
+      font-size: 13px;
+      color: var(--ok,#15803d);
+      font-weight: 500;
+    }
+
+    /* Change timeline */
+    .timeline { margin-bottom: 40px; }
+    .timeline-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink,#0f172a);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+    .timeline-list { list-style: none; }
+    .timeline-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink,#0f172a);
+      margin-bottom: 4px;
+    }
+    .timeline-label {
+      font-size: 14px;
+      color: var(--muted,#64748b);
+      margin-bottom: 6px;
+    }
+    .timeline-summary {
+      font-size: 14px;
+      color: var(--body,#334155);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .timeline-diff-link {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--surface,#ffffff);
+      background: var(--navy,#1a2940);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 5px;
+      transition: background 0.15s;
+    }
+    .timeline-diff-link:hover { background: var(--navy,#1a2940); }
+    .timeline-hash {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--line-2);
+      margin-top: 6px;
+    }
+    .timeline-severity {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+    .sev-high   { background: var(--sev-high-bg,var(--sev-high-bg)); color: var(--sev-high,var(--sev-high)); }
+    .sev-medium { background:var(--sev-medium-bg); color: var(--sev-medium,var(--sev-medium)); }
+    .sev-low    { background: var(--sev-low-bg,var(--sev-low-bg)); color: var(--sev-low,var(--sev-low)); }
+
+    .severity-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .severity-badge.severity-high   { background: var(--sev-high-bg,var(--sev-high-bg)); color: var(--sev-high,var(--sev-high)); }
+    .severity-badge.severity-medium { background:var(--sev-medium-bg); color: var(--sev-medium,var(--sev-medium)); }
+    .severity-badge.severity-low    { background: var(--sev-low-bg,var(--sev-low-bg)); color: var(--sev-low,var(--sev-low)); }
+    .severity-badge.severity-unknown { background: var(--line); color: var(--muted,#64748b); }
+
+    @media (max-width: 600px) {
+      .page { padding: 24px 16px 0; }
+      .stats-section { flex-wrap: wrap; }
+      .stat { min-width: 50%; border-bottom: 1px solid var(--line, var(--line); }
+    }
+  </style>
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KH9N3MC788"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KH9N3MC788');
+</script>
+
+<script async src="https://plausible.io/js/pa-nHWqvjhDRQzal44JDeE-m.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script>
+  /* Canonical CTA analytics. Any element with data-cta="<name>" fires a
+     single Plausible "CTA: <name>" goal on click, tagged with the page path,
+     so conversion is measurable per CTA and per page. Also mirrors to GA. */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-cta]');
+    if (!el) return;
+    var name = el.getAttribute('data-cta') || 'unknown';
+    var page = location.pathname;
+    try { if (window.plausible) plausible('CTA: ' + name, { props: { cta: name, page: page } }); } catch (err) {}
+    try { if (window.gtag) gtag('event', 'cta_click', { cta: name, page: page }); } catch (err) {}
+  }, true);
+</script>
+
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* DARK theme — source of truth: the homepage / previous pricing + vertical
+       pages. Dark navy/slate ground, gold reserved for CTAs + key accents. */
+    --bg: #0F172A;        /* page background — dark navy/slate */
+    --surface: #1E293B;   /* cards */
+    --surface-2: #172033; /* subtle raised / inset panel */
+    --surface-neutral: #2B2B2E; /* neutral charcoal (non-navy) — CTA banner ground */
+
+    /* Ink: light text on the dark ground */
+    --ink: #E2E8F0;      /* headings */
+    --body: #E2E8F0;     /* body copy */
+    --muted: #94A3B8;    /* slate secondary */
+    --faint: #64748B;    /* labels, meta */
+
+    /* Brand: the dark navy ground */
+    --navy: #0F172A;
+    --navy-700: #1E293B;
+    --navy-900: #0B1220;
+
+    /* Brass gold accent: PRIMARY CTAs + small key accents only. */
+    --accent: #E8C36A;
+    --accent-strong: #D4B84A;
+    --accent-soft: rgba(232,195,106,0.12);
+    --accent-line: rgba(232,195,106,0.32);  /* subtle gold border/outline */
+
+    /* Feedback */
+    --danger: #ef4444;
+    --danger-text: #F87171;
+    --danger-soft: rgba(239,68,68,0.12);
+    --ok: #34d399;
+    --ok-soft: rgba(52,211,153,0.12);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251,191,36,0.14);
+    --info: #60A5FA;
+    --info-soft: rgba(96,165,250,0.14);
+
+    /* Semantic SEVERITY scale (low → medium → high → critical = amber → orange →
+       red → deep red). Deliberately DISTINCT from the brass CTA gold (--accent):
+       severity never reuses the brand gold. Used by every severity badge/chip/dot. */
+    --sev-low: #FBBF24;       --sev-low-bg: rgba(251,191,36,0.14);
+    --sev-medium: #FB923C;    --sev-medium-bg: rgba(251,146,60,0.15);
+    --sev-high: #F87171;      --sev-high-bg: rgba(248,113,113,0.15);
+    --sev-critical: #FCA5A5;  --sev-critical-bg: rgba(220,38,38,0.30);
+    --sev-unknown: #94A3B8;   --sev-unknown-bg: rgba(148,163,184,0.12);
+
+    /* Hairline borders (on dark) */
+    --line: #334155;
+    --line-2: #475569;
+
+    /* Radius / shadow */
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-pill: 999px;
+    /* Canonical CTA button shape — single source of truth. Rectangular, small
+       corner (matches the vendor-risk banner). Every CTA button references this. */
+    --cta-radius: 4px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.25);
+    --shadow: 0 6px 24px rgba(0,0,0,.35);
+
+    /* Spacing scale */
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+    --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
+
+    /* Type: Fraunces headlines, IBM Plex Sans body, IBM Plex Mono for data */
+    --font: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-head: 'Fraunces', Georgia, "Times New Roman", serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --fs-display: 44px;
+    --fs-h1: 32px;
+    --fs-h2: 21px;
+    --fs-lg: 17px;
+    --fs-body: 16px;
+    --fs-sm: 14px;
+    --fs-xs: 12px;
+    --lh-tight: 1.15;
+    --lh: 1.6;
+  }
+
+  /* Global page shell — every page that includes the design system is dark navy
+     by default, so templates never need to re-declare the base background/type. */
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--body); font-family: var(--font); font-size: var(--fs-body); line-height: var(--lh); -webkit-font-smoothing: antialiased; }
+
+  /* Headlines in Fraunces serif */
+  h1, h2, h3, .hero h1, .section-header h2, .section-title, .bottom-cta h2 { font-family: var(--font-head); }
+  /* Hero / display titles are WHITE (2026-07-24 direction: white Fraunces, never
+     gold — gold is reserved for small interactive accents only). */
+  .hero h1, .hero-title, .page-hero h1 { color: #F1F5F9; }
+  /* Inline text links + breadcrumbs are text-gold (legible on navy), one colour
+     site-wide. Structural links (nav, footer, cards) keep their own colour via
+     higher-specificity/inline rules. This include loads after page styles, so it
+     also repairs links that fell back to the browser blue/purple defaults. */
+  /* Gold link colour applies to text links only — never to button/CTA anchors
+     (any class containing "btn" or "cta"). `:where()` keeps specificity at a
+     bare `a`, so plain links are unaffected while every gold-filled button
+     keeps its own navy text in all states, including :visited, site-wide. */
+  a:where(:not([class*="btn"]):not([class*="cta"])) { color: var(--gold-link); }
+  a:where(:not([class*="btn"]):not([class*="cta"])):visited { color: var(--gold-link); }
+  .breadcrumb a, .breadcrumbs a, .crumbs a, nav.breadcrumb a,
+  .meta-value a, .meta-val a, .a-val a, .archive-meta-val a, .change-key a,
+  dd a, .doc-context a { color: var(--gold-link); }
+  /* Provenance / data / small eyebrow labels in IBM Plex Mono */
+  .ds-eyebrow, .ds-mono, .mono, code, kbd, samp { font-family: var(--font-mono); }
+
+  /* Buttons */
+  .ds-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: var(--font); font-size: var(--fs-sm); font-weight: 600; line-height: 1;
+    padding: 12px 22px; border-radius: var(--radius-sm); text-decoration: none;
+    cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .ds-btn-primary { background: var(--accent); color: var(--navy); }
+  .ds-btn-primary:hover { background: var(--accent-strong); color: var(--navy); text-decoration: none; }
+  .ds-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .ds-btn-secondary:hover { border-color: var(--accent); color: var(--ink); text-decoration: none; }
+  .ds-btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.28); }
+  .ds-btn-ghost:hover { border-color: rgba(255,255,255,.6); color: #fff; text-decoration: none; }
+
+  /* Eyebrow label */
+  .ds-eyebrow { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+
+  /* Restrained accent badge (the only routine use of the accent colour) */
+  .ds-badge {
+    display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; padding: 3px 9px; border-radius: var(--radius-pill);
+    background: var(--accent-soft); color: var(--accent);
+  }
+
+  /* Surface card */
+  .ds-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+
+  @media (max-width: 720px) {
+    :root { --fs-display: 30px; --fs-h1: 24px; }
+  }
+
+  /* ============================================================
+     lp-* : shared landing / section layout system.
+     aipolicydesk-style composition on our navy + gold:
+     left-aligned paired heroes, eyebrow-labelled card-grid
+     sections. White Fraunces headlines; gold ONLY on eyebrows,
+     CTAs, "→" links, badges, icons. Reuse these across pages —
+     do not hardcode hex. --gold-link is a brighter gold so text
+     links stay legible on navy.
+     ============================================================ */
+  :root { --gold-link: #F0D488; }
+
+  .lp-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .lp-eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); display: inline-block; }
+
+  .lp-section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .lp-section.first { border-top: none; }
+  .lp-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  .lp-section-head h2 { font-family: var(--font-head); font-weight: 600; color: #F1F5F9; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin-top: 6px; }
+  .lp-more { font-size: 14px; font-weight: 600; color: var(--gold-link); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .lp-more:hover { text-decoration: underline; }
+
+  /* Paired hero (text + a functional panel) */
+  .lp-hero { border-bottom: 1px solid var(--line); }
+  .lp-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+  .lp-hero h1 { font-family: var(--font-head); font-size: 42px; font-weight: 600; color: #F1F5F9; line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 20px; max-width: 16ch; }
+  .lp-hero-sub { font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 48ch; margin-bottom: 14px; }
+  .lp-hero-note { font-size: 13px; color: var(--faint); margin-bottom: 26px; }
+  /* Single-column hero variant for pages with no side panel */
+  .lp-hero-single { padding: 64px 0 44px; }
+  .lp-hero-single h1, .lp-hero-single .lp-hero-sub { max-width: 40ch; }
+
+  .lp-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .lp-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--accent); color: var(--navy); font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: var(--cta-radius); text-decoration: none; border: 1px solid transparent; transition: background .15s; }
+  .lp-btn-primary:hover { background: var(--accent-strong); color: var(--navy); text-decoration: none; }
+  .lp-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: transparent; color: #F1F5F9; font-size: 14px; font-weight: 600; padding: 12px 22px; border-radius: var(--cta-radius); border: 1px solid var(--line-2); text-decoration: none; transition: border-color .15s, color .15s; }
+  .lp-btn-secondary:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+  /* Buttons keep their own high-contrast text in EVERY state and context —
+     including :visited (the global `a:visited` gold rule would otherwise wash a
+     gold-filled button out to light gold once its target has been visited) and
+     inside .lp-prose. !important enforces the design invariant: a gold-filled
+     button is always navy text; an outlined button is always light. */
+  a.lp-btn-primary, a.lp-btn-primary:visited,
+  a.btn-primary, a.btn-primary:visited { color: var(--navy) !important; }
+  a.lp-btn-secondary, a.lp-btn-secondary:visited,
+  a.btn-secondary, a.btn-secondary:visited { color: #F1F5F9 !important; }
+  a.lp-btn-following, a.lp-btn-following:visited { color: var(--ok) !important; }
+
+  /* Side panel: live list / stacks / facts */
+  .lp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 8px 12px; box-shadow: var(--shadow); }
+  .lp-panel-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .lp-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); flex-shrink: 0; }
+  .lp-row { display: block; padding: 13px 14px; border-radius: var(--radius-sm); text-decoration: none; transition: background .15s; }
+  .lp-row + .lp-row { border-top: 1px solid var(--line); }
+  .lp-row:hover { background: var(--surface-2); text-decoration: none; }
+  .lp-row-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 3px; }
+  .lp-row-title { font-size: 14px; font-weight: 600; color: #F1F5F9; }
+  .lp-row-sub { font-size: 12px; color: var(--muted); }
+  .lp-row-arrow { color: var(--gold-link); font-weight: 700; }
+  .lp-panel-foot { padding: 12px 14px 6px; text-align: center; }
+  .lp-panel-foot a { font-size: 13px; font-weight: 600; color: var(--gold-link); text-decoration: none; }
+  .lp-panel-foot a:hover { text-decoration: underline; }
+
+  /* Meta strip */
+  .lp-metastrip { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 22px 0; font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+  .lp-metastrip .mval { color: var(--body); font-weight: 500; }
+  .lp-metastrip .mdot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 9px; vertical-align: middle; }
+
+  /* Simple left-aligned page header (data / index pages, no side panel) */
+  .lp-pagehead { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+  .lp-pagehead h1 { font-family: var(--font-head); font-size: 34px; font-weight: 600; color: #F1F5F9; line-height: 1.12; letter-spacing: -.02em; margin: 12px 0 10px; }
+  .lp-pagehead p { font-size: 16px; color: var(--muted); max-width: 62ch; line-height: 1.6; }
+
+  /* Card grids */
+  .lp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lp-cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .lp-cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .lp-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .lp-card:hover { border-color: var(--line-2); box-shadow: var(--shadow); transform: translateY(-2px); text-decoration: none; }
+  .lp-card-icon { width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; flex-shrink: 0; }
+  .lp-card-icon svg { width: 18px; height: 18px; }
+  .lp-card-meta { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 8px; }
+  .lp-card h3 { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: #F1F5F9; line-height: 1.25; margin-bottom: 8px; letter-spacing: -.01em; }
+  .lp-card p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+  .lp-card-cta { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--gold-link); }
+
+  /* Tag chip */
+  .lp-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--body); background: var(--surface-2); border: 1px solid var(--line); padding: 3px 9px; border-radius: 5px; display: inline-block; }
+
+  /* ===== Canonical SEVERITY scale — ONE definition, applied everywhere =====
+     Uses the --sev-* semantic tokens (amber→orange→red→deep-red), distinct from
+     the brand gold. This include loads after page <style>, so these rules OVERRIDE
+     every page-local .severity-* / .lp-sev-* / .severity-badge.severity-* / .sev-dot
+     definition — severity is consistent site-wide from here. (Chips keep their pill
+     shape; only the colour scale is standardised.) */
+  .lp-sev, .severity-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 12px; white-space: nowrap; }
+  .lp-sev-low,      .severity-low,      .severity-badge.severity-low      { background: var(--sev-low-bg);      color: var(--sev-low); }
+  .lp-sev-medium,   .severity-medium,   .severity-badge.severity-medium   { background: var(--sev-medium-bg);   color: var(--sev-medium); }
+  .lp-sev-high,     .severity-high,     .severity-badge.severity-high     { background: var(--sev-high-bg);     color: var(--sev-high); }
+  .lp-sev-critical, .severity-critical, .severity-badge.severity-critical { background: var(--sev-critical-bg); color: var(--sev-critical); }
+  .lp-sev-unknown,  .severity-unknown,  .severity-badge.severity-unknown  { background: var(--sev-unknown-bg);  color: var(--sev-unknown); }
+  /* Severity dots (social_landing) — solid fill of the scale colour */
+  .sev-dot.severity-low { background: var(--sev-low); }
+  .sev-dot.severity-medium { background: var(--sev-medium); }
+  .sev-dot.severity-high { background: var(--sev-high); }
+  .sev-dot.severity-critical { background: var(--sev-critical); }
+
+  /* Bottom CTA band */
+  .lp-cta-band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface-2); text-align: center; padding: 60px 0; }
+  .lp-cta-band h2 { font-family: var(--font-head); font-size: 28px; font-weight: 600; color: #F1F5F9; letter-spacing: -.01em; margin-bottom: 12px; }
+  .lp-cta-band p { font-size: 15px; color: var(--muted); margin: 0 auto 24px; max-width: 48ch; }
+
+  /* ---- Canonical CTA system ----
+     Primary = .lp-btn-primary (gold filled). Secondary = .lp-btn-secondary
+     (outlined). Free hook / insight upsell = .lp-cta-link (gold text link).
+     One primary gold button per section; everything else outlined or text link. */
+  .lp-cta-link { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; color: var(--gold-link); text-decoration: none; background: none; border: none; padding: 0; cursor: pointer; }
+  .lp-cta-link:hover { text-decoration: underline; color: var(--gold-link); }
+  /* Following / owned state — outlined, calm, not a call to action */
+  .lp-btn-following { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--ok-soft); color: var(--ok); font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: var(--cta-radius); border: 1px solid transparent; text-decoration: none; white-space: nowrap; }
+
+  /* Navy CTA card with gold trim — the shared conversion block (end-of-post,
+     content upgrade). Gold top rule + gold eyebrow keep it on-brand. */
+  .lp-cta-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 24px 26px; margin: 32px 0; }
+  .lp-cta-card .lp-eyebrow { margin-bottom: 8px; }
+  .lp-cta-card h3 { font-family: var(--font-head); font-size: 20px; font-weight: 600; color: #F1F5F9; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 6px; }
+  .lp-cta-card p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0 0 18px; max-width: 60ch; }
+  /* Action row — wraps, big tap targets, stacks full-width on mobile */
+  .lp-cta-row { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+  .lp-cta-row .lp-btn-primary, .lp-cta-row .lp-btn-secondary, .lp-cta-row .lp-btn-following { min-height: 44px; }
+
+  @media (max-width: 560px) {
+    .lp-cta-row { flex-direction: column; align-items: stretch; }
+    .lp-cta-row .lp-btn-primary, .lp-cta-row .lp-btn-secondary, .lp-cta-row .lp-btn-following { width: 100%; }
+    .lp-cta-row .lp-cta-link { justify-content: center; padding: 6px 0; }
+  }
+
+  /* Compact inline CTA banner (data/detail pages) — a slim dark card with a subtle
+     gold border: gold eyebrow + one-line prompt on the left, a gold button on the
+     right. */
+  .lp-cta-inline { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin: 10px 0 28px; padding: 18px 24px; background: var(--surface-neutral); border: 1px solid var(--accent-line); border-radius: var(--radius); }
+  .lp-cta-inline .lp-cta-text { flex: 1 1 320px; min-width: 0; }
+  .lp-cta-inline .lp-eyebrow { display: block; margin-bottom: 5px; }
+  .lp-cta-inline .lp-cta-prompt { font-size: 14px; color: var(--body); line-height: 1.45; }
+  .lp-cta-inline .lp-cta-prompt strong { color: var(--ink); font-weight: 600; }
+  .lp-cta-inline .lp-cta-row { margin: 0; gap: 8px 12px; flex: 0 0 auto; }
+  .lp-cta-inline .lp-btn-primary, .lp-cta-inline .lp-btn-secondary { padding: 11px 22px; font-size: 14px; font-weight: 600; min-height: 0; border-radius: var(--radius-sm); }
+  .lp-cta-inline .lp-cta-link { font-size: 13px; color: var(--muted); }
+  .lp-cta-inline .lp-cta-link:hover { color: var(--gold-link); }
+  @media (max-width: 640px) {
+    .lp-cta-inline { align-items: stretch; }
+    .lp-cta-inline .lp-cta-row { width: 100%; }
+    .lp-cta-inline .lp-btn-primary, .lp-cta-inline .lp-btn-secondary { flex: 1 1 auto; text-align: center; }
+  }
+
+  /* Long-form prose (legal / methodology / docs) */
+  .lp-prose { max-width: 74ch; }
+  .lp-prose h2 { font-family: var(--font-head); color: #F1F5F9; font-size: 22px; margin: 34px 0 12px; }
+  .lp-prose h3 { font-family: var(--font-head); color: #F1F5F9; font-size: 18px; margin: 24px 0 8px; }
+  .lp-prose p, .lp-prose li { color: var(--body); font-size: 15px; line-height: 1.72; margin-bottom: 12px; }
+  .lp-prose a { color: var(--gold-link); }
+
+  /* Compact auth / form card, centred on the page */
+  .lp-formwrap { max-width: 420px; margin: 0 auto; padding: 64px 24px; }
+  .lp-formcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px; box-shadow: var(--shadow); }
+  .lp-field { display: block; width: 100%; padding: 11px 13px; font-size: 14px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--radius-sm); outline: none; }
+  .lp-field:focus { border-color: var(--accent); }
+  .lp-label { display: block; font-size: 13px; font-weight: 600; color: var(--body); margin-bottom: 6px; }
+
+  @media (max-width: 900px) {
+    .lp-hero-grid { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 40px; }
+    .lp-cards, .lp-cards-2, .lp-cards-4 { grid-template-columns: 1fr; }
+    .lp-section { padding: 40px 0; }
+  }
+</style>
+
+</head>
+<body>
+  
+<style>
+  .snav { background:var(--navy,#1a2940); border-bottom:1px solid rgba(255,255,255,.06); padding:0 24px; }
+  .snav-inner { max-width:1160px; margin:0 auto; display:flex; align-items:center; gap:28px; min-height:56px; flex-wrap:wrap; }
+  .snav-logo { font-weight:700; font-size:16px; letter-spacing:-0.01em; color:#fff; text-decoration:none; white-space:nowrap; }
+  .snav-toggle { display:none; }
+  .snav-burger { display:none; }
+  .snav-menu { display:flex; align-items:center; gap:28px; flex:1; }
+  .snav-links { display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+  .snav-links a { font-size:14px; color:#aeb8c7; text-decoration:none; }
+  .snav-links a:hover { color:#fff; }
+  .snav-auth { margin-left:auto; display:flex; align-items:center; gap:16px; }
+  .snav-acct { font-size:13px; font-weight:500; color:#cdd5e0; text-decoration:none; }
+  .snav-signout { font-size:13px; color:#8b97a8; text-decoration:none; white-space:nowrap; }
+  .snav-signin { font-size:13px; color:#aeb8c7; text-decoration:none; white-space:nowrap; }
+  .snav-cta { font-size:13px; font-weight:600; color:var(--navy,#0F172A); background:var(--accent,#E8C36A); padding:7px 15px; border-radius:var(--cta-radius); text-decoration:none; white-space:nowrap; }
+
+  @media (max-width: 760px) {
+    .snav-inner { gap:12px; }
+    .snav-burger {
+      display:flex; flex-direction:column; justify-content:center; gap:4px;
+      margin-left:auto; width:40px; height:38px; padding:9px 8px; cursor:pointer;
+      border:1px solid rgba(255,255,255,.16); border-radius:var(--cta-radius); background:transparent;
+    }
+    .snav-burger span { display:block; height:2px; background:#cdd5e0; border-radius:2px; transition:transform .2s, opacity .2s; }
+    .snav-menu { display:none; flex-basis:100%; flex-direction:column; align-items:stretch; gap:0; padding:4px 0 14px; }
+    .snav-toggle:checked ~ .snav-menu { display:flex; }
+    .snav-links { flex-direction:column; gap:0; width:100%; }
+    .snav-links li { border-top:1px solid rgba(255,255,255,.06); }
+    .snav-links a { display:block; padding:13px 2px; font-size:15px; color:#e2e8f0; }
+    .snav-auth { margin-left:0; width:100%; gap:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.06); flex-wrap:wrap; }
+    .snav-cta { padding:9px 16px; }
+    .snav-toggle:checked ~ .snav-burger span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+    .snav-toggle:checked ~ .snav-burger span:nth-child(2) { opacity:0; }
+    .snav-toggle:checked ~ .snav-burger span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+  }
+</style>
+<nav class="snav">
+  <div class="snav-inner">
+    <a href="/" class="snav-logo">ConductAtlas</a>
+    <input type="checkbox" id="snav-toggle" class="snav-toggle" aria-hidden="true" tabindex="-1">
+    <label for="snav-toggle" class="snav-burger" role="button" aria-label="Toggle navigation menu"><span></span><span></span><span></span></label>
+    <div class="snav-menu">
+      <ul class="snav-links">
+        <li><a href="/platforms/">Platforms</a></li>
+        <li><a href="/solutions/">Solutions</a></li>
+        <li><a href="/updates/">Changes</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+      </ul>
+      <div class="snav-auth">
+        
+          <a href="/account/login/" class="snav-signin">Sign in</a>
+          <a href="/pricing/" class="snav-cta">See plans</a>
+        
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+  <div class="page">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="/platforms/">Platforms</a>
+      <span class="sep">/</span>
+      <a href="/platform/anthropic/">Anthropic</a>
+      <span class="sep">/</span>
+      <span class="current">Anthropic Sub-Processors</span>
+    </nav>
+
+    <!-- Header -->
+    <div class="page-header">
+      <span class="lp-eyebrow">Governance document</span>
+      <div style="font-family:monospace;font-size:12px;color:var(--faint,#94a3b8);letter-spacing:0.02em;margin:4px 0;">CA-D-000927</div>
+      <h1>Anthropic Sub-Processors</h1>
+      <div class="header-entity">
+        <a href="/platform/anthropic/">Anthropic</a>
+      </div>
+      <div class="header-meta">
+        <span title="When ConductAtlas captured the version of the text shown on this page">Text shown captured October 15, 2026</span>
+        
+        <span>Sub processor list</span>
+        
+      </div>
+      
+      <div style="margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);">
+        <span title="Hash of the extracted text. It reproduces only under the extractor that produced it. The archived-bytes anchor is in Archival Provenance below.">SHA-256 (extracted text · extractor v5): <span style="font-family:monospace;font-size:10px;color:var(--faint,#94a3b8);">54ed0e99a0d895aba7d…</span></span>
+        <span>6 versions captured</span>
+        <span>0 changes documented</span>
+      </div>
+      
+      
+
+
+
+<div style="margin-top:8px;font-size:12px;color:var(--muted);">Last successful capture December 1, 2026 &middot; text unchanged since October 15, 2026</div>
+
+
+
+      
+
+      
+      
+
+      
+      
+      
+<div id="digest" style="margin:18px 0;padding:18px 24px;border-radius:var(--radius);background:var(--surface-neutral);border:1px solid var(--accent-line);">
+  
+    <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink);">Get the weekly coverage letter</p>
+    <p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--muted);">Companies change their terms without announcing it. We capture governance documents, compare each new version with the last, and publish what changed, with the source text behind it. One email a week on what we found and what we could not reach.</p>
+    <form method="post" action="/digest/signup/" style="display:flex;gap:8px;flex-wrap:wrap;margin:0;">
+      <input type="hidden" name="csrfmiddlewaretoken" value="vNFHq8fvbcXxNXnyGYI1M9C1VDXScDP3xnFl9nz79OLZWVfhEVr4QPcA0dcgFfnF">
+      <input type="hidden" name="source" value="document">
+      <input type="hidden" name="next" value="/platform/anthropic/anthropic-sub-processors/">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+      <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address"
+             style="flex:1 1 220px;min-width:0;padding:10px 13px;font-size:13px;border-radius:var(--radius-sm);outline:none;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-2);">
+      <button type="submit" style="padding:10px 20px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;background:var(--accent);color:var(--navy);">Get the weekly letter</button>
+    </form>
+    
+  
+</div>
+
+      
+
+    <!-- Source link + interpretive boundary -->
+    
+    <div style="margin-top:12px;"><a href="https://www.anthropic.com/subprocessors" target="_blank" rel="noopener" style="font-size:13px;color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;background:var(--surface-2,#f8fafc);border:1px solid var(--line);border-radius:var(--cta-radius);display:inline-block;">View original document at Anthropic &#8599;</a></div>
+    
+    <div style="margin-top:10px;padding:10px 14px;background:var(--surface-2,#f8fafc);border:1px solid var(--line);border-radius:6px;">
+      <p style="font-size:11px;color:var(--muted,#64748b);margin:0;line-height:1.5;">This page describes what the document states, permits, or reserves. It does not constitute a legal determination about enforceability. Regulatory applicability may vary by jurisdiction. <a href="/methodology/" style="color:var(--ink);text-decoration:none;">Methodology</a></p>
+    </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section">
+      <div class="stat">
+        <span class="stat-number">10</span>
+        <span class="stat-label">Total</span>
+      </div>
+    </div>
+
+    
+
+
+    
+
+  <div class="lp-cta-inline">
+    <div class="lp-cta-text">
+      <span class="lp-eyebrow">Stay ahead of the changes</span>
+      <div class="lp-cta-prompt">Track <strong>Anthropic</strong> and hear on the next check after its terms change. We check daily where we can, and show you where we can't.</div>
+    </div>
+    <div class="lp-cta-row">
+      
+
+  
+  
+    
+      <a class="lp-btn-primary" href="/subscribe/?plan=monitor_monthly&amp;entity=3" data-cta="follow-priced">Monitor Anthropic + up to 20 platforms — $4.99/mo →</a>
+    
+  
+
+
+
+    </div>
+  </div>
+
+
+
+    <!-- Document summary — grounded fields, free tier.
+         document_summary / plain_summary / consumer_impact_summary are
+         synthesized from verified provisions + mapped frameworks only
+         (analyze_document, analysis_version 2). The former ungrounded
+         "Technical / Legal Breakdown" prose is no longer rendered. The
+         regulatory analysis stays paid, in the Institutional Analysis block. -->
+    
+    
+    <div style="background:var(--surface,#ffffff);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:32px;">
+      
+      <div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--faint,#94a3b8);margin-bottom:6px;">Summary</div>
+        
+<span class="model-text-label" style="display:inline-block;font-size:11px;font-weight:600;color:var(--muted,#64748b);margin:0 0 6px;" title="Written by a language model from the captured document. No person has read it.">Generated by a model from the captured document; not read by a person</span>
+
+        
+        <p style="font-size:15px;color:var(--body,#334155);line-height:1.7;">This document lists the outside companies Anthropic sends user data to, what each company does with it, and which Anthropic products are involved. Every Anthropic product routes data through at least three major cloud providers operating worldwide. Depending on which product you use, your data may also be shared with companies handling tasks like identity verification, billing, fraud detection, or customer support.</p>
+      </div>
+      
+      
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--faint,#94a3b8);margin-bottom:6px;">Analysis</div>
+        <p style="font-size:14px;color:var(--body,#334155);line-height:1.7;">This document establishes Anthropic's sub-processor relationships, identifying the third-party entities to which Anthropic shares data, the purpose of each sharing arrangement, the products covered, and the operating jurisdiction of each sub-processor. Three cloud infrastructure providers—Amazon Web Services, Google Cloud Platform, and Microsoft Azure—receive data across all Anthropic products worldwide. Additional sub-processors handle specialized functions including fraud and abuse detection, identity verification, billing, user support, web search, traffic routing, text-to-speech, and FedRAMP cloud services, each scoped to specific products and geographies. Product-level scoping limits certain arrangements: Palantir Federal Cloud Service is exclusive to Claude for Government; Persona and Yoti are limited to Claude Free, Pro, and Max; Stripe covers Claude Pro/Max, Claude Developer Platform, and Claude for Work; ElevenLabs is limited to Claude for Work; and Boldr and Arkose Labs serve all products except Claude for Government.</p>
+      </div>
+      
+      
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--faint,#94a3b8);margin-bottom:6px;">What this means for you</div>
+        <p style="font-size:14px;color:var(--body,#334155);line-height:1.7;">Users of any Anthropic product have their data processed by Amazon Web Services, Google Cloud Platform, Microsoft Azure, Cloudflare, and Brave Search, all operating at a global or worldwide scale. Users of Claude Free, Pro, or Max additionally have identity-related data shared with Persona (United States) and Yoti (United Kingdom) for fraud detection and identity verification. Users of Claude Pro/Max, Claude Developer Platform, or Claude for Work have billing data shared with Stripe in the United States. Claude for Government users have their data handled exclusively by Palantir Federal Cloud Service in the United States and are excluded from the Boldr, Arkose Labs, Persona, Yoti, and Stripe arrangements. Users who want to understand which sub-processors apply to their specific product can consult this list to identify the relevant entities and their locations.</p>
+      </div>
+      
+    </div>
+    
+
+
+
+    
+    <div style="background:var(--surface,#ffffff);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:32px;">
+      <div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--faint,#94a3b8);margin-bottom:6px;">Institutional Analysis</div>
+
+        
+          <!-- Below Insight (anonymous, free, Monitor) — institutional analysis is
+               a Insight feature. Team's distinct value is the evidence layer
+               (provenance exports + stability scores), not this. -->
+          
+<div class="lp-cta-card">
+  <span class="lp-eyebrow">Stay ahead of the changes</span>
+  <h3>Institutional analysis available with Insight</h3>
+  <p>Which mapped governance frameworks each document engages, tied to the specific provisions that engage them.</p>
+  <div class="lp-cta-row">
+    
+
+  
+  
+    
+      <a class="lp-btn-primary" href="/subscribe/?plan=monitor_monthly&amp;entity=3" data-cta="follow-priced">Monitor Anthropic + up to 20 platforms — $4.99/mo →</a>
+    
+  
+
+
+
+    
+
+  
+  
+    <a class="lp-btn-secondary" href="/#digest" data-cta="weekly-digest">Get the weekly letter, free</a>
+  
+
+
+
+  </div>
+</div>
+
+        
+      </div>
+    </div>
+    
+
+    <!-- Version summary line -->
+    
+    
+
+
+
+    <!-- Latest clause-level changes -->
+    
+    
+
+    
+
+    
+
+
+
+    
+
+    
+
+    
+    <div style="margin:0 0 20px;padding:14px 16px;background:var(--surface-2,#f8fafc);border:1px solid var(--line);border-left:3px solid var(--warn,#b45309);border-radius:0 8px 8px 0;">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--warn,#b45309);margin-bottom:6px;">Clauses withheld</div>
+      <p style="font-size:14px;color:var(--body,#334155);line-height:1.6;margin:0 0 8px;">We withheld clauses we had published from this document. Each withholding is recorded in our correction log:</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;">
+        <li><a href="/corrections/?page=16#CR-002802">Anthropic: 8 provision(s) listed for the Anthropic Sub-Processors had no source in any capture (backlog check)</a> <span style="color:var(--faint,#94a3b8);">(Oct 12, 2026)</span></li>
+      </ul>
+    </div>
+    
+
+    
+    <div class="severity-section">
+      <div class="severity-heading" style="background:var(--surface-2,#f8fafc);color:var(--ink,#0f172a);border-color:var(--line);">Featured provisions</div>
+      <div style="padding:6px 0 0;">
+<span class="model-text-label" style="display:inline-block;font-size:11px;font-weight:600;color:var(--muted,#64748b);margin:0 0 6px;" title="Written by a language model from the captured document. No person has read it.">Generated by a model from the captured document; not read by a person</span>
+</div>
+      <ul class="provision-list">
+        
+        <li class="provision-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a class="provision-name" href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066884/amazon-web-services-cloud-infrastructure-worldwide/">Amazon Web Services cloud infrastructure worldwide</a>
+            
+            <a href="/compare/data_sharing/" style="font-size:11px;color:var(--muted,#64748b);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:2px 8px;border-radius:var(--cta-radius);">Compare →</a>
+            
+          </div>
+          
+
+
+<div class="provision-reading" style="margin:6px 0 4px 0;font-size:12px;color:var(--muted);line-height:1.5;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Our reading</span> &middot; AWS underpins cloud infrastructure for every Anthropic product globally, meaning all user data is processed within AWS infrastructure worldwide.</div>
+
+
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <span class="provision-date">In ConductAtlas since July 10, 2026</span>
+            
+            <span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--line);color:var(--muted,#64748b);">Standard</span>
+            
+            
+            <span style="font-size:11px;color:var(--faint,#94a3b8);">Seen across 280 platforms</span>
+            
+          </div>
+        </li>
+        
+        <li class="provision-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a class="provision-name" href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066881/google-cloud-platform-cloud-infrastructure-worldwide/">Google Cloud Platform cloud infrastructure worldwide</a>
+            
+            <a href="/compare/data_sharing/" style="font-size:11px;color:var(--muted,#64748b);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:2px 8px;border-radius:var(--cta-radius);">Compare →</a>
+            
+          </div>
+          
+
+
+<div class="provision-reading" style="margin:6px 0 4px 0;font-size:12px;color:var(--muted);line-height:1.5;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Our reading</span> &middot; Google Cloud Platform underpins cloud infrastructure for every Anthropic product globally, meaning all user data is processed within GCP infrastructure worldwide.</div>
+
+
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <span class="provision-date">In ConductAtlas since July 10, 2026</span>
+            
+            <span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--line);color:var(--muted,#64748b);">Standard</span>
+            
+            
+            <span style="font-size:11px;color:var(--faint,#94a3b8);">Seen across 280 platforms</span>
+            
+          </div>
+        </li>
+        
+        <li class="provision-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a class="provision-name" href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066887/microsoft-azure-cloud-infrastructure-worldwide/">Microsoft Azure cloud infrastructure worldwide</a>
+            
+            <a href="/compare/data_sharing/" style="font-size:11px;color:var(--muted,#64748b);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:2px 8px;border-radius:var(--cta-radius);">Compare →</a>
+            
+          </div>
+          
+
+
+<div class="provision-reading" style="margin:6px 0 4px 0;font-size:12px;color:var(--muted);line-height:1.5;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Our reading</span> &middot; Microsoft Azure underpins cloud infrastructure for every Anthropic product globally, meaning all user data is processed within Azure infrastructure worldwide.</div>
+
+
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <span class="provision-date">In ConductAtlas since July 10, 2026</span>
+            
+            <span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--line);color:var(--muted,#64748b);">Standard</span>
+            
+            
+            <span style="font-size:11px;color:var(--faint,#94a3b8);">Seen across 280 platforms</span>
+            
+          </div>
+        </li>
+        
+        <li class="provision-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a class="provision-name" href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066893/stripe-billing-processing-us-products/">Stripe billing processing US products</a>
+            
+            <a href="/compare/data_sharing/" style="font-size:11px;color:var(--muted,#64748b);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:2px 8px;border-radius:var(--cta-radius);">Compare →</a>
+            
+          </div>
+          
+
+
+<div class="provision-reading" style="margin:6px 0 4px 0;font-size:12px;color:var(--muted);line-height:1.5;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Our reading</span> &middot; Billing data for paying and developer-tier users is shared with a third-party sub-processor in the United States, while free-tier and government users are not covered by this arrangement.</div>
+
+
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <span class="provision-date">In ConductAtlas since July 10, 2026</span>
+            
+            <span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--line);color:var(--muted,#64748b);">Standard</span>
+            
+            
+            <span style="font-size:11px;color:var(--faint,#94a3b8);">Seen across 280 platforms</span>
+            
+          </div>
+        </li>
+        
+        
+        <li class="provision-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a class="provision-name" href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066905/boldr-user-support-canada/">Boldr user support Canada</a>
+            
+            <a href="/compare/data_sharing/" style="font-size:11px;color:var(--muted,#64748b);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:2px 8px;border-radius:var(--cta-radius);">Compare &rarr;</a>
+            
+          </div>
+          
+
+
+<div class="provision-reading" style="margin:6px 0 4px 0;font-size:12px;color:var(--muted);line-height:1.5;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Our reading</span> &middot; User data is transferred to a third-party sub-processor in Canada for support purposes, with Claude for Government users explicitly excluded from this arrangement.</div>
+
+
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <span class="provision-date">In ConductAtlas since July 10, 2026</span>
+            
+            <span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--line);color:var(--muted,#64748b);">Standard</span>
+            
+            
+            <span style="font-size:11px;color:var(--faint,#94a3b8);">Seen across 280 platforms</span>
+            
+          </div>
+        </li>
+        
+        <li class="provision-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <a class="provision-name" href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066890/cloudflare-traffic-routing-cdn-worldwide/">Cloudflare traffic routing CDN worldwide</a>
+            
+            <a href="/compare/data_sharing/" style="font-size:11px;color:var(--muted,#64748b);text-decoration:none;white-space:nowrap;border:1px solid var(--line);padding:2px 8px;border-radius:var(--cta-radius);">Compare &rarr;</a>
+            
+          </div>
+          
+
+
+<div class="provision-reading" style="margin:6px 0 4px 0;font-size:12px;color:var(--muted);line-height:1.5;"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Our reading</span> &middot; User data passes through Cloudflare&#x27;s infrastructure worldwide for all products, meaning data is processed in locations local to each customer.</div>
+
+
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+            <span class="provision-date">In ConductAtlas since July 10, 2026</span>
+            
+            <span style="font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--line);color:var(--muted,#64748b);">Standard</span>
+            
+            
+            <span style="font-size:11px;color:var(--faint,#94a3b8);">Seen across 280 platforms</span>
+            
+          </div>
+        </li>
+        
+        
+      </ul>
+    </div>
+    
+
+  
+  <!-- Complete provision index — every clause in the document -->
+  <div class="section" id="all-provisions">
+    <h2 style="font-size:18px;font-weight:700;color:var(--ink,#0f172a);margin:0 0 4px;">Complete Provision Index</h2>
+    <p style="font-size:13px;color:var(--muted,#64748b);margin:0 0 16px;">
+      Every distinct legal provision identified in this document. Featured provisions appear above with analysis.
+    </p>
+
+    <div style="display:flex;gap:20px;flex-wrap:wrap;padding:14px 18px;background:var(--surface-2,#f8fafc);border:1px solid var(--line);border-radius:8px;margin-bottom:20px;">
+      <div><span style="font-size:20px;font-weight:700;color:var(--ink,#0f172a);">10</span>
+        <span style="font-size:12px;color:var(--muted,#64748b);margin-left:4px;">provisions</span></div>
+      <div><span style="font-size:20px;font-weight:700;color:var(--ink,#0f172a);">6</span>
+        <span style="font-size:12px;color:var(--muted,#64748b);margin-left:4px;">featured</span></div>
+      <div><span style="font-size:20px;font-weight:700;color:var(--ink,#0f172a);">1</span>
+        <span style="font-size:12px;color:var(--muted,#64748b);margin-left:4px;">clause types</span></div>
+    </div>
+
+    
+    <nav aria-label="Jump to clause type" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+      
+      <a href="#prov-data_sharing" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--body,#334155);text-decoration:none;background:var(--surface,#ffffff);border:1px solid var(--line);border-radius:var(--cta-radius);padding:5px 12px;">
+        Data Sharing<span style="color:var(--faint,#94a3b8);">&middot; 10</span>
+      </a>
+      
+      
+    </nav>
+
+    
+    
+    <div id="prov-data_sharing" style="margin-bottom:22px;scroll-margin-top:16px;content-visibility:auto;contain-intrinsic-size:auto 320px;">
+      <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:6px;border-bottom:2px solid var(--navy,#1a2940);margin-bottom:2px;">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink);">Data Sharing</span>
+        <span style="font-size:11px;color:var(--faint,#94a3b8);">10</span>
+      </div>
+      <ul style="list-style:none;margin:0;padding:0;">
+        
+        <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+          <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066884/amazon-web-services-cloud-infrastructure-worldwide/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Amazon Web Services cloud infrastructure worldwide</a>
+        </li>
+        
+        <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+          <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066881/google-cloud-platform-cloud-infrastructure-worldwide/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Google Cloud Platform cloud infrastructure worldwide</a>
+        </li>
+        
+        <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+          <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066887/microsoft-azure-cloud-infrastructure-worldwide/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Microsoft Azure cloud infrastructure worldwide</a>
+        </li>
+        
+        <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+          <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066893/stripe-billing-processing-us-products/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Stripe billing processing US products</a>
+        </li>
+        
+        <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+          <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066905/boldr-user-support-canada/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Boldr user support Canada</a>
+        </li>
+        
+      </ul>
+      
+      
+      <details style="margin-top:2px;">
+        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);padding:9px 2px;">Show all 10 data sharing provisions</summary>
+        <ul style="list-style:none;margin:0;padding:0;">
+          
+          <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+            <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066890/cloudflare-traffic-routing-cdn-worldwide/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Cloudflare traffic routing CDN worldwide</a>
+          </li>
+          
+          <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+            <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066899/intercom-user-support-all-non-government-products/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Intercom user support all non-government products</a>
+          </li>
+          
+          <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+            <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066902/nutun-user-support-south-africa/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Nutun user support South Africa</a>
+          </li>
+          
+          <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+            <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066908/twilio-analytics-email-sms-communications-us/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">Twilio analytics email SMS communications US</a>
+          </li>
+          
+          <li style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);">
+            <a href="/platform/anthropic/anthropic-sub-processors/provision/CA-P-066896/workos-sso-security-claude-for-work/" style="font-size:14px;color:var(--ink);text-decoration:none;line-height:1.4;">WorkOS SSO security Claude for Work</a>
+          </li>
+          
+        </ul>
+      </details>
+      
+    </div>
+    
+  </div>
+  
+
+
+    
+
+    <!-- CTA 2: Monitor — after provisions -->
+    
+    
+    
+    
+<div class="lp-cta-card">
+  <span class="lp-eyebrow">Stay ahead of the changes</span>
+  <h3>Monitoring</h3>
+  <p>We have not recorded a change to this document since we began capturing it. Monitor includes alerts from a daily check, structured change summaries, and monitoring for up to 20 platforms.</p>
+  <div class="lp-cta-row">
+    
+
+  
+  
+    
+      <a class="lp-btn-primary" href="/subscribe/?plan=monitor_monthly&amp;entity=3" data-cta="follow-priced">Monitor Anthropic + up to 20 platforms — $4.99/mo →</a>
+    
+  
+
+
+
+    
+
+  
+  
+    <a class="lp-btn-secondary" href="/#digest" data-cta="weekly-digest">Get the weekly letter, free</a>
+  
+
+
+
+  </div>
+</div>
+
+    
+    
+
+    <!-- CTA 3: Governance intelligence — after Monitor. Not on a document we cannot capture (2026-10-13). -->
+    
+    
+<div class="lp-cta-card">
+  <span class="lp-eyebrow">Stay ahead of the changes</span>
+  <h3>Governance Intelligence</h3>
+  <p>Need provision-level monitoring and regulatory mapping? Insight includes governance timelines, drift analysis, and full provision tracking.</p>
+  <div class="lp-cta-row">
+    
+
+  
+  
+    
+      <a class="lp-btn-primary" href="/subscribe/?plan=monitor_monthly&amp;entity=3" data-cta="follow-priced">Monitor Anthropic + up to 20 platforms — $4.99/mo →</a>
+    
+  
+
+
+
+    
+
+  
+  
+    <a class="lp-btn-secondary" href="/#digest" data-cta="weekly-digest">Get the weekly letter, free</a>
+  
+
+
+
+  </div>
+</div>
+
+    
+
+    
+    <div style="margin-top:32px;padding:20px 24px;background:var(--surface-2,#f8fafc);border:1px solid var(--line);border-radius:8px;text-align:center;">
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--faint,#94a3b8);margin:0 0 6px 0;">Cross-platform context</p>
+      <p style="font-size:14px;color:var(--body,#334155);margin:0 0 10px 0;">See how other platforms handle <strong>Amazon Web Services cloud infrastructure worldwide</strong> and similar clauses.</p>
+      <a href="/compare/data-sharing/" style="display:inline-block;padding:6px 14px;background:var(--navy,#1a2940);color:var(--surface,#ffffff);font-size:12px;font-weight:600;border-radius:var(--cta-radius);text-decoration:none;">Compare across platforms →</a>
+    </div>
+    
+
+    
+
+    
+    <h2 style="font-size:16px;font-weight:700;color:var(--ink,#0f172a);margin-top:40px;margin-bottom:16px;">Related Analysis</h2>
+    
+    <div style="padding:14px;background:var(--surface-2,#f8fafc);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;">
+      <div style="font-size:12px;color:var(--muted,#64748b);margin-bottom:4px;">Privacy &middot; April 14, 2026</div>
+      <a href="/blog/claude-anthropic-data-deletion-2026/" style="font-size:15px;font-weight:600;color:var(--ink,#0f172a);text-decoration:none;">Deleted Claude Conversations Aren&#x27;t Gone for 30 Days</a>
+      <p style="font-size:13px;color:var(--muted,#64748b);margin-top:4px;">Anthropic is more transparent than most AI companies about data retention. Here&#x27;s exactly what happens when you delete your data, and how t…</p>
+    </div>
+    
+    
+
+  <!-- Source & Archival Record -->
+  
+  
+    <div class="provenance" style="margin:32px 0;">
+      <div class="provenance-heading"><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--faint,#94a3b8);display:block;margin-bottom:4px;">Archival Provenance</span>Source & Archival Record</div>
+      <div class="provenance-card">
+        <div class="provenance-row">
+          <span class="provenance-label">This version captured</span>
+          <span>October 15, 2026 00:06 UTC</span>
+        </div>
+        <div class="provenance-row">
+          <span class="provenance-label">Last successful capture</span>
+          <span>December 1, 2026 00:08 UTC</span>
+        </div>
+        
+        <div class="provenance-row">
+          <span class="provenance-label">Capture Method</span>
+          <span>Automated scheduled archival capture</span>
+        </div>
+        <div class="provenance-row">
+          <span class="provenance-label">Document ID</span>
+          <span style="font-family: monospace; font-size: 13px;">CA-D-000927</span>
+        </div>
+        <div class="provenance-row">
+          <span class="provenance-label">Version ID</span>
+          <span style="font-family: monospace; font-size: 13px;">CA-V-007535</span>
+        </div>
+        
+        <div class="provenance-row">
+          <span class="provenance-label">Source URL</span>
+          <a class="provenance-url" href="https://www.anthropic.com/subprocessors" target="_blank" rel="noopener">https://www.anthropic.com/subprocessors</a>
+        </div>
+        <div class="provenance-row">
+          <span class="provenance-label">Wayback Machine</span>
+          <a class="provenance-url" href="https://web.archive.org/web/*/https://www.anthropic.com/subprocessors" target="_blank" rel="noopener">View external archival references &rarr;</a>
+        </div>
+        
+        <div class="provenance-row">
+          <span class="provenance-label">SHA-256 (extracted text, extractor v5)</span>
+          <span class="provenance-hash" style="font-family:monospace;font-size:12px;word-break:break-all;cursor:pointer;" onclick="navigator.clipboard.writeText('54ed0e99a0d895aba7d3007cfdb0e5861af33191ed848ab2d333d88769940e91').then(()=>{this.style.color='var(--ok,#15803d)';setTimeout(()=>{this.style.color=''},1500)})" title="Click to copy hash">54ed0e99a0d895aba7d3007cfdb0e5861af33191ed848ab2d333d88769940e91</span>
+        </div>
+        
+        <div class="provenance-row">
+          <span class="provenance-label">Archived bytes SHA-256 (anchor)</span>
+          <span class="provenance-hash" style="font-family:monospace;font-size:12px;word-break:break-all;">9e04877c6542104b522d115a97423046d45c0a220a6a8ded22975f16eb6f144e</span>
+        </div>
+        
+        <div class="provenance-checks">
+          <span class="provenance-check">&#10003; Snapshot stored</span>
+          <span class="provenance-check">&#10003; Archived bytes anchored (verified Oct. 15, 2026)</span>
+        </div>
+      </div>
+    </div>
+    
+    </div>
+
+  <!-- Final CTA. A document we cannot capture gets the neutral block, not a monitoring pitch (2026-10-13). -->
+  
+  <div style="max-width:960px;margin:48px auto 32px;padding:32px;background:var(--navy,#1a2940);border-radius:10px;text-align:center;">
+    <p style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted,#64748b);margin:0 0 8px;">Governance Monitoring</p>
+    <h3 style="font-size:18px;font-weight:600;color:var(--surface,#ffffff);margin:0 0 8px 0;">Monitor governance changes across the platforms you rely on.</h3>
+    <p style="font-size:13px;color:var(--faint,#94a3b8);margin:0 0 20px 0;">Structured alerts for policy changes, governance events, and provision updates across 343 platforms.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="/subscribe/?plan=monitor_monthly&amp;entity=3" style="display:inline-block;padding:12px 24px;background:var(--surface,#ffffff);color:var(--ink);font-size:14px;font-weight:700;border-radius:var(--cta-radius);text-decoration:none;">Start monitoring &rarr;</a>
+      <a href="/pricing/" style="display:inline-block;padding:12px 24px;background:transparent;color:var(--surface,#ffffff);font-size:14px;font-weight:500;border-radius:var(--cta-radius);text-decoration:none;border:1px solid rgba(255,255,255,0.3);">Compare plans</a>
+    </div>
+  </div>
+  
+
+  </div>
+  <footer style="border-top:1px solid var(--line);padding:40px 24px;margin-top:48px;">
+    <div style="max-width:960px;margin:0 auto;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:32px;margin-bottom:32px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink,#0f172a);margin-bottom:12px;">Product</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="/platforms/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Platforms</a></li>
+            <li><a href="/documents/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Documents</a></li>
+            <li><a href="/updates/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Updates</a></li>
+            <li><a href="/provisions/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Provisions</a></li>
+            <li><a href="/patterns/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Patterns</a></li>
+            <li><a href="/collections/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Collections</a></li>
+            <li><a href="/compare/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Compare</a></li>
+            <li><a href="/registry/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Registry</a></li>
+            <li><a href="/regulations/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Regulations</a></li>
+            <li><a href="/request/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Request a Platform</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink,#0f172a);margin-bottom:12px;">Company</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="/about/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">About</a></li>
+            <li><a href="/blog/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Blog</a></li>
+            <li><a href="/pricing/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Pricing</a></li>
+            <li><a href="/api/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">API</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink,#0f172a);margin-bottom:12px;">Legal</div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="/privacy/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Privacy</a></li>
+            <li><a href="/terms/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Terms</a></li>
+            <li><a href="/methodology/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Methodology</a></li>
+            <li><a href="/contact/" style="font-size:14px;color:var(--muted,#64748b);text-decoration:none;">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:20px;text-align:center;">
+        <p style="font-size:12px;color:var(--faint,#94a3b8);margin-top:24px;"><a href="/contact/?subject=Issue+report" style="color:var(--muted,#64748b);text-decoration:none;">Report an issue with this analysis →</a></p>
+        <p style="font-size:13px;color:var(--faint,#94a3b8);margin-bottom:6px;">ConductAtlas, Platform governance, archived.</p>
+        <p style="font-size:11px;color:var(--muted,#64748b);margin-top:8px;">This site provides document analysis and policy monitoring, not legal advice. Interpretations describe agreement language and detected changes, enforceability may vary by jurisdiction and applicable law.</p>
+        <p style="font-size:12px;color:var(--faint,#94a3b8);">Independent global policy monitoring service. Not affiliated with any platforms we track.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,3749 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr" class="resp_fonts">
+
+    <head>
+                <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                
+                <script>
+                    // Classic script so async third-party tags can read page data before the deferred module runs.
+                    window.labPageData = {
+                        url: 'https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778',
+                        pageType: 'article',
+                        pageId: '5298778',
+                        section: 'ai-ml',
+                        subsection: '',
+                        title: 'BYOC: Pinecone vector database managed service expands to AWS, Azure &amp; GCP',
+                        seotitle: 'BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP',
+                        sometitle: 'BYOC: Pinecone vector database managed service expands to AWS, Azure &amp; GCP',
+                        description: '',
+                        seodescription: '',
+                        somedescription: 'Vector database-as-a-Service supplier Pinecone has released its proprietary cloud lock by adding sup ...',
+                        device: 'desktop',
+                        cms: 'labrador',
+                        cmsVersion: '4.2.24',
+                        contentLanguage: 'en-US',
+                        published: '2026-09-24T11:12:00.000Z',
+                        modified: '2026-09-24T10:13:40.000Z',
+                        wordCount: 634,
+                        characterCount: 4288,
+                        lix: 55,
+                        tags: ["pinecone", "weaviate", "ai-ml", "zilliz"],
+                        bylines: ["Chris Mellor"],
+                        site: {
+                            domain: 'https://www.blocksandfiles.com',
+                            id: '4',
+                            alias: 'blocksandfiles',
+                            name: 'blocksandfiles'
+                        },
+                        paid: 0,
+                        paywall: 'internal'
+                    };
+                </script>
+                <script>
+                    window.labClientAPIReady = new Promise(function (resolve) {
+                        document.addEventListener(
+                            'labClientAPIReady',
+                            function () { resolve(window.labClientAPI); },
+                            { once: true }
+                        );
+                    });
+                </script>
+                <script type="module">
+                    import { ClientAPI } from '/view-resources/baseview/public/common/ClientAPI/index.js?v=1793778822-L4';
+                    window.labClientAPI = new ClientAPI({
+                        pageData: window.labPageData,
+                        debug: false
+                    });
+                    document.dispatchEvent(new Event('labClientAPIReady'));
+                </script>
+
+                <title>BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP</title>
+                <meta name="title" content="BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP">
+                <meta name="description" content="">
+                    <link rel="canonical" href="https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                        <meta name="robots" content="max-snippet:-1">
+                <meta property="og:type" content="article">
+                <meta property="og:title" content="BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP">
+                <meta property="og:description" content="Vector database-as-a-Service supplier Pinecone has released its proprietary cloud lock by adding sup ...">
+                    <meta property="og:locale" content="en-US">
+                <meta property="og:site_name" content="blocksandfiles">
+                <meta property="article:published_time" content="2026-09-24T11:12:00.000Z">
+                <meta property="article:modified_time" content="">
+                <meta property="article:author" content="Chris Mellor">
+                    <meta property="article:tag" content="pinecone">
+                    <meta property="article:tag" content="weaviate">
+                    <meta property="article:tag" content="ai-ml">
+                    <meta property="article:tag" content="zilliz">
+                <meta property="og:image" content="https://image.blocksandfiles.com/5217716.jpg?imageId=5217716&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683">
+                <meta property="og:image:width" content="1200">
+                <meta property="og:image:height" content="684">
+                <meta name="twitter:card" content="summary_large_image">
+                
+                <meta name="twitter:title" content="BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP">
+                <meta name="twitter:description" content="Vector database-as-a-Service supplier Pinecone has released its proprietary cloud lock by adding sup ...">
+                <meta name="twitter:image" content="https://image.blocksandfiles.com/5217716.jpg?imageId=5217716&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683">
+                <link rel="alternate" type="application/json+oembed" href="https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778?lab_viewport=oembed">
+
+                
+                <script >// OOPS slot definition v2 — same code on all sites, only SITE_KEY changes:
+//   theregister.com    → 'thereg'
+//   blocksandfiles.com → 'bandf'
+//   devclass.com       → 'devclass'
+//   nextplatform.com   → 'nextplatform'
+
+window.googletag = window.googletag || { cmd: [] };
+googletag.cmd.push(function () {
+    const SITE_KEY = 'bandf'; // CHANGE PER SITE
+    const context = document.querySelector('meta[property="og:type"]')?.content === "article" ? "article" : "front";
+    const device = window.Dac.clientData.labDevice === "mobile" ? "mobile" : "desktop";
+    const bwidth = window.innerWidth || 0;
+    const test = new URLSearchParams(window.location.search).get('test');
+    const author = document.querySelector('meta[property="article:author"]')?.content;
+    const canonicalUrl = document.querySelector("link[rel=canonical]")?.getAttribute("href");
+    const articleId = canonicalUrl?.split("/").pop();
+    googletag.setConfig({
+        targeting: {
+            device,
+            ...(bwidth && { bwidth: bwidth + '' }),
+            ...(test && { test }),
+            ...(author && { author }),
+            ...(canonicalUrl && { canonicalUrl }),
+            ...(articleId && { articleId }),
+        }
+    });
+    function createOops() {
+        if (document.getElementById('oops')) return;
+        const oopsDiv = document.createElement('div');
+        oopsDiv.id = 'oops';
+        oopsDiv.style.cssText = 'width:0;height:0;overflow:hidden;';
+        document.body.prepend(oopsDiv);
+    }
+    if (document.body) {
+        createOops();
+    } else {
+        document.addEventListener('DOMContentLoaded', createOops);
+    }
+    googletag.defineOutOfPageSlot('/6978/labrador/' + SITE_KEY + '/' + context + '/' + device + '/oops', 'oops')
+        .addService(googletag.pubads())
+        .setConfig({ targeting: { is_oops: '1' } });
+});</script><script >window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  gtag('consent', 'default', {
+    'analytics_storage': 'granted',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'wait_for_update': 500
+  });
+
+  window.googlefc = window.googlefc || {};
+  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+
+  window.googlefc.callbackQueue.push({
+    'CONSENT_DATA_READY': function() {
+      if (typeof __tcfapi === 'undefined') return;
+
+      __tcfapi('ping', 2, function(pingData) {
+        if (pingData && pingData.gdprApplies === false) {
+          gtag('consent', 'update', {
+            'ad_storage': 'granted',
+            'ad_user_data': 'granted',
+            'ad_personalization': 'granted'
+          });
+        }
+      });
+    }
+  });</script>
+                <style >.bodytext .column.google-ad.widthFull {
+  padding-top: 40px;
+  padding-bottom: 50px;
+}
+
+/* Prevents GAM from pushing the footer up automatically */
+body {
+    padding-bottom: 0px !important;
+    margin-bottom: 0px !important;
+}</style>
+                
+                
+<script>
+const PROVIDER_CONFIG = null
+;
+
+if (PROVIDER_CONFIG && !window.__labradorPaywallClientAPIInitialized) {
+    window.__labradorPaywallClientAPIInitialized = true;
+
+    const LOG_PREFIX = '[Paywall:' + PROVIDER_CONFIG.provider + ']';
+
+    function checkAuthState() {
+        if (!window.userStatus) {
+            return;
+        }
+        window.userStatus.verify().then(function() {
+            var status = window.userStatus.getStatus(PROVIDER_CONFIG.right);
+            var engagentlyToken = window.userStatus.getEngagently();
+
+            if (status >= 2) {
+                window.labClientAPI.emit('accessGranted', {
+                    provider: PROVIDER_CONFIG.provider,
+                    paid: status,
+                    engagentlyToken: engagentlyToken
+                });
+            } else {
+                var data = { provider: PROVIDER_CONFIG.provider, paid: status || 0 };
+                if (engagentlyToken) data.engagentlyToken = engagentlyToken;
+                window.labClientAPI.emit('accessDenied', data);
+            }
+        }).catch(function(err) {
+            window.labClientAPI.emit('accessDenied', { provider: PROVIDER_CONFIG.provider, paid: 0 });
+        });
+    }
+
+    window.labClientAPIReady.then(function(api) {
+        api.set(PROVIDER_CONFIG.provider + 'PaywallHelper', {
+            checkNow: function() { return (window.userStatus && window.userStatus.getStatus(PROVIDER_CONFIG.right)) || 0; },
+            getStatus: checkAuthState
+        });
+        checkAuthState();
+    });
+}
+</script>
+                <meta property="og:url" content="https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778">
+                        <link type="image/x-icon" rel="icon" href="/view-resources/dachser2/public/blocksandfiles/favicons/favicon.ico">
+                        <link type="image/png" rel="icon" sizes="16x16" href="/view-resources/dachser2/public/blocksandfiles/favicons/favicon-16x16.png">
+                        <link type="image/png" rel="icon" sizes="32x32" href="/view-resources/dachser2/public/blocksandfiles/favicons/favicon-32x32.png">
+                        <link type="image/png" rel="icon" sizes="48x48" href="/view-resources/dachser2/public/blocksandfiles/favicons/favicon-48x48.png">
+                        <link type="image/png" rel="icon" sizes="96x96" href="/view-resources/dachser2/public/blocksandfiles/favicons/favicon-96x96.png">
+                        <link type="image/png" rel="icon" sizes="192x192" href="/view-resources/dachser2/public/blocksandfiles/favicons/web-app-manifest-192x192.png">
+                        <link type="image/png" rel="icon" sizes="512x512" href="/view-resources/dachser2/public/blocksandfiles/favicons/web-app-manifest-512x512.png">
+                        <link type="image/png" rel="apple-touch-icon" sizes="180x180" href="/view-resources/dachser2/public/blocksandfiles/favicons/apple-touch-icon.png">
+                    <link rel="manifest" href=/view-resources/dachser2/public/blocksandfiles/favicons/manifest.json />
+                <link href="https://fonts.googleapis.com/css?family=Merriweather:300,400,700,900" rel="stylesheet"  media="print" onload="this.media='all'" >
+                <link rel="stylesheet" href="/view-resources/view/css/grid.css?v=1793778822-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/main.css?v=1793778822-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/colors.css?v=1793778822-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/print.css?v=1793778822-L4" media="print">
+                <link rel="stylesheet" href="/view-resources/view/css/foundation-icons/foundation-icons.css?v=1793778822-L4">
+                <link rel="stylesheet" href="/view-resources/view/css/site/blocksandfiles.css?v=1793778822-L4">
+                <style data-key="custom_properties">
+                    :root{--primary: rgba(255,255,255,1);--secondary: rgba(0,0,0,1);--bg-primary: rgba(0,0,0,1);--bg-secondary: rgba(255,255,255,1);--bg-tertiary: rgba(22,22,22,1);--bg-quaternary: rgba(248,248,248,1);--bg-quinary: rgba(239,239,239,1);--bg-senary: rgba(1,213,255,1);}
+                </style>
+                <style data-key="background_colors">
+                    .bg-primary {background-color: rgba(0,0,0,1);color: #fff;}.bg-secondary {background-color: rgba(255,255,255,1);}.bg-tertiary {background-color: rgba(22,22,22,1);color: #fff;}.bg-quaternary {background-color: rgba(248,248,248,1);}.bg-quinary {background-color: rgba(239,239,239,1);}.bg-senary {background-color: rgba(1,213,255,1);}@media (max-width: 1023px) { .color_mobile_bg-primary {background-color: rgba(0,0,0,1);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-secondary {background-color: rgba(255,255,255,1);}}@media (max-width: 1023px) { .color_mobile_bg-tertiary {background-color: rgba(22,22,22,1);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-quaternary {background-color: rgba(248,248,248,1);}}@media (max-width: 1023px) { .color_mobile_bg-quinary {background-color: rgba(239,239,239,1);}}@media (max-width: 1023px) { .color_mobile_bg-senary {background-color: rgba(1,213,255,1);}}
+                </style>
+                <style data-key="background_colors_opacity">
+                    .bg-primary.op-bg_20 {background-color: rgba(0, 0, 0, 0.2);color: #fff;}.bg-primary.op-bg_40 {background-color: rgba(0, 0, 0, 0.4);color: #fff;}.bg-primary.op-bg_60 {background-color: rgba(0, 0, 0, 0.6);color: #fff;}.bg-primary.op-bg_80 {background-color: rgba(0, 0, 0, 0.8);color: #fff;}.bg-secondary.op-bg_20 {background-color: rgba(255, 255, 255, 0.2);}.bg-secondary.op-bg_40 {background-color: rgba(255, 255, 255, 0.4);}.bg-secondary.op-bg_60 {background-color: rgba(255, 255, 255, 0.6);}.bg-secondary.op-bg_80 {background-color: rgba(255, 255, 255, 0.8);}.bg-tertiary.op-bg_20 {background-color: rgba(22, 22, 22, 0.2);color: #fff;}.bg-tertiary.op-bg_40 {background-color: rgba(22, 22, 22, 0.4);color: #fff;}.bg-tertiary.op-bg_60 {background-color: rgba(22, 22, 22, 0.6);color: #fff;}.bg-tertiary.op-bg_80 {background-color: rgba(22, 22, 22, 0.8);color: #fff;}.bg-quaternary.op-bg_20 {background-color: rgba(248, 248, 248, 0.2);}.bg-quaternary.op-bg_40 {background-color: rgba(248, 248, 248, 0.4);}.bg-quaternary.op-bg_60 {background-color: rgba(248, 248, 248, 0.6);}.bg-quaternary.op-bg_80 {background-color: rgba(248, 248, 248, 0.8);}.bg-quinary.op-bg_20 {background-color: rgba(239, 239, 239, 0.2);}.bg-quinary.op-bg_40 {background-color: rgba(239, 239, 239, 0.4);}.bg-quinary.op-bg_60 {background-color: rgba(239, 239, 239, 0.6);}.bg-quinary.op-bg_80 {background-color: rgba(239, 239, 239, 0.8);}.bg-senary.op-bg_20 {background-color: rgba(1, 213, 255, 0.2);}.bg-senary.op-bg_40 {background-color: rgba(1, 213, 255, 0.4);}.bg-senary.op-bg_60 {background-color: rgba(1, 213, 255, 0.6);}.bg-senary.op-bg_80 {background-color: rgba(1, 213, 255, 0.8);}@media (max-width: 1023px) { .color_mobile_bg-primary.op-bg_20 {background-color: rgba(0, 0, 0, 0.2);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-primary.op-bg_40 {background-color: rgba(0, 0, 0, 0.4);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-primary.op-bg_60 {background-color: rgba(0, 0, 0, 0.6);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-primary.op-bg_80 {background-color: rgba(0, 0, 0, 0.8);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-secondary.op-bg_20 {background-color: rgba(255, 255, 255, 0.2);}}@media (max-width: 1023px) { .color_mobile_bg-secondary.op-bg_40 {background-color: rgba(255, 255, 255, 0.4);}}@media (max-width: 1023px) { .color_mobile_bg-secondary.op-bg_60 {background-color: rgba(255, 255, 255, 0.6);}}@media (max-width: 1023px) { .color_mobile_bg-secondary.op-bg_80 {background-color: rgba(255, 255, 255, 0.8);}}@media (max-width: 1023px) { .color_mobile_bg-tertiary.op-bg_20 {background-color: rgba(22, 22, 22, 0.2);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-tertiary.op-bg_40 {background-color: rgba(22, 22, 22, 0.4);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-tertiary.op-bg_60 {background-color: rgba(22, 22, 22, 0.6);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-tertiary.op-bg_80 {background-color: rgba(22, 22, 22, 0.8);color: #fff;}}@media (max-width: 1023px) { .color_mobile_bg-quaternary.op-bg_20 {background-color: rgba(248, 248, 248, 0.2);}}@media (max-width: 1023px) { .color_mobile_bg-quaternary.op-bg_40 {background-color: rgba(248, 248, 248, 0.4);}}@media (max-width: 1023px) { .color_mobile_bg-quaternary.op-bg_60 {background-color: rgba(248, 248, 248, 0.6);}}@media (max-width: 1023px) { .color_mobile_bg-quaternary.op-bg_80 {background-color: rgba(248, 248, 248, 0.8);}}@media (max-width: 1023px) { .color_mobile_bg-quinary.op-bg_20 {background-color: rgba(239, 239, 239, 0.2);}}@media (max-width: 1023px) { .color_mobile_bg-quinary.op-bg_40 {background-color: rgba(239, 239, 239, 0.4);}}@media (max-width: 1023px) { .color_mobile_bg-quinary.op-bg_60 {background-color: rgba(239, 239, 239, 0.6);}}@media (max-width: 1023px) { .color_mobile_bg-quinary.op-bg_80 {background-color: rgba(239, 239, 239, 0.8);}}@media (max-width: 1023px) { .color_mobile_bg-senary.op-bg_20 {background-color: rgba(1, 213, 255, 0.2);}}@media (max-width: 1023px) { .color_mobile_bg-senary.op-bg_40 {background-color: rgba(1, 213, 255, 0.4);}}@media (max-width: 1023px) { .color_mobile_bg-senary.op-bg_60 {background-color: rgba(1, 213, 255, 0.6);}}@media (max-width: 1023px) { .color_mobile_bg-senary.op-bg_80 {background-color: rgba(1, 213, 255, 0.8);}}
+                </style>
+                <style data-key="border_colors">
+                    .border-bg-primary{--border-color: var(--bg-primary);}.mobile_border-bg-primary{--mobile-border-color: var(--bg-primary);}.border-bg-secondary{--border-color: var(--bg-secondary);}.mobile_border-bg-secondary{--mobile-border-color: var(--bg-secondary);}.border-bg-tertiary{--border-color: var(--bg-tertiary);}.mobile_border-bg-tertiary{--mobile-border-color: var(--bg-tertiary);}.border-bg-quaternary{--border-color: var(--bg-quaternary);}.mobile_border-bg-quaternary{--mobile-border-color: var(--bg-quaternary);}.border-bg-quinary{--border-color: var(--bg-quinary);}.mobile_border-bg-quinary{--mobile-border-color: var(--bg-quinary);}.border-bg-senary{--border-color: var(--bg-senary);}.mobile_border-bg-senary{--mobile-border-color: var(--bg-senary);}
+                </style>
+                <style data-key="font_colors">
+                    .primary {color: rgba(255,255,255,1) !important;}.secondary {color: rgba(0,0,0,1) !important;}@media (max-width: 1023px) { .color_mobile_primary {color: rgba(255,255,255,1) !important;}}@media (max-width: 1023px) { .color_mobile_secondary {color: rgba(0,0,0,1) !important;}}
+                </style>
+                <style data-key="image_gradient">
+                    .image-gradient-bg-primary{--background-color: var(--bg-primary);}.color_mobile_image-gradient-bg-primary{--mobile-background-color: var(--bg-primary);}.image-gradient-bg-secondary{--background-color: var(--bg-secondary);}.color_mobile_image-gradient-bg-secondary{--mobile-background-color: var(--bg-secondary);}.image-gradient-bg-tertiary{--background-color: var(--bg-tertiary);}.color_mobile_image-gradient-bg-tertiary{--mobile-background-color: var(--bg-tertiary);}.image-gradient-bg-quaternary{--background-color: var(--bg-quaternary);}.color_mobile_image-gradient-bg-quaternary{--mobile-background-color: var(--bg-quaternary);}.image-gradient-bg-quinary{--background-color: var(--bg-quinary);}.color_mobile_image-gradient-bg-quinary{--mobile-background-color: var(--bg-quinary);}.image-gradient-bg-senary{--background-color: var(--bg-senary);}.color_mobile_image-gradient-bg-senary{--mobile-background-color: var(--bg-senary);}
+                </style>
+                <style data-key="custom_css_variables">
+                :root {
+                    --lab_page_width: 1223px;
+                    --lab_columns_gutter: 11px;
+                    --lab_focus_ring_color: #005fcc;
+                    --lab_social_hover_color: #008cba;
+                    --space-top: 0;
+                    --space-top-adnuntiusAd: ;
+                }
+
+                @media(max-width: 767px) {
+                    :root {
+                        --lab_columns_gutter: 10px;
+                    }
+                }
+
+                @media(min-width: 767px) {
+                    :root {
+                    }
+                }
+                </style>
+<script src="/view-resources/public/common/JWTCookie.js?v=1793778822-L4"></script>
+<script src="/view-resources/public/common/Paywall.js?v=1793778822-L4"></script>
+                <script>
+                window.Dac = window.Dac || {};
+                (function () {
+                    if (navigator) {
+                        window.Dac.clientData = {
+                            language: navigator.language,
+                            userAgent: navigator.userAgent,
+                            innerWidth: window.innerWidth,
+                            innerHeight: window.innerHeight,
+                            deviceByMediaQuery: getDeviceByMediaQuery(),
+                            labDevice: 'desktop', // Device from labrador
+                            device: 'desktop', // Device from varnish
+                            paywall: {
+                                isAuthenticated: isPaywallAuthenticated(),
+                                toggleAuthenticatedContent: toggleAuthenticatedContent,
+                                requiredProducts: [],
+                            },
+                            page: {
+                                id: '5298778',
+                                extId: ''
+                            },
+                            siteAlias: 'blocksandfiles',
+                            debug: window.location.href.includes('debug=1')
+                        };
+                        function getDeviceByMediaQuery() {
+                            if (window.matchMedia('(max-width: 767px)').matches) return 'mobile';
+                            if (window.matchMedia('(max-width: 1023px)').matches) return 'tablet';
+                            return 'desktop';
+                        }
+
+                        function isPaywallAuthenticated() {
+                            if (window.Dac && window.Dac.JWTCookie) {
+                                var JWTCookie = new Dac.JWTCookie({ debug: false });
+                                return JWTCookie.isAuthenticated();
+                            }
+                            return false;
+                        }
+
+                        function toggleAuthenticatedContent(settings) {
+                            if (!window.Dac || !window.Dac.Paywall) {
+                                return;
+                            }
+                            var Paywall = new Dac.Paywall();
+                            var updateDOM = Paywall.updateDOM;
+
+                            if(settings && settings.displayUserName) {
+                                var userName = Paywall.getUserName().then((userName) => {
+                                    updateDOM(userName !== false, userName, settings.optionalGreetingText);
+                                });
+                            } else {
+                                updateDOM(window.Dac.clientData.paywall.isAuthenticated);
+                            }
+                        }
+                    }
+                }());
+                </script>
+
+                    <script type="module" src="/view-resources/baseview/public/common/baseview/moduleHandlers.js?v=1793778822-L4" data-cookieconsent="ignore"></script>
+<!-- DataLayer -->
+<script>
+
+    var dataLayerData = {};
+
+        dataLayerData['id'] = '5298778';
+        dataLayerData['title'] = 'BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP';
+        dataLayerData['kicker'] = 'AI/ML';
+        dataLayerData['created_by'] = '33';
+        dataLayerData['created_by_name'] = 'Mellor, Chris';
+        dataLayerData['page_template_alias'] = 'default';
+        dataLayerData['published'] = '1790248320';
+        dataLayerData['published_url'] = '/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778';
+        dataLayerData['tags'] = 'pinecone,weaviate,ai-ml,zilliz';
+        dataLayerData['modified'] = '1790244820';
+        dataLayerData['article_authors'] = 'Chris Mellor';
+        dataLayerData['testfield'] = 'testvalue';
+        dataLayerData['section'] = 'ai-ml';
+        dataLayerData['type'] = 'page_article';
+
+    dataLayer = [dataLayerData];
+</script><!-- Google Tag Manager -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKXCC3GN');</script>
+
+                        <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+                        <script>
+                            window.googletag = window.googletag || {cmd: []};
+
+                            googletag.cmd.push(function() {
+                                var handleAsTablet = (Dac.clientData.device === 'tablet' || Dac.clientData.innerWidth < 1316);
+
+                                if (!(handleAsTablet && '' === 'true')) {
+                                    googletag
+                                        .defineSlot('/6978/labrador/bandf/article/desktop/a', [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [728,91], [1200,271], [970,251], [970,91]], 'labrador/bandf/article/desktop/a')
+                                        .addService(googletag.pubads());
+                                }
+                                if (!(handleAsTablet && '' === 'true')) {
+                                    googletag
+                                        .defineSlot('/6978/labrador/bandf/article/desktop/e', [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [300,250], [300,255], [728,95], [1200,275], [970,255], [970,95]], 'labrador/bandf/article/desktop/e')
+                                        .addService(googletag.pubads());
+                                }
+                                if (!(handleAsTablet && '' === 'true')) {
+                                    googletag
+                                        .defineSlot('/6978/labrador/bandf/article/desktop/b', [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [728,92], [1200,272], [970,252], [970,92], [300,250]], 'labrador/bandf/article/desktop/b')
+                                        .addService(googletag.pubads());
+                                }
+                                if (!(handleAsTablet && '' === 'true')) {
+                                    googletag
+                                        .defineSlot('/6978/labrador/bandf/article/desktop/c', [[300,250], [300,603], [300,253], [300,600]], 'labrador/bandf/article/desktop/c')
+                                        .addService(googletag.pubads());
+                                }
+                                if (!(handleAsTablet && '' === 'true')) {
+                                    googletag
+                                        .defineSlot('/6978/labrador/bandf/article/desktop/d', [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [300,250], [300,254], [728,94], [1200,274], [970,254], [970,94]], 'labrador/bandf/article/desktop/d')
+                                        .addService(googletag.pubads());
+                                }
+
+                                var pageTargeting = {
+                                    env:     "prod",
+                                    site:    "blocksandfiles",
+                                    section: "ai-ml",
+                                    context: "article"
+                                };
+                                pageTargeting.tags = "pinecone,weaviate,ai-ml,zilliz";
+                                googletag.setConfig({ targeting: pageTargeting });
+
+                                var useLazyLoading = true || false;
+                                if (useLazyLoading) {
+                                    googletag.setConfig({
+                                        lazyLoad: {
+                                            fetchMarginPercent: 150 || 150, // Fetch ad content when it is within 1.5 viewports of the visible area
+                                            renderMarginPercent: 100 || 150, // Render ads when they are within 1.5 viewports of the visible area
+                                            mobileScaling: 2 || 2.0 // Scale the above values by 2.0 on mobile devices to account for slower connections and rendering times
+                                        }
+                                    });
+                                }
+                                
+                                googletag.setConfig({ singleRequest: true });
+                                googletag.setConfig({ collapseDiv: "ON_NO_FILL" });
+                                googletag.enableServices();
+                            });
+                        </script>
+                <link href="https://fonts.googleapis.com/css?family=Roboto:regular,100,200,300,100italic,300italic,200italic,500,italic,500italic,600,700,600italic,700italic,900italic,800italic,900,800" rel="stylesheet"  media="print" onload="this.media='all'" >
+                <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:regular,100,200,300,100italic,300italic,200italic,500,italic,500italic,600,700,600italic,700italic,900italic,800italic,900,800" rel="stylesheet"  media="print" onload="this.media='all'" >
+                <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:regular,100,200,300,100italic,300italic,200italic,500,italic,500italic,600,700,600italic,700italic" rel="stylesheet"  media="print" onload="this.media='all'" >
+                <style id="dachser-vieweditor-styles">
+                    .mainMenu ul li a, .mainMenu ul li span, .pageHeader .hamburger .hamburger-container .mainMenu ul li { font-family: "Roboto"; font-weight: 700; font-style: normal; font-size: 0.875rem; line-height: 1.9; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts .mainMenu ul li a, .mainMenu ul li span, .pageHeader .hamburger .hamburger-container .mainMenu ul li {font-size: calc(0.262vw * 12); line-height: 1.9; } }
+                    .labradorSearch form input[name=query] { font-family: "Roboto"; font-weight: normal; font-style: normal; font-size: 0.875rem; text-transform: none; letter-spacing: normal; color: #161616; }
+                    .labradorSearch h1 { font-family: "Roboto"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; color: #161616; }
+                    .labradorSearch form button[type=submit] { font-family: "Roboto"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; color: #161616; }
+                    .labradorSearch .nextBtn { font-family: "Roboto"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; color: #161616; }
+                    .pageHeader .search .search-container input[type=text] { font-family: "Roboto"; font-weight: normal; font-style: normal; font-size: 0.875rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts .pageHeader .search .search-container input[type=text] {font-size: calc(0.262vw * 14); } }
+                    .articleHeader .headline { font-family: "Roboto"; font-weight: 700; font-style: normal; font-size: 2.5625rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts .articleHeader .headline {font-size: calc(0.262vw * 24); } }
+                    article.column .content .headline { font-family: "Roboto"; font-weight: 700; font-style: normal; font-size: 1.625rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts article.column .content .headline {font-size: calc(0.262vw * 24); } }
+                    .bodytext { font-family: "Roboto"; font-weight: normal; font-style: normal; font-size: 1rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts .bodytext {font-size: calc(0.262vw * 16); } }
+                    .byline .name { font-family: "Roboto Mono"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; }
+                    .articleHeader .subtitle { font-family: "Roboto"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; }
+                    article.column .content .subtitle { font-family: "Roboto"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; }
+                    article .bodytext figure .caption { font-family: "Roboto Condensed"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; }
+                    article .articleHeader .caption { font-family: "Roboto Condensed"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; }
+                    .articleFooter .tags a { font-family: "Roboto Mono"; font-weight: normal; font-style: normal; text-transform: uppercase; letter-spacing: normal; }
+                    article .meta .dates { font-family: "Roboto Mono"; font-weight: normal; font-style: normal; font-size: 0.75rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts article .meta .dates {font-size: calc(0.262vw * 12); } }
+                    article .meta .dates .dateLabel { font-family: "Roboto Mono"; font-weight: normal; font-style: normal; font-size: 0.75rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts article .meta .dates .dateLabel {font-size: calc(0.262vw * 12); } }
+                    body { font-family: "Roboto"; font-weight: normal; font-style: normal; text-transform: none; letter-spacing: normal; }
+                    .customMenu1 ul li a, .customMenu1 ul li span, .pageHeader .hamburger .hamburger-container .customMenu1 ul li a, .pageHeader .hamburger .hamburger-container .customMenu1 ul li span { font-family: "Roboto"; font-weight: normal; font-style: normal; font-size: 1.125rem; text-transform: none; letter-spacing: normal; }
+                    .byline .name, .byline .name a { font-family: "Roboto Mono"; font-weight: normal; font-style: normal; font-size: 0.75rem; text-transform: none; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts .byline .name, .byline .name a {font-size: calc(0.262vw * 12); } }
+                    .articleHeader .kicker { font-family: "Roboto"; font-weight: normal; font-style: normal; font-size: 1rem; text-transform: uppercase; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts .articleHeader .kicker {font-size: calc(0.262vw * 16); } }
+                    article.column .content .kicker { font-family: "Roboto"; font-weight: normal; font-style: normal; font-size: 1rem; text-transform: uppercase; letter-spacing: normal; }@media (max-width: 767px) { .resp_fonts article.column .content .kicker {font-size: calc(0.262vw * 16); } }
+                    .bodytext > h2 { font-family: "Roboto"; font-weight: 600; font-style: normal; font-size: 1.375rem; line-height: 1.2; letter-spacing: normal; hyphens: auto; }@media (max-width: 767px) { .resp_fonts .bodytext > h2 {font-size: calc(0.262vw * 22); line-height: 1.2; } }
+                    .font-Roboto { font-family: "Roboto" !important; }
+                    .font-Roboto.font-weight-normal { font-weight: normal !important; }
+                    .font-Roboto.font-weight-light { font-weight: 100 !important; }
+                    .font-Roboto.font-weight-bold { font-weight: 600 !important; }
+                    .font-Roboto.font-weight-black { font-weight: 900 !important; }
+                    .font-RobotoCondensed { font-family: "Roboto Condensed" !important; }
+                    .font-RobotoCondensed.font-weight-normal { font-weight: normal !important; }
+                    .font-RobotoCondensed.font-weight-light { font-weight: 100 !important; }
+                    .font-RobotoCondensed.font-weight-bold { font-weight: 600 !important; }
+                    .font-RobotoCondensed.font-weight-black { font-weight: 900 !important; }
+                    .font-RobotoMono { font-family: "Roboto Mono" !important; }
+                    .font-RobotoMono.font-weight-normal { font-weight: normal !important; }
+                    .font-RobotoMono.font-weight-light { font-weight: 100 !important; }
+                    .font-RobotoMono.font-weight-bold { font-weight: 600 !important; }
+                </style>
+                <style id="css_variables"></style>
+                <script data-cookieconsent="ignore">
+                    window.dachserData = {
+                        _data: {},
+                        _instances: {},
+                        get: function(key) {
+                            return dachserData._data[key] || null;
+                        },
+                        set: function(key, value) {
+                            dachserData._data[key] = value;
+                        },
+                        push: function(key, value) {
+                            if (!dachserData._data[key]) {
+                                dachserData._data[key] = [];
+                            }
+                            dachserData._data[key].push(value);
+                        },
+                        setInstance: function(key, identifier, instance) {
+                            if (!dachserData._instances[key]) {
+                                dachserData._instances[key] = {};
+                            }
+                            dachserData._instances[key][identifier] = instance;
+                        },
+                        getInstance: function(key, identifier) {
+                            return dachserData._instances[key] ? dachserData._instances[key][identifier] || null : null;
+                        },
+                        reflow: () => {}
+                    };
+                </script>
+                
+
+                <script type="application/ld+json">
+                    [{"@context":"http://schema.org","@type":"WebSite","name":"blocksandfiles","url":"https://www.blocksandfiles.com"},{"@context":"https://schema.org","@type":"NewsArticle","headline":"BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP","description":"","url":"https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778","inLanguage":[{"@type":"Language","alternateName":"en-US"}],"image":[{"@type":"ImageObject","url":"https://image.blocksandfiles.com/?imageId=5217716&width=1200","@id":"https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778#primaryimage","width":1200,"height":523},{"@type":"ImageObject","url":"https://image.blocksandfiles.com/?imageId=5298783&width=1200","width":1200,"height":1365},{"@type":"ImageObject","url":"https://image.blocksandfiles.com/?imageId=5298785&width=1200","width":1200,"height":712}],"keywords":"pinecone, weaviate, ai-ml, zilliz","thumbnailUrl":"https://image.blocksandfiles.com/?imageId=5217716&width=400","articleSection":"ai-ml","author":[{"@type":"Person","name":"Chris Mellor","description":"Blocks & Files editor","jobTitle":"STORAGE EDITOR","url":"https://www.blocksandfiles.com/author/chris-mellor"}],"publisher":{"@type":"Organization","name":"blocksandfiles","url":"https://www.blocksandfiles.com","@id":"https://www.blocksandfiles.com","logo":{"@type":"ImageObject","url":"https://www.blocksandfiles.com/view-resources/dachser2/public/blocksandfiles/logo-white.svg"}},"mainEntityOfPage":"https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778","datePublished":"2026-09-24T11:12:00.000Z","isAccessibleForFree":true}]
+                </script>                
+                <script >(function () {
+    const root = document.documentElement;
+    let current = null;
+
+    function screenWidth() {
+        const landscape = window.matchMedia('(orientation: landscape)').matches;
+        return landscape ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    }
+
+    function detectZoom() {
+        const vv = window.visualViewport;
+        // Phones and tablets only, anything else counts as not zoomed
+        if (!vv || !window.matchMedia('(pointer: coarse)').matches) return 1;
+
+        // Page width: shrinks with page zoom, not affected by pinch zoom
+        const layoutWidth = root.clientWidth;
+        const sw = screenWidth();
+
+        if (vv.scale > 1.02) {
+            // Safari Aa: the page width has shrunk AND page width x scale is about the screen width.
+            // Pinch zoom doesn't shrink the page width, so it never matches this.
+            if (layoutWidth < sw * 0.92 && Math.abs(layoutWidth * vv.scale - sw) / sw < 0.08) return vv.scale;
+            // Pinch zoom: keep the last value
+            return null;
+        }
+
+        // Chrome on Android: scale stays 1, the page width shrinks while the window width stays the same
+        const ratio = window.outerWidth ? window.outerWidth / layoutWidth : 1;
+        return ratio >= 1.1 ? ratio : 1;
+    }
+
+    function update() {
+        let zoom = detectZoom();
+        if (zoom === null) return;
+
+        zoom = Math.round(zoom * 100) / 100;
+        if (zoom === current) return;
+        current = zoom;
+
+        // Only mark the page while zoomed in; at normal size nothing is added to the page
+        if (zoom > 1) {
+            root.style.setProperty('--lab-zoom', zoom);
+            root.classList.add('lab-zoomed');
+        } else {
+            root.style.removeProperty('--lab-zoom');
+            root.classList.remove('lab-zoomed');
+        }
+    }
+
+    update();
+    document.addEventListener('DOMContentLoaded', update);
+    window.addEventListener('pageshow', update);
+    window.addEventListener('resize', update);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', update);
+}());</script>
+                
+                <style >@media (max-width: 767px) {
+    /* Base size: menu text and anything inheriting from body or using rem */
+    .resp_fonts.lab-zoomed,
+    .resp_fonts.lab-zoomed body {
+        font-size: calc(0.262vw * 17 * var(--lab-zoom, 1));
+    }
+
+    /* Article body text */
+    .resp_fonts.lab-zoomed .bodytext {
+        font-size: calc(0.262vw * 16 * var(--lab-zoom, 1));
+    }
+
+    .resp_fonts.lab-zoomed .bodytext > h2 {
+        font-size: calc(0.262vw * 25 * var(--lab-zoom, 1));
+    }
+
+    .resp_fonts.lab-zoomed .bodytext > p a,
+    .resp_fonts.lab-zoomed .bodytext > ul a,
+    .resp_fonts.lab-zoomed .bodytext > ol a,
+    .resp_fonts.lab-zoomed .bodytext > h2 a,
+    .resp_fonts.lab-zoomed .bodytext > h3 a,
+    .resp_fonts.lab-zoomed .bodytext > h4 a {
+        font-size: calc(0.262vw * 16 * var(--lab-zoom, 1));
+    }
+
+    /* ArticleList: list title and item titles */
+    .resp_fonts.lab-zoomed .articleList .article-list-title {
+        font-size: calc(0.262vw * 16 * var(--lab-zoom, 1));
+    }
+
+    .resp_fonts.lab-zoomed .articleList ul li a .al-title {
+        font-size: calc(0.262vw * 16 * var(--lab-zoom, 1));
+    }
+}</style><style >@media (max-width: 1023px) {
+    /* Keep logo and hamburger on one line, so the hamburger and menu stay in place */
+    .pageHeader .row.mainrow {
+        flex-wrap: nowrap;
+    }
+
+    /* Shrink the 50px hamburger slot by the zoom amount, so the logo keeps its room */
+    .pageHeader .row.mainrow .hamburger .hamburger-button {
+        width: calc(50px / var(--lab-zoom, 1));
+    }
+}
+
+/* Let the share icons (under the byline and below the article) wrap instead of making the page wider than the screen */
+.meta .social,
+.row.social > .column {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}</style><style >@media (max-width: 767px) {
+    /* Teaser text: magnify by the page zoom, whatever size it has (Font Styles or editor tm classes) */
+    .resp_fonts.lab-zoomed article.column .content :is(.headline, .subtitle, .kicker, .section) {
+        zoom: var(--lab-zoom, 1);
+    }
+}</style>
+                
+
+
+
+
+        <meta property="article:section" content="ai-ml">
+<script>
+var k5aMeta = { "paid": 0, "wordCount": "634", "lix": "55", "author": ["Chris Mellor"], "tag": ["pinecone", "weaviate", "ai-ml", "zilliz"], "title": "BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP", "teasertitle": "BYOC: Pinecone vector database managed service expands to AWS, Azure & GCP", "kicker": "AI/ML", "url": "https://www.blocksandfiles.com/a/5298778", "login": (Dac.clientData.paywall.isAuthenticated ? 1 : 0), "subscriber": (Dac.clientData.paywall.isAuthenticated ? 1 : 0), "subscriberId": (Dac.clientData.subscriberId ? `"${ Dac.clientData.subscriberId }"` : "") };
+</script>
+        <script>
+        (function () {
+            var sources = [
+                '//cl.k5a.io/6156b8c81b4d741e051f44c2.js',
+            ];
+
+            function load() {
+                for (var i = 0; i < sources.length; i++) {
+                    var script = document.createElement('script');
+                    script.src = sources[i];
+                    script.async = true;
+                    document.head.appendChild(script);
+                }
+            }
+
+            // Kilkaya reads k5aMeta once, when it boots. On a paid article behind a
+            // client-side paywall the reader's access is not known while the head is
+            // parsed, so partial/lab4/analytics/kilkaya_metadata publishes k5aMetaReady
+            // and we hold off until the metadata is correct. Everywhere else the values
+            // are right already and Kilkaya loads immediately.
+            if (window.k5aMetaReady) {
+                window.k5aMetaReady.then(load);
+            } else {
+                load();
+            }
+        }());
+        </script>
+
+        <style>
+            :root {
+                
+                
+            }
+        </style>
+        
+        
+    </head>
+
+    <body class="l4 article site_blocksandfiles section_ai-ml"
+        data-tag="pinecone,weaviate,ai-ml,zilliz"
+		 data-prototype-id="1680572"
+        
+        
+        
+        >
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKXCC3GN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->        
+        
+        <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            setScrollbarWidth();
+            window.addEventListener('resize', setScrollbarWidth);
+        });
+        function setScrollbarWidth() {
+            const root = document.querySelector(':root');
+            const width = (window.innerWidth - document.body.offsetWidth < 21) ? window.innerWidth - document.body.offsetWidth : 15;
+            root.style.setProperty('--lab-scrollbar-width', `${ width }px`);
+        }
+        </script>
+
+        
+        <a href="#main" class="skip-link">Jump to main content</a>
+
+        <header class="pageElement pageHeader">
+    <div class="row mainrow">
+    <div class="hamburger to-be-expanded" data-id="pageElements-3">
+    <div class="positionRelative">
+        <span class="hamburger-button hamburger-expander ">
+            <button class="burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="hamburger-container" aria-haspopup="menu">
+                    <i class="open fi-list"></i>
+                    <i class="close fi-x"></i>
+            </button>
+        </span>
+            <div class="hamburger-container" id="hamburger-container">        
+                <div data-id="pageElements-4" class="search visible dac-hidden-desktop-up">
+
+    <form class="search-container" action="/cse" method="get" role="search">
+        <label for="search-input-4" class="visuallyhidden">Search</label>
+        <input type="text" id="search-input-4" name="q" placeholder="Search...">
+                <button type="submit" class="search-button" aria-label="Search">
+                        <i class="open fi-magnifying-glass"></i>
+                </button>
+    </form>
+
+</div>
+
+<nav class="navigation mainMenu">
+			<p class="lab-menu-name  dac-hidden-desktop-down">Topics</p>
+	<ul class="menu-list">
+			<li class="first-list-item ">
+					<a href="https://www.blocksandfiles.com/tag/AI-ML" target="_self">AI&#x2F;ML</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/architecture" target="_self">Architecture</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/block" target="_self">Block</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/composable" target="_self">Composable</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/containers" target="_self">Containers</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/container-storage" target="_self">Container storage</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/data-management" target="_self">Data Management</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/data-protection" target="_self">Data Protection</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/disk" target="_self">Disk</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/file" target="_self">File</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/flash" target="_self">Flash</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/glossary" target="_self">Glossary</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/hci" target="_self">HCI</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/media" target="_self">Media</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/multicloud" target="_self">Multicloud</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/nvme" target="_self">NVME</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/object" target="_self">Object</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/public-cloud" target="_self">Public Cloud</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/scm" target="_self">SCM</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/security" target="_self">Security</a>
+			</li>
+			<li class="first-list-item dac-hidden-desktop-up">
+					<a href="/tag/storage-management" target="_self">Storage Management</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/storage%20networking" target="_self">Storage Networking</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/tape" target="_self">Tape</a>
+			</li>
+	</ul>
+</nav>
+
+
+
+	<script>
+		(function () {
+			const menuLinks = document.querySelectorAll(`nav.mainMenu ul li a`);
+			for (let i = 0; i < menuLinks.length; i++) {
+				const link = menuLinks[i].pathname;
+				if (link === window.location.pathname) {
+					menuLinks[i].parentElement.classList.add('lab-link-active');
+				} else {
+					menuLinks[i].parentElement.classList.remove('lab-link-active');
+				}
+			}
+		})();
+	</script>
+
+
+            </div>
+    </div>
+
+</div>
+
+<script>
+    (function(){
+        const burgerButton = document.querySelector('[data-id="pageElements-3"] .burger-btn');
+        const dropdownCloseSection = document.querySelector('[data-id="pageElements-3"] .dropdown-close-section');
+        const hamburgerContainer = document.querySelector('[data-id="pageElements-3"] .hamburger-container');
+
+        function toggleDropdown() {
+            // Toggle the expanded class and aria-expanded attribute
+            document.querySelector('[data-id="pageElements-3"].hamburger.to-be-expanded').classList.toggle('expanded');
+            burgerButton.setAttribute('aria-expanded', burgerButton.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+            burgerButton.setAttribute('aria-label', burgerButton.getAttribute('aria-expanded') === 'true' ? 'Close menu' : 'Open menu');
+
+            // This doesn't seem to do anything? But there's styling dependent on it some places
+            document.body.classList.toggle('hamburger-expanded');
+        }
+
+        function getFocusableElements() {
+            if (!hamburgerContainer) return [];
+            return Array.from(hamburgerContainer.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), ' +
+                'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )).filter(function(el) {
+                if (el.closest('[hidden]')) return false;
+                if (getComputedStyle(el).visibility === 'hidden') return false;
+                const rect = el.getBoundingClientRect();
+                return rect.width > 0 || rect.height > 0;
+            });
+        }
+
+        // Called via the event listener - handles Escape (close menu, restore focus) and
+        // Tab (trap focus within the open menu)
+        function handleKeydown(e) {
+            if (e.key === 'Escape') {
+                toggleDropdown();
+                // Set the focus back on the button when clicking escape, so the user can continue tabbing down
+                // the page in a natural flow
+                burgerButton.focus();
+                window.removeEventListener('keydown', handleKeydown);
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                const focusable = getFocusableElements();
+                if (focusable.length === 0) return;
+
+                if (!e.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+                    // Tab past last item → burger button
+                    e.preventDefault();
+                    burgerButton.focus();
+                } else if (e.shiftKey && document.activeElement === burgerButton) {
+                    // Shift+Tab from burger button → last item
+                    e.preventDefault();
+                    focusable[focusable.length - 1].focus();
+                }
+            }
+        }
+
+        if(burgerButton) {
+            burgerButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleDropdown();
+
+                // If the menu gets expanded, add the event listener that will close it on pressing Escape
+                // else, remove the event listener otherwise it will continue to listen for escape even if the menu is closed.
+                if(burgerButton.getAttribute('aria-expanded') === 'true') {
+                    window.addEventListener('keydown', handleKeydown);
+                } else {
+                    window.removeEventListener('keydown', handleKeydown);
+                }
+            })
+        }
+        if (dropdownCloseSection) {
+            dropdownCloseSection.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleDropdown();
+            });
+        }
+
+        document.querySelectorAll('.hamburger .hamburger-expander, .hamburger .hamburger-container, .stop-propagation').forEach(function (element) {
+            element.addEventListener('click', function (e) {
+                e.stopPropagation();
+            });
+        });
+    }());
+</script><div data-id="pageElements-6" class="search to-be-expanded dac-hidden-desktop-down bonusButton">
+
+    <form class="search-container" action="/cse" method="get" role="search">
+        <label for="search-input-6" class="visuallyhidden">Search</label>
+        <input type="text" id="search-input-6" name="q" placeholder="Search...">
+                <button id="bonusButton" class="bonusButton">
+                        <i class="fi-magnifying-glass" aria-hidden="true"></i>
+                </button>
+    </form>
+
+            <button class="search-button search-expander" aria-label="Search" aria-expanded="false" aria-controls="search-input-6">
+                    <i class="open fi-magnifying-glass"></i>
+                    <i class="close fi-x"></i>
+            </button>
+</div>
+
+        <script>
+            // Do the check for the search button inside the if statement, so we don't set a global const if there are multiple search buttons
+            if (document.querySelector('[data-id="pageElements-6"] .search-button')) {
+                // Now we can set a const that is only available inside the if scope
+                const searchButton = document.querySelector('[data-id="pageElements-6"] .search-button');
+                let searchWasExpanded = false;
+                let hadPointerDown = false;
+                searchButton.addEventListener('pointerdown', () => {
+                    searchWasExpanded = searchButton.getAttribute('aria-expanded') === 'true';
+                    hadPointerDown = true;
+                });
+                searchButton.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    // For pointer interactions (mouse/touch), use the state captured at pointerdown time,
+                    // before focusout could collapse the search. For keyboard interactions, pointerdown
+                    // never fires, so read aria-expanded directly — focusout doesn't fire on keyboard
+                    // so the current state is still accurate.
+                    const wasExpanded = hadPointerDown ? searchWasExpanded : searchButton.getAttribute('aria-expanded') === 'true';
+                    hadPointerDown = false;
+
+                    const shouldOpen = !wasExpanded;
+                    searchButton.parentElement.classList.toggle('expanded', shouldOpen);
+                    searchButton.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+                    searchButton.setAttribute('aria-label', shouldOpen ? 'Close search' : 'Open search');
+
+                    // Set focus to the input.
+                    // This might be dodgy due to moving focus automatically, but we'll keep it in for now.
+                    if (shouldOpen) {
+                        document.getElementById('search-input-6').focus();
+                    }
+                }, false);
+            }
+
+            if (document.getElementById('bonusButton')) {
+                document.getElementById('bonusButton').addEventListener('pointerdown', (event) => {
+                    event.preventDefault();
+                });
+                document.getElementById('bonusButton').addEventListener('click', (event) => {
+                    document.querySelector('[data-id="pageElements-6"] .search-container').submit();
+                }, false);
+            }
+
+            // Wrap in a block so const doesn't conflict when multiple search widgets are on the same page
+            {
+                const searchWrapper = document.querySelector('[data-id="pageElements-6"]');
+                if (searchWrapper) {
+                    const searchButton = document.querySelector('[data-id="pageElements-6"] .search-button');
+                    searchWrapper.addEventListener('focusout', (event) => {
+                        if (searchWrapper.classList.contains('expanded') && !searchWrapper.contains(event.relatedTarget)) {
+                            searchWrapper.classList.remove('expanded');
+                            if (searchButton) {
+                                searchButton.setAttribute('aria-expanded', 'false');
+                                searchButton.setAttribute('aria-label', 'Open search');
+                            }
+                        }
+                    });
+
+                    searchWrapper.addEventListener('keydown', (event) => {
+                        if (event.key === 'Escape' && searchWrapper.classList.contains('expanded')) {
+                            searchWrapper.classList.remove('expanded');
+                            if (searchButton) {
+                                searchButton.setAttribute('aria-expanded', 'false');
+                                searchButton.setAttribute('aria-label', 'Open search');
+                                searchButton.focus();
+                            }
+                        }
+                    });
+                }
+            }
+
+        </script>
+<figure class="logo logo--mobile">
+    <a href="https://www.blocksandfiles.com" aria-label="Go to frontpage">
+        <img src="/view-resources/dachser2/public/blocksandfiles/logo-white.svg"
+            alt="Go to frontpage. Logo, Blocks&amp;Files"
+            width="124"
+            >
+    </a>
+</figure>
+
+<figure class="logo logo--primary">
+    <a href="https://www.blocksandfiles.com" aria-label="Go to frontpage">
+        <img src="/view-resources/dachser2/public/blocksandfiles/logo-white.svg"
+            alt="Go to frontpage. Logo, Blocks&amp;Files"
+            width="124"
+            >
+    </a>
+</figure>
+
+<figure class="logo logo--secondary">
+    <a href="https://www.blocksandfiles.com" aria-label="Go to frontpage">
+        <img src="/view-resources/dachser2/public/blocksandfiles/logo-white.svg"
+            alt="Go to frontpage. Logo, Blocks&amp;Files"
+            width="124"
+            >
+    </a>
+</figure>
+</div>
+<div class="row dac-hidden-desktop-down bottom-row">
+    <div class="section">
+<nav class="navigation customMenu1">
+	<ul class="menu-list">
+			<li class="first-list-item ">
+					<a href="/tag/block" target="_self">Block</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/file" target="_self">File</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/object" target="_self">Object</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/disk" target="_self">Disk</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/flash" target="_self">Flash</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/hci" target="_self">HCI</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/media" target="_self">Media</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/multicloud" target="_self">Multicloud</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/storage%20networking" target="_self">Storage Networking</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/tape" target="_self">Tape</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/tag/AI-ML" target="_self">AI&#x2F;ML</a>
+			</li>
+			<li class="first-list-item ">
+					<a href="/glossary/2022/04/15/storage-glossary/1586513" target="_self">Glossary</a>
+			</li>
+	</ul>
+</nav>
+
+
+
+	<script>
+		(function () {
+			const menuLinks = document.querySelectorAll(`nav.customMenu1 ul li a`);
+			for (let i = 0; i < menuLinks.length; i++) {
+				const link = menuLinks[i].pathname;
+				if (link === window.location.pathname) {
+					menuLinks[i].parentElement.classList.add('lab-link-active');
+				} else {
+					menuLinks[i].parentElement.classList.remove('lab-link-active');
+				}
+			}
+		})();
+	</script>
+
+
+</div>
+
+</div>
+
+
+    <script>
+        (function () {
+            if (!'IntersectionObserver' in window) { return; }
+
+            var scrollEvents = scrollEvents || [];
+
+            if (scrollEvents) {
+                const domInterface = {
+                    classList: {
+                        remove: () => {},
+                        add: () => {}
+                    },
+                    style: {
+                        cssText: ''
+                    }
+                };
+
+                scrollEvents.forEach(function(event) {
+                    if (!event.directional) {
+                        var callback = function(entries, observer) {
+                            if (!entries[0]) { return; }
+                            if (entries[0].isIntersecting) {
+                                event.styles.forEach(function(item) {
+                                    (document.querySelector(item.selector) || domInterface).style.cssText = "";
+                                });
+                                event.classes.forEach(function(item) {
+                                    item.class.forEach(function(classname) {
+                                        (document.querySelector(item.selector) || domInterface).classList.remove(classname);
+                                    });
+                                });
+                            } else {
+                                event.styles.forEach(function(item) {
+                                    (document.querySelector(item.selector) || domInterface).style.cssText = item.style;
+                                });
+                                event.classes.forEach(function(item) {
+                                    item.class.forEach(function(classname) {
+                                        (document.querySelector(item.selector) || domInterface).classList.add(classname);
+                                    });
+                                });
+                            }
+                        };
+
+                        var observer = new IntersectionObserver(callback, {
+                            rootMargin: event.offset,
+                            threshold: 1
+                        });
+                        var target = document.querySelector(event.target);
+                        if (target) {
+                            observer.observe(target);
+                        }
+                    }
+
+                    if (event.directional) {
+                        let previousTop = 0;
+                        window.addEventListener('scroll', function() {
+                            setTimeout(function() {
+                                const currentTop = window.pageYOffset || document.documentElement.scrollTop;
+                                if (currentTop > previousTop + 10) {
+                                    event.styles.forEach(function(item) {
+                                        (document.querySelector(item.selector) || domInterface).style.cssText = item.style;
+                                    });
+                                    event.classes.forEach(function(item) {
+                                        item.class.forEach(function(classname) {
+                                            (document.querySelector(item.selector) || domInterface).classList.add(classname);
+                                        });
+                                    });
+                                } else if (currentTop < previousTop - 10) {
+                                    event.styles.forEach(function(item) {
+                                        (document.querySelector(item.selector) || domInterface).style.cssText = "";
+                                    });
+                                    event.classes.forEach(function(item) {
+                                        item.class.forEach(function(classname) {
+                                            (document.querySelector(item.selector) || domInterface).classList.remove(classname);
+                                        });
+                                    });
+                                }
+                                previousTop = currentTop;
+                            }, 200);
+                        });
+                    }
+                });
+            }
+        }());
+
+        window.Dac.clientData.paywall.toggleAuthenticatedContent(); 
+    </script>
+</header>
+
+        
+
+        
+                
+
+
+        <section id="mainArticleSection" class="main article">
+            <div data-element-guid="774c563a-97b2-4248-e4c6-11147826669a" class="placeholder placement-top">
+<div data-element-guid="2d0d9701-8477-4111-f3a5-815705a12816" class="column google-ad small-12 large-12 small-abs-12 large-abs-12"  style="">
+
+        <span class="ad-label">BANDF AD</span>
+        <div class="adunit" id="labrador/bandf/article/desktop/a" style="min-height:90px;"></div>
+        <script>
+            googletag.cmd.push(function() {
+                // Boxes inside front_rows come from another page's HTML, so the page head never defined a slot for them.
+                var code = 'labrador/bandf/article/desktop/a';
+                var slot = null;
+                var defined = googletag.pubads().getSlots().some(function(s) {
+                    return s.getSlotElementId() === code;
+                });
+                if (!defined) {
+                    slot = googletag.defineSlot('/6978/' + code, [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [728,91], [1200,271], [970,251], [970,91]], code);
+                    if (slot) slot.addService(googletag.pubads());
+                }
+                googletag.display(code);
+            });
+        </script>
+</div>
+
+</div>
+            <main class="pageWidth">
+                <article class=" "
+                    
+                >
+
+                    <section class="main article k5a-article" id="main">
+
+                            <div></div>
+<script>
+(function() {
+    let windowUrl = window.location.href;
+    windowUrl = windowUrl.substring(windowUrl.indexOf('?') + 1);
+    let messageElement = document.querySelector('.shareableMessage');
+    if (windowUrl && windowUrl.includes('code') && windowUrl.includes('expires')) {
+        messageElement.style.display = 'block';
+    } 
+})();
+</script>
+
+
+                        <div data-element-guid="2b73a90d-f36f-46de-b972-978ed97cff19" class="articleHeader column">
+
+    
+
+
+
+            <p class="kicker above" style="">
+        AI/ML
+    </p>
+
+
+
+    <div class="media">
+        <div class="floatingText">        </div>
+    </div>
+
+
+
+
+
+        <h1 class="headline mainTitle t43 font-Roboto below" style="">
+    BYOC: Pinecone vector database managed service expands to AWS, Azure &amp; GCP
+</h1>
+
+
+        <div data-element-guid="b4dbe0f9-f225-4ac3-947e-bb172882784c" class="meta">
+    
+
+    <div class="bylines">
+        <div data-element-guid="2895cbfb-c98f-4989-ac08-8eb6bc400d15" class="byline column" itemscope itemtype="http://schema.org/Person">
+    
+    <div class="content">
+            
+        <address class="name lab-name-flex">
+        <span class="lab-hidden-byline-name" itemprop="name">Chris Mellor</span>
+                <a rel="author" itemprop="url" href="https:&#x2F;&#x2F;www.blocksandfiles.com&#x2F;author&#x2F;chris-mellor">
+                <span class="firstname ">Chris</span>
+                <span class="lastname ">Mellor</span>
+                </a>
+
+                <span class="lab-job-title" itemprop="jobTitle">STORAGE EDITOR</span>
+
+                <span class="description ">Blocks & Files editor</span>
+        </address>
+    </div>
+</div>
+
+        
+    </div>
+
+
+    
+    <div class="dates">
+        <span class="dateGroup datePublished">
+            <span class="dateLabel">Published</span>
+            <time datetime="2026-09-24T11:12:00.000Z">thu 24 Sep 2026 // 12:12 UTC</time>
+        </span>
+    </div>
+
+
+    <div class="social">
+            <a target="_blank" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-facebook" aria-label="Share on Facebook"></a>
+            <a target="_blank" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-twitter" aria-label="Share on X (Twitter)"></a>
+            <a target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-linkedin" aria-label="Share on LinkedIn"></a>
+            <a target="_blank" href="https://bsky.app/intent/compose?text=BYOC%3A%20Pinecone%20vector%20database%20managed%20service%20expands%20to%20AWS%2C%20Azure%20%26amp%3B%20GCP%0Ahttps%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-bluesky" aria-label="Share on Bluesky"></a>
+            <a target="_blank" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778&title=BYOC%3A%20Pinecone%20vector%20database%20managed%20service%20expands%20to%20AWS%2C%20Azure%20%26amp%3B%20GCP" class="fi-social-reddit" aria-label="Share on Reddit"></a>
+            <a target="_blank" href="https://api.whatsapp.com/send?text=BYOC%3A%20Pinecone%20vector%20database%20managed%20service%20expands%20to%20AWS%2C%20Azure%20%26amp%3B%20GCP%0Ahttps%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-whatsapp" aria-label="Share on WhatsApp"></a>
+    </div>
+
+
+
+</div>
+
+</div>
+
+
+                        
+
+                        
+                        
+
+
+                        
+
+                        <div data-element-guid="9369f84e-ac70-4058-b7a8-0e29469e3db3" class="bodytext large-12 small-12 medium-12"
+    >
+    
+    
+
+    <p>Vector database-as-a-Service supplier <a href="https://www.blocksandfiles.com/ai-ml/2026/05/05/pinecone-providing-compiled-vector-artifacts-to-accelerate-ai-agents/5219380" target="_blank">Pinecone</a> has released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds, and is aiming to head fully into the on-prem world.</p><p>A vector database stores the mathematically transformed tokens generated by a user’s natural language input to a large language model (LLM). Pinecone provides a managed vector database service to store, access and use these vectors. Its bring-your-own-cloud (BYOC) strategy has a customer’s vector data - the data plane - living in their public cloud area but still managed through the Pinecone control plane for <span>operations such as resource lifecycle, authentication, and service health. This control plane does not store or process customer content or request payloads. The public cloud data plane stores, processes, and serves customer data and knowledge. AI agents and applications connect directly to this for read and write operations. The only data shared with Pinecone are anonymized operational metrics and traces for monitoring and support.</span></p><p>With BYOC, the data plane runs inside the customer's selected cloud account and region, including those beyond where Pinecone's standard service is available. Vectors, documents, metadata, and request payloads remain within the customer-controlled boundary. Customers retain access to Pinecone’s support and engineering teams for troubleshooting, incident response, and ongoing operational guidance.</p><div data-element-guid="cab6e67e-308f-4dec-c569-e321e11151ab" class="column google-ad widthFull"  style="">
+
+        <span class="ad-label">BANDF AD</span>
+        <div class="adunit" id="labrador/bandf/article/desktop/b" ></div>
+        <script>
+            googletag.cmd.push(function() {
+                // Boxes inside front_rows come from another page's HTML, so the page head never defined a slot for them.
+                var code = 'labrador/bandf/article/desktop/b';
+                var slot = null;
+                var defined = googletag.pubads().getSlots().some(function(s) {
+                    return s.getSlotElementId() === code;
+                });
+                if (!defined) {
+                    slot = googletag.defineSlot('/6978/' + code, [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [728,92], [1200,272], [970,252], [970,92], [300,250]], code);
+                    if (slot) slot.addService(googletag.pubads());
+                }
+                googletag.display(code);
+            });
+        </script>
+</div>
+<figure data-element-guid="4807137b-a61b-4c4f-9198-97d909648329" data-zoomable="1" class="column desktop-floatLeft mobile-floatLeft small-12 large-4 small-abs-12 large-abs-4">
+    
+    <div class="content " style="">
+
+        <div class="img fullwidthTarget">
+            <picture>
+                <source srcset="https://image.blocksandfiles.com/5298785.webp?imageId=5298785&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=706&height=418&format=webp" 
+                    width="353"
+                    height="209"
+                    media="(min-width: 768px)"
+                    type="image/webp">    
+                <source srcset="https://image.blocksandfiles.com/5298785.webp?imageId=5298785&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=706&height=418&format=jpg" 
+                    width="353"
+                    height="209"
+                    media="(min-width: 768px)"
+                    type="image/jpeg">    
+                <source srcset="https://image.blocksandfiles.com/5298785.webp?imageId=5298785&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=568&format=webp" 
+                    width="480"
+                    height="284"
+                    media="(max-width: 767px)"
+                    type="image/webp">    
+                <source srcset="https://image.blocksandfiles.com/5298785.webp?imageId=5298785&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=568&format=jpg" 
+                    width="480"
+                    height="284"
+                    media="(max-width: 767px)"
+                    type="image/jpeg">    
+                <img src="https://image.blocksandfiles.com/5298785.webp?imageId=5298785&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=568&format=jpg"
+                    width="480"
+                    height="284"
+                    alt="Pinecone BYOC control and data planes." 
+                    loading="lazy"
+                    style=""    
+                    >
+            </picture>            
+                    </div>
+        <div class="caption " data-showmore="Show more">
+            <figcaption itemprop="caption" class="">Pinecone BYOC control and data planes</figcaption>
+            <figcaption itemprop="author" class="" data-byline-prefix=""></figcaption>
+        </div>    </div>
+</figure>
+<p>Pinecone does not require SSH, VPN, inbound network access, or a standing cross-account IAM role to manage the service. Upgrades, scaling actions, and maintenance work are retrieved using an outbound call from the Pinecone control plane and executed locally. This allows Pinecone to manage the database without a persistent access path into the customer environment.<span>&nbsp;</span></p><p>BYOC works alongside SSO, RBAC, SCIM + SAML, audit logging, encryption, and private-networking controls available with Pinecone's Enterprise plan so customers can have complete confidence in ensuring their proprietary knowledge is secure.</p><p>Customer admin teams use the same Pinecone APIs, SDKs, and control plane workflows across the BYOC and standard deployments. This means each workload can use the deployment model that fits its data governance and access requirements without creating a separate development path.</p><div data-element-guid="77407e3d-46d0-4875-bf3f-8e17f76a7883" class="column google-ad floatRight widthAuto"  style="">
+
+        <span class="ad-label">BANDF AD</span>
+        <div class="adunit" id="labrador/bandf/article/desktop/c" ></div>
+        <script>
+            googletag.cmd.push(function() {
+                // Boxes inside front_rows come from another page's HTML, so the page head never defined a slot for them.
+                var code = 'labrador/bandf/article/desktop/c';
+                var slot = null;
+                var defined = googletag.pubads().getSlots().some(function(s) {
+                    return s.getSlotElementId() === code;
+                });
+                if (!defined) {
+                    slot = googletag.defineSlot('/6978/' + code, [[300,250], [300,603], [300,253], [300,600]], code);
+                    if (slot) slot.addService(googletag.pubads());
+                }
+                googletag.display(code);
+            });
+        </script>
+</div>
+<p>Toyota Motor North America (TMNA) was one of Pinecone’s first BYOC customers to deploy it in production. TMNA used Pinecone to this way with its decades of proprietary manufacturing knowledge kept secure inside Toyota’s environment and not exposed to Pinecone’s own managed service.</p><figure data-element-guid="e97b08fa-2e02-4fdd-8374-f1dbe19ddbb2" class="column desktop-floatLeft mobile-floatLeft small-12 large-2 small-abs-12 large-abs-2">
+    
+    <div class="content " style="">
+
+        <div class="img fullwidthTarget">
+            <picture>
+                <source srcset="https://image.blocksandfiles.com/5298783.webp?imageId=5298783&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=354&height=404&format=webp" 
+                    width="177"
+                    height="202"
+                    media="(min-width: 768px)"
+                    type="image/webp">    
+                <source srcset="https://image.blocksandfiles.com/5298783.webp?imageId=5298783&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=354&height=404&format=jpg" 
+                    width="177"
+                    height="202"
+                    media="(min-width: 768px)"
+                    type="image/jpeg">    
+                <source srcset="https://image.blocksandfiles.com/5298783.webp?imageId=5298783&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=1096&format=webp" 
+                    width="480"
+                    height="548"
+                    media="(max-width: 767px)"
+                    type="image/webp">    
+                <source srcset="https://image.blocksandfiles.com/5298783.webp?imageId=5298783&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=1096&format=jpg" 
+                    width="480"
+                    height="548"
+                    media="(max-width: 767px)"
+                    type="image/jpeg">    
+                <img src="https://image.blocksandfiles.com/5298783.webp?imageId=5298783&x=0.00&y=0.00&cropw=100.00&croph=100.00&width=960&height=1096&format=jpg"
+                    width="480"
+                    height="548"
+                    alt="Kordel France, Toyota Motor North America." 
+                    loading="lazy"
+                    style=""    
+                    >
+            </picture>            
+                    </div>
+        <div class="caption " data-showmore="Show more">
+            <figcaption itemprop="caption" class="">Kordel France, Toyota Motor North America.</figcaption>
+            <figcaption itemprop="author" class="" data-byline-prefix=""></figcaption>
+        </div>    </div>
+</figure>
+<p><span>Kordel France, Head of AI Engineering at Toyota Motor North America, said: ”Decades of manufacturing know-how live in our documentation, and that institutional knowledge is one of the most valuable assets we have. It also happens to be complex — highly structured engineering data sitting alongside unstructured process documents, across a lot of formats and a lot of different access patterns. Pinecone BYOC runs inside our own environment, so that knowledge never leaves our boundary and is served only to models we’ve already vetted.”</span></p><p>Pinecone wants to go further, and work in a customer’s on-premises environment. Its developing a fully self-managed option for air-gapped and highly restricted networks where both the control plane and data plane will run inside the customer environment.</p><p>Read more about all this in a Pinecone BYOC product page <a href="https://www.pinecone.io/product/bring-your-own-cloud/" target="_blank" rel="nofollow">here</a> and from BYPC documentation <a href="https://docs.pinecone.io/guides/production/bring-your-own-cloud" target="_blank" rel="nofollow">here</a>.</p><div data-element-guid="1edf96ba-c073-489c-e105-8be1725b27b5" class="column google-ad widthFull"  style="">
+
+        <span class="ad-label">BANDF AD</span>
+        <div class="adunit" id="labrador/bandf/article/desktop/d" ></div>
+        <script>
+            googletag.cmd.push(function() {
+                // Boxes inside front_rows come from another page's HTML, so the page head never defined a slot for them.
+                var code = 'labrador/bandf/article/desktop/d';
+                var slot = null;
+                var defined = googletag.pubads().getSlots().some(function(s) {
+                    return s.getSlotElementId() === code;
+                });
+                if (!defined) {
+                    slot = googletag.defineSlot('/6978/' + code, [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [300,250], [300,254], [728,94], [1200,274], [970,254], [970,94]], code);
+                    if (slot) slot.addService(googletag.pubads());
+                }
+                googletag.display(code);
+            });
+        </script>
+</div>
+<h5>Bootnote</h5><p>Pinecone is following its competitors' examples.&nbsp;<span>Zilliz Cloud documents regions on all three providers and offers both SaaS and&nbsp;BYOC&nbsp;(Bring Your Own Cloud) on AWS, Google Cloud, and Microsoft Azure. Feature availability can vary by region and plan (for example on-demand compute is not equally available everywhere).&nbsp;</span></p><p>Weaviate can be s<span>elf-hosted, with deployment on Kubernetes on AWS (EKS), Azure (AKS), or GCP (GKE). The managed&nbsp;Weaviate Shared Cloud is available on&nbsp;GCP&nbsp;and&nbsp;AWS&nbsp;(AWS Shared Cloud went GA in US East and Europe Frankfurt).&nbsp;Dedicated/enterprise deployments are described as covering&nbsp;AWS, GCP, and Azure.&nbsp;There is also an Azure Marketplace listing for running Weaviate in a customer Azure tenant.&nbsp;</span></p><p>Qdrant supports AWS, Azure, and GCP&nbsp;or your own Hybrid Cloud infrastructure.</p>
+
+    
+
+    
+</div>
+
+
+
+                        
+
+
+                        <div data-element-guid="bced7b30-53cb-4deb-b4bf-929d2d2851cf" class="column articleFooter">
+        <span class="tags">
+                    <a href="/tag/pinecone" data-tag="pinecone">pinecone</a>
+                    <a href="/tag/weaviate" data-tag="weaviate">weaviate</a>
+                    <a href="/tag/ai-ml" data-tag="ai-ml">ai-ml</a>
+                    <a href="/tag/zilliz" data-tag="zilliz">zilliz</a>
+        </span>
+    
+</div>
+
+
+                        <div class="row social">
+                            <div class="column large-12 small-12">
+                                    <a target="_blank" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-facebook" aria-label="Share on Facebook"></a>
+                                    <a target="_blank" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-twitter" aria-label="Share on X (Twitter)"></a>
+                                    <a target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-linkedin" aria-label="Share on LinkedIn"></a>
+                                    <a target="_blank" href="https://bsky.app/intent/compose?text=BYOC%3A%20Pinecone%20vector%20database%20managed%20service%20expands%20to%20AWS%2C%20Azure%20%26amp%3B%20GCP%0Ahttps%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-bluesky" aria-label="Share on Bluesky"></a>
+                                    <a target="_blank" href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778&title=BYOC%3A%20Pinecone%20vector%20database%20managed%20service%20expands%20to%20AWS%2C%20Azure%20%26amp%3B%20GCP" class="fi-social-reddit" aria-label="Share on Reddit"></a>
+                                    <a target="_blank" href="https://api.whatsapp.com/send?text=BYOC%3A%20Pinecone%20vector%20database%20managed%20service%20expands%20to%20AWS%2C%20Azure%20%26amp%3B%20GCP%0Ahttps%3A%2F%2Fwww.blocksandfiles.com%2Fai-ml%2F2026%2F09%2F24%2Fbyoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp%2F5298778" class="fi-social-whatsapp" aria-label="Share on WhatsApp"></a>
+                            </div>
+                        </div>
+
+                    </section>
+                    
+                </article>
+                <section class="related desktop-fullWidth mobile-fullWidth fullwidthTarget">
+                <div data-element-guid="f7754e7a-d99c-4a08-acef-9cf211b9de4b" class="page-content"><div data-element-guid="1f57f153-6494-4838-a9c5-1c43f33bfc8b" class="row small-12 large-12" style="">
+	<div data-element-guid="77b9bcb4-3402-4afa-d34f-29573b49d261" class="column google-ad small-12 large-12 small-abs-12 large-abs-12 large-12 small-12"  style="">
+
+        <span class="ad-label">BANDF AD</span>
+        <div class="adunit" id="labrador/bandf/article/desktop/e" ></div>
+        <script>
+            googletag.cmd.push(function() {
+                // Boxes inside front_rows come from another page's HTML, so the page head never defined a slot for them.
+                var code = 'labrador/bandf/article/desktop/e';
+                var slot = null;
+                var defined = googletag.pubads().getSlots().some(function(s) {
+                    return s.getSlotElementId() === code;
+                });
+                if (!defined) {
+                    slot = googletag.defineSlot('/6978/' + code, [[728,90], [970,90], [970,250], [970,280], [1200,250], [1200,270], [300,250], [300,255], [728,95], [1200,275], [970,255], [970,95]], code);
+                    if (slot) slot.addService(googletag.pubads());
+                }
+                googletag.display(code);
+            });
+        </script>
+</div>
+</div>
+<div data-element-guid="5f4218ca-d16c-473d-b77f-805c94cc0da2" class="row small-12 large-12" style="">
+	
+<!-- placeholder(#1) -->
+<div data-element-guid="124471b9-2482-4bfd-b742-8af96c6a9c4e" class="front_rows small-12 large-12 small-abs-12 large-abs-12 large-6 small-12 large-12 small-12">
+    
+    <div class="content fullwidthTarget" style="">
+            
+            <div data-element-guid="e599d2b8-0baa-4260-92df-93972ff7aae4" class="row small-12 large-12 desktop-space-outsideTop-medium mobile-space-outsideTop-medium" style="">
+	<article data-element-guid="3f01c6c4-15b9-4098-91eb-80810f7f3035" class="column small-12 large-6 small-abs-12 large-abs-6 " data-site-alias="blocksandfiles" data-section="flash" data-tag="kioxia,samsung,flash,sk hynix" data-instance="104499" itemscope>
+    
+    <div class="content bg-tertiary color_mobile_bg-tertiary border-bg-primary mobile_border-bg-primary mobile_no_border_side border_width_3 border_width_mobile_3 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary hasContentPadding mobile-hasContentPadding hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/30/samsung-500-layer-3d-nand-coming-next-year/5313408" data-k5a-url="https://www.blocksandfiles.com/a/5313408" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="98272ae8-fe09-4686-aac6-8e4a5963ccef" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5214788.jpg?imageId=5214788&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=668&format=webp&format=webp" 
+                width="529"
+                height="334"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5214788.jpg?imageId=5214788&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=668&format=webp&format=jpg" 
+                width="529"
+                height="334"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5214788.jpg?imageId=5214788&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=606&format=webp&format=webp" 
+                width="480"
+                height="303"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5214788.jpg?imageId=5214788&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=606&format=webp&format=jpg" 
+                width="480"
+                height="303"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5214788.jpg?imageId=5214788&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=606&format=webp&format=jpg"
+                width="480"
+                height="303"
+                alt="Samsung semiconductor wafer." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+FLASH
+</div>
+                    <h2 itemprop="headline" 
+    class="headline t30 font-Roboto"
+    style="text-shadow:1px 1px 5px #000"
+    >Samsung 500-layer 3D-NAND coming next year
+</h2>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 30, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-30T17:38:57+01:00"></time>
+    </div>
+</article>
+<div data-element-guid="588cdbac-5804-4554-9cce-33173add15cf" class="columns small-12 large-4 small-abs-12 large-abs-4"><div data-element-guid="1927ab63-ae15-4585-a03c-d8292b7673c3" class="row small-12 large-12" style="">
+	<article data-element-guid="0b850e9d-52e0-4fd4-bbcc-3d2871212e4d" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="flash" data-tag="kioxia,nvidia,flash,sandisk" data-instance="104501" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-secondary mobile_border-bg-secondary border-side-top mobile_border-side-top border_width_0 border_width_mobile_0 hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/30/high-band-memory-capacity-bottleneck-avoidance-by-kioxia-and-nvidia/5313350" data-k5a-url="https://www.blocksandfiles.com/a/5313350" rel="">
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t24 font-Roboto"
+    style=""
+    >High-band memory capacity bottleneck avoidance by Kioxia and Nvidia
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 30, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-30T16:52:02+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="00730d76-6447-4288-8030-684b79d398ed" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="file" data-tag="file,panzura,nasuni,ctera" data-instance="104615" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-top mobile_border-side-top border_width_1 border_width_mobile_1 hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/file/2026/11/30/nasunis-scale-out-reinvention-part-1-1/5311944" data-k5a-url="https://www.blocksandfiles.com/a/5311944" rel="">
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t24 font-Roboto"
+    style=""
+    >Nasuni's scale-out reinvention - part 1
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 30, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-30T16:48:53+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="47f13509-8e31-488c-927a-cd8edeae142c" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="flash" data-tag="vast data,starcloud,spacex,flash" data-instance="104613" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-top mobile_border-side-top border_width_1 border_width_mobile_1 hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/30/vast-data-going-to-space/5313292" data-k5a-url="https://www.blocksandfiles.com/a/5313292" rel="">
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t24 font-Roboto"
+    style=""
+    >VAST Data going to space
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 30, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-30T15:27:55+01:00"></time>
+    </div>
+</article>
+</div>
+</div><div data-element-guid="ed36704f-5f6b-4d66-b887-c285361de621" class="columns small-12 large-2 small-abs-12 large-abs-2"><div data-element-guid="889cede8-a68c-4ea6-816c-6b9797ae032c" class="row small-12 large-12" style="">
+	<article data-element-guid="6cffcbbf-000d-491d-baef-bd6b34688086" class="column small-12 large-12 small-abs-12 large-abs-2 " data-site-alias="blocksandfiles" data-section="tape" data-tag="scalar,spectralogic,quantum,tape" data-instance="104503" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_0 border_width_mobile_0 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/tape/2026/11/30/quantums-chief-revenue-officer-walks/5313220" data-k5a-url="https://www.blocksandfiles.com/a/5313220" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="362d8b69-beb4-44d6-bba1-c9fa303e28da" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5286274.jpg?imageId=5286274&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=354&height=160&format=webp&format=webp" 
+                width="177"
+                height="80"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5286274.jpg?imageId=5286274&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=354&height=160&format=webp&format=jpg" 
+                width="177"
+                height="80"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5286274.jpg?imageId=5286274&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5286274.jpg?imageId=5286274&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5286274.jpg?imageId=5286274&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Quantum tape library image." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+TAPE
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t16 font-Roboto"
+    style=""
+    >Quantum's Chief Revenue Officer walks
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 30, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-30T14:57:19+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="f662facd-9814-4d44-9b1d-4256f949c053" class="column small-12 large-12 small-abs-12 large-abs-2 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="dell,huawei,ai-ml,lenovo" data-instance="104617" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-top mobile_border-side-top border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/27/rocketing-revenue-records-as-dell-does-it-again/5312447" data-k5a-url="https://www.blocksandfiles.com/a/5312447" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="b83c232f-16fe-44b0-b6b5-ac97770dbd4c" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5259978.jpg?imageId=5259978&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=354&height=160&format=webp&format=webp" 
+                width="177"
+                height="80"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5259978.jpg?imageId=5259978&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=354&height=160&format=webp&format=jpg" 
+                width="177"
+                height="80"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5259978.jpg?imageId=5259978&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5259978.jpg?imageId=5259978&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5259978.jpg?imageId=5259978&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Dell, spheres and gravity." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t16 font-Roboto"
+    style=""
+    >Rocketing revenue records as Dell does it again
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 27, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-27T15:22:25+01:00"></time>
+    </div>
+</article>
+</div>
+</div></div>
+<div data-element-guid="335b6741-aaf9-41eb-be82-25c19618146e" class="row small-12 large-12 desktop-space-outsideTop-medium mobile-space-outsideTop-medium" style="">
+	<div data-element-guid="48710654-0609-4baf-a84d-dd05604c79f3" class="columns small-12 large-4 small-abs-12 large-abs-4"><div data-element-guid="fec0113e-7560-4ac9-8b17-7f6fde5d37ec" class="row small-12 large-12" style="">
+	<article data-element-guid="e67805e9-8822-42a1-a46c-fa350ce77c96" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="hci" data-tag="hci,dell,vmware,nutanix" data-instance="104607" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_2 border_width_mobile_2 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/hci/2026/11/26/nutanix-announces-good-q3-results-as-ceo-announces-he-plans-to-depart/5312069" data-k5a-url="https://www.blocksandfiles.com/a/5312069" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="77882933-71c1-458d-85e2-17eb2aa4f284" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5292980.jpg?imageId=5292980&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5292980.jpg?imageId=5292980&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5292980.jpg?imageId=5292980&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5292980.jpg?imageId=5292980&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5292980.jpg?imageId=5292980&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Nutanix graphic." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+HCI
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t21 font-weight-bold m-font-weight-bold font-Roboto"
+    style=""
+    >Nutanix announces good Q3 results as CEO announces he plans to depart
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 26, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-26T11:09:33+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="dce19893-7bd0-447f-9a77-2577e73971e0" class="column small-12 large-12 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="ai-ml,hammerspace,dell,ddn" data-instance="104601" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-top mobile_border-side-top border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/24/hammerspace-outpaces-dell-ddn-ibm-and-weka-on-io500-10-node-research-list/5311907" data-k5a-url="https://www.blocksandfiles.com/a/5311907" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="0e911194-c22a-4cee-8151-7afbd072f38e" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5310511.jpg?imageId=5310511&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310511.jpg?imageId=5310511&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5310511.jpg?imageId=5310511&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310511.jpg?imageId=5310511&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5310511.jpg?imageId=5310511&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Hammerspace graphic." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t21 font-weight-bold m-font-weight-bold font-Roboto"
+    style=""
+    >Hammerspace outpaces Dell, DDN, IBM and WEKA on IO500 10-node Research List
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 24, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-24T16:19:49+01:00"></time>
+    </div>
+</article>
+</div>
+</div><div data-element-guid="0282e138-25aa-41c2-9af9-946751cf8d6c" class="columns small-12 large-5 small-abs-12 large-abs-5"><div data-element-guid="5a64e627-5769-465c-9284-1cd31f2259c5" class="row small-12 large-12" style="">
+	<article data-element-guid="04322b08-ed0f-438d-af78-016f3a9f0b71" class="column small-12 large-12 small-abs-12 large-abs-5 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="dell,juniper,hpe,ai-ml" data-instance="104609" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-bottom mobile_border-side-bottom border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861" data-k5a-url="https://www.blocksandfiles.com/a/5311861" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="8356a6bb-eca7-4f40-bb6b-87b6a20f0852" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5294266.jpg?imageId=5294266&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=882&height=530&format=webp&format=webp" 
+                width="441"
+                height="265"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5294266.jpg?imageId=5294266&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=882&height=530&format=webp&format=jpg" 
+                width="441"
+                height="265"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5294266.jpg?imageId=5294266&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=576&format=webp&format=webp" 
+                width="480"
+                height="288"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5294266.jpg?imageId=5294266&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=576&format=webp&format=jpg" 
+                width="480"
+                height="288"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5294266.jpg?imageId=5294266&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=576&format=webp&format=jpg"
+                width="480"
+                height="288"
+                alt="HPE logo and Antonio Neri." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+                    <h2 itemprop="headline" 
+    class="headline t28 font-Roboto"
+    style="text-shadow:1px 1px 5px #000"
+    >HPE customers ravenous for AI servers in its latest quarter
+</h2>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 24, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-24T16:08:58+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="5243d79d-9699-4a1f-b067-e02f4f182ef2" class="column small-12 large-12 small-abs-12 large-abs-5 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="dell,microsoft,nvidia,ai-ml" data-instance="104603" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-primary mobile_border-bg-primary border-side-left mobile_border-side-left border_width_1 border_width_mobile_1 hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/23/dell-azure-local-gets-nvidia-blackwell-support/5311697" data-k5a-url="https://www.blocksandfiles.com/a/5311697" rel="">
+
+
+
+            <div 
+style=""
+class="kicker above ">
+AI/ML
+</div>
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t21 font-Roboto"
+    style=""
+    >Dell Azure Local gets Nvidia Blackwell support
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 23, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-23T17:17:00+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="de1b0020-a0f0-4e6c-9c59-e0a66a4ce306" class="column small-12 large-12 small-abs-12 large-abs-5 " data-site-alias="blocksandfiles" data-section="block" data-tag="netapp,huawei,dell,block" data-instance="104597" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-primary mobile_border-bg-primary border-side-left mobile_border-side-left border_width_1 border_width_mobile_1 hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/block/2026/11/23/dell-accelerates-secures-powermax-and-enables-conversational-management/5311618" data-k5a-url="https://www.blocksandfiles.com/a/5311618" rel="">
+
+
+
+            <div 
+style=""
+class="kicker above ">
+BLOCK
+</div>
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t21 font-Roboto"
+    style=""
+    >Dell accelerates, secures PowerMax and enables conversational management
+</h2>
+
+
+        
+
+
+                <div class="article-published-wrapper">
+                    <p class="article-published-date">November 23, 2026</p>
+                </div>
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-23T14:56:00+01:00"></time>
+    </div>
+</article>
+</div>
+</div><div data-element-guid="16afadcc-2d3e-445d-a7a2-a4a48a845bfe" class="columns small-12 large-3 small-abs-12 large-abs-3"><div data-element-guid="c704a117-cddf-431d-96d5-a2d10ae6588c" class="row small-12 large-12" style="">
+	<article data-element-guid="5ef30878-fa9d-4208-b378-5b605c116939" class="column small-12 large-12 small-abs-12 large-abs-3 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="sk hynix,samsung,micron,ai-ml" data-instance="104611" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_0 border_width_mobile_0 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/23/memory-supercycle-boom-could-become-supercycle-bust/5311568" data-k5a-url="https://www.blocksandfiles.com/a/5311568" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="66d49d95-c2bd-4f09-965f-ad0376003d3c" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/1608834.jpg?imageId=1608834&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=530&height=240&format=webp&format=webp" 
+                width="265"
+                height="120"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/1608834.jpg?imageId=1608834&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=530&height=240&format=webp&format=jpg" 
+                width="265"
+                height="120"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/1608834.jpg?imageId=1608834&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/1608834.jpg?imageId=1608834&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/1608834.jpg?imageId=1608834&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="" 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t18 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Memory supercycle boom could become supercycle bust
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-23T14:24:00+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="95165ff9-3aca-4e43-9396-37e01cece796" class="column small-12 large-12 small-abs-12 large-abs-3 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="ai-ml,unsiloed ai,y combinator,aiml,public-cloud,data-management" data-instance="104605" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-top mobile_border-side-top border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/20/unsiloed-ai-brings-ocr-into-modern-age/5311273" data-k5a-url="https://www.blocksandfiles.com/a/5311273" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="4822fc05-1a1f-4434-95b4-1e6f35a19ee5" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5311285.jpg?imageId=5311285&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=530&height=240&format=webp&format=webp" 
+                width="265"
+                height="120"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5311285.jpg?imageId=5311285&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=530&height=240&format=webp&format=jpg" 
+                width="265"
+                height="120"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5311285.jpg?imageId=5311285&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5311285.jpg?imageId=5311285&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5311285.jpg?imageId=5311285&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Unsiloed AI graphic." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t18 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Unsiloed AI brings OCR into modern age
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-20T13:36:00+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="0177c21c-43dc-4036-88ad-2915b2597743" class="column small-12 large-12 small-abs-12 large-abs-3 " data-site-alias="blocksandfiles" data-section="flash" data-tag="vdura,trendforce,ssd,flash" data-instance="4091213" itemscope>
+    
+    <div class="content color_mobile_no_bg_color border-bg-quinary mobile_border-bg-quinary border-side-top mobile_border-side-top border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary hasBorder mobile-hasBorder" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/20/flash-prices-start-to-fall/5311258" data-k5a-url="https://www.blocksandfiles.com/a/5311258" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="2456e37c-0832-4a84-a117-dc9b6b26b053" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5311269.jpg?imageId=5311269&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=530&height=240&format=webp&format=webp" 
+                width="265"
+                height="120"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5311269.jpg?imageId=5311269&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=530&height=240&format=webp&format=jpg" 
+                width="265"
+                height="120"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5311269.jpg?imageId=5311269&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5311269.jpg?imageId=5311269&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5311269.jpg?imageId=5311269&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="TrendForce VDURA graphic." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+FLASH
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t18 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Flash prices start to fall
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-20T13:31:11+01:00"></time>
+    </div>
+</article>
+</div>
+</div></div>
+<div data-element-guid="079c238a-80e7-4d8d-b1b8-7d6302566578" class="row small-12 large-12 desktop-space-outsideTop-small mobile-space-outsideTop-small" style="">
+	<article data-element-guid="c3caa043-f72b-46d3-8480-2b0a53beb826" class="column small-12 large-4 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="flash" data-tag="everpure,vast data,flash,netapp" data-instance="104595" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_3 border_width_mobile_3 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/19/everpures-electrifying-revenue-surge/5311007" data-k5a-url="https://www.blocksandfiles.com/a/5311007" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="1ac4e253-209c-41f5-9749-683c4c67e9a7" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5299210.jpg?imageId=5299210&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5299210.jpg?imageId=5299210&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5299210.jpg?imageId=5299210&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5299210.jpg?imageId=5299210&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5299210.jpg?imageId=5299210&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Everpure and Charles Giancarlo." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+FLASH
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t20 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Everpure’s electrifying revenue surge
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-19T17:23:14+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="3d802810-066f-4d97-b995-72d6cb39ef58" class="column small-12 large-4 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="ai-ml,hitachi vantara,rubrik,databricks" data-instance="104591" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_3 border_width_mobile_3 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/19/storage-news-ticker-19-november/5311097" data-k5a-url="https://www.blocksandfiles.com/a/5311097" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="4ef3e51d-90ff-4288-9047-d89d978ab751" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5298894.jpg?imageId=5298894&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5298894.jpg?imageId=5298894&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5298894.jpg?imageId=5298894&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5298894.jpg?imageId=5298894&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5298894.jpg?imageId=5298894&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="News graphic." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t20 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Storage News Ticker - 19 November
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-19T17:11:34+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="15fc716d-0d2c-48f8-9538-38e6a1098bbc" class="column small-12 large-4 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="security" data-tag="security" data-instance="104599" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_3 border_width_mobile_3 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/security/2026/11/19/partner-content-cyber-insurers-now-want-proof-you-can-actually-recover/5309338" data-k5a-url="https://www.blocksandfiles.com/a/5309338" rel="sponsored nofollow">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="b0ce7ab6-3ac3-4dc9-b5dd-71f71b5d4038" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5309330.jpg?imageId=5309330&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5309330.jpg?imageId=5309330&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5309330.jpg?imageId=5309330&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5309330.jpg?imageId=5309330&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5309330.jpg?imageId=5309330&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="" 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+partner content
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t20 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Cyber insurers now want proof you can actually recover
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-19T17:00:00+01:00"></time>
+    </div>
+</article>
+</div>
+<div data-element-guid="87dcdbd2-4a31-4f9d-875c-124b2a204f8b" class="row-section desktop-space-outsideTop-medium mobile-space-outsideTop-medium color_mobile_no_bg_color" style="">
+<div class="row small-12 large-12 desktop-space-outsideTop-medium mobile-space-outsideTop-medium desktop-space-insideTop-none mobile-space-insideTop-none color_mobile_no_bg_color" style="">
+	<article data-element-guid="4177ccd5-9d30-466d-8f16-19b5b424290f" class="column small-12 large-6 small-abs-12 large-abs-6 " data-site-alias="blocksandfiles" data-section="security" data-tag="security" data-instance="104589" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/security/2026/11/19/sponsored-ai-powered-cyber-threats-are-changing-the-rules-of-enterprise-recovery/5310537" data-k5a-url="https://www.blocksandfiles.com/a/5310537" rel="sponsored ">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="73ee4796-1928-44e8-88e5-d20047b2eead" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5310524.jpg?imageId=5310524&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=478&format=webp&format=webp" 
+                width="529"
+                height="239"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310524.jpg?imageId=5310524&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=478&format=webp&format=jpg" 
+                width="529"
+                height="239"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5310524.jpg?imageId=5310524&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310524.jpg?imageId=5310524&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5310524.jpg?imageId=5310524&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="" 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+SPONSORED
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t26 font-Roboto"
+    style=""
+    >AI-powered cyber threats are changing the rules of enterprise recovery
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-19T16:00:00+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="ea58a8ba-39fb-4023-83d9-0fd3cca7e976" class="column small-12 large-6 small-abs-12 large-abs-6 " data-site-alias="blocksandfiles" data-section="flash" data-tag="kv cache,flash,nvidia,huawei" data-instance="104593" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color mobile_no_border_side border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/18/huaweis-unified-bus-lets-storage-in-on-east-west-gpu-cluster-traffic/5310818" data-k5a-url="https://www.blocksandfiles.com/a/5310818" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="fca0f11f-8733-41a0-985a-0eb9c34b27bf" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/1685771.jpg?imageId=1685771&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=478&format=webp&format=webp" 
+                width="529"
+                height="239"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/1685771.jpg?imageId=1685771&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=1058&height=478&format=webp&format=jpg" 
+                width="529"
+                height="239"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/1685771.jpg?imageId=1685771&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/1685771.jpg?imageId=1685771&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/1685771.jpg?imageId=1685771&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Huawei logo." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+FLASH
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t26 font-Roboto"
+    style=""
+    >Huawei’s Unified Bus lets storage in on east-west GPU cluster traffic
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-18T15:31:34+01:00"></time>
+    </div>
+</article>
+</div>
+</div>
+<div data-element-guid="d3f491ac-e7ab-4381-b222-a356bd485d6b" class="row-section desktop-space-outsideTop-medium mobile-space-outsideTop-medium desktop-space-outsideBottom-none mobile-space-outsideBottom-none color_mobile_no_bg_color" style="">
+<div class="row small-12 large-12 desktop-space-outsideTop-medium mobile-space-outsideTop-medium desktop-space-outsideBottom-none mobile-space-outsideBottom-none desktop-space-insideTop-none mobile-space-insideTop-none color_mobile_no_bg_color" style="">
+	<article data-element-guid="867840f0-d13b-4c71-af9e-37c4f2d249cd" class="column small-12 large-4 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="ai-ml" data-tag="gartner,hammerspace,ai-ml,huawei" data-instance="104583" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color border-side-left mobile_border-side-left border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/ai-ml/2026/11/18/gartner-spins-up-emerging-market-quadrant-for-ai-data-storage/5310786" data-k5a-url="https://www.blocksandfiles.com/a/5310786" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="b6bc70a3-ca45-4794-8ee4-a73f22dee695" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5310802.jpg?imageId=5310802&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310802.jpg?imageId=5310802&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5310802.jpg?imageId=5310802&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310802.jpg?imageId=5310802&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5310802.jpg?imageId=5310802&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="Gartner EMQ image." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+AI/ML
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t20 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >Gartner spins up Emerging Market Quadrant for AI Data Storage
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-18T15:24:00+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="c907934f-ca7a-412e-a6e6-e26462a56686" class="column small-12 large-4 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="flash" data-tag="vast data,slurm,nfs,flash" data-instance="104585" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color border-side-left mobile_border-side-left border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/flash/2026/11/18/vast-data-solves-job-level-noisy-neighbor-problem/5310759" data-k5a-url="https://www.blocksandfiles.com/a/5310759" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="8d34c557-3654-489b-940a-e9606fc481ec" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/2954151.jpg?imageId=2954151&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/2954151.jpg?imageId=2954151&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/2954151.jpg?imageId=2954151&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/2954151.jpg?imageId=2954151&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/2954151.jpg?imageId=2954151&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="A purple 3D illustration features fluid, organic geometric shapes wrapping around a smooth central orb in an abstract digital artwork. VAST Data launches Amplify to reclaim stranded NVMe capacity" 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+FLASH
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t20 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >VAST Data solves job-level noisy neighbor problem
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-18T15:19:00+01:00"></time>
+    </div>
+</article>
+<article data-element-guid="10eec88b-6839-414b-a3fb-46d714d87230" class="column small-12 large-4 small-abs-12 large-abs-4 " data-site-alias="blocksandfiles" data-section="object" data-tag="ddn,object,supermicro,nvidia" data-instance="104587" itemscope>
+    
+    <div class="content color_mobile_no_bg_color mobile_no_border_color border-side-left mobile_border-side-left border_width_1 border_width_mobile_1 image-gradient-bg-tertiary color_mobile_image-gradient-bg-tertiary" style="">
+        
+            <a itemprop="url" class="" href="https://www.blocksandfiles.com/object/2026/11/18/ddn-picks-up-amphix-edge-ai-factory-in-a-box-win/5310734" data-k5a-url="https://www.blocksandfiles.com/a/5310734" rel="">
+
+
+
+
+        <div class="media ">
+                
+                <figure data-element-guid="e34c688c-00d9-43b8-9675-7f597b2c93b4" class="" >
+    <div class="img fullwidthTarget">
+        <picture>
+            <source srcset="https://image.blocksandfiles.com/5310739.jpg?imageId=5310739&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=webp" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310739.jpg?imageId=5310739&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=706&height=318&format=webp&format=jpg" 
+                width="353"
+                height="159"
+                media="(min-width: 768px)"
+                type="image/jpeg">    
+            <source srcset="https://image.blocksandfiles.com/5310739.jpg?imageId=5310739&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=webp" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/webp">    
+            <source srcset="https://image.blocksandfiles.com/5310739.jpg?imageId=5310739&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg" 
+                width="480"
+                height="216"
+                media="(max-width: 767px)"
+                type="image/jpeg">    
+            <img src="https://image.blocksandfiles.com/5310739.jpg?imageId=5310739&panox=0.00&panoy=0.00&panow=100.00&panoh=100.00&heightx=0.00&heighty=0.00&heightw=100.00&heighth=100.00&width=960&height=432&format=webp&format=jpg"
+                width="480"
+                height="216"
+                alt="AMPHIX DDN logos." 
+                loading="lazy"
+                style=""    
+                >
+        </picture>        
+            </div>
+    
+</figure>
+
+                
+                
+                
+                
+                
+                
+                
+                
+
+            <div class="floatingText">
+                    <div 
+style=""
+class="kicker floating bg-tertiary color_mobile_bg-tertiary hasTextPadding mobile-hasTextPadding">
+OBJECT
+</div>
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t20 font-weight-normal m-font-weight-normal font-Roboto"
+    style=""
+    >DDN picks up AMPHIX edge AI Factory-in-a-Box win
+</h2>
+
+
+        
+
+
+
+
+        </a>
+
+        <time itemprop="datePublished" datetime="2026-11-18T12:49:00+01:00"></time>
+    </div>
+</article>
+</div>
+</div>
+
+    </div>
+</div>
+
+</div>
+</div>
+
+                </section>
+            </main>
+            
+            
+        </section>
+
+            <template class="definitionTemplate">
+                <div class="definitionPopup">
+                    <div class="definitionInfo">
+                        <p></p>
+                        <span></span>
+                        <button class="definitionClose">&#10005;</button>
+                    </div>
+                </div>
+            </template>
+
+
+
+        <script>
+                (function() {
+                    const audioPlayers = document.querySelectorAll('.dacInlineAudio');
+                    for (const audioPlayer of audioPlayers) {
+                        window.dachserData.push('audioInline', audioPlayer);
+                    }
+
+                    window.addEventListener('load', function() {
+                        if (window.Dac && window.Dac.Definition) {
+                            const definition = new Dac.Definition();
+                            definition.setup();   
+                        }
+                    });
+                })();
+        </script>
+            <script>
+                window.lab_article_data = window.lab_article_data || {};
+                if (lab_article_data[5298778]) {
+                    lab_article_data[5298778].tagsString = 'pinecone,weaviate,ai-ml,zilliz';
+                    lab_article_data[5298778].section = 'ai-ml';
+                    lab_article_data[5298778].pageType = 'article';
+                } else {
+                    lab_article_data[5298778] = {
+                        tagsString: 'pinecone,weaviate,ai-ml,zilliz'
+                        , section: 'ai-ml'
+                        , pageType: 'article'
+                    };
+                    
+                }
+            </script>
+
+        
+
+<footer class="page">
+    <div data-element-guid="1b2aade5-2711-4202-83e0-c1ee17a28b9b" class="row-section desktop-space-outsideBottom-none mobile-space-outsideBottom-none bg-primary color_mobile_bg-primary hasContentPadding mobile-hasContentPadding" style="">
+<div class="row small-12 large-12 desktop-space-outsideBottom-none mobile-space-outsideBottom-none desktop-space-insideTop-none mobile-space-insideTop-none bg-primary color_mobile_bg-primary hasContentPadding mobile-hasContentPadding" style="">
+	<div data-element-guid="342e5400-b668-48dd-b811-7f53040cac1f" id="markup_102618" class="markupbox column small-12 large-12 small-abs-12 large-abs-12 desktop-fullWidth mobile-fullWidth">
+    <style></style>
+    <div class="content fullwidthTarget bg-primary color_mobile_bg-primary hasContentPadding mobile-hasContentPadding" style="">
+
+        
+
+        
+
+            <div style="display: flex; justify-content: center;">
+    <img src="https://www.blocksandfiles.com/files/2025/10/21/bandf_white (2).svg" alt="Logo" width="120" style="margin-bottom: 0.5rem;">
+    <p style="font-family: Roboto; font-size: 14px; margin-bottom: 0.5rem; margin-left: 0.5rem; font-weight: 700;">The home of computer storage news</p>
+</div>
+
+        
+        
+    </div>
+</div>
+</div>
+</div>
+<div data-element-guid="652fb46f-93f4-42cd-8110-7307542d326a" class="row-section desktop-space-outsideTop-none mobile-space-outsideTop-none bg-tertiary color_mobile_bg-tertiary hasContentPadding mobile-hasContentPadding" style="">
+<div class="row small-12 large-12 desktop-space-outsideTop-none mobile-space-outsideTop-none bg-tertiary color_mobile_bg-tertiary hasContentPadding mobile-hasContentPadding" style="">
+	<article data-element-guid="eb364ced-8795-41d6-ac71-8c68f9bb5aa7" class="column small-12 large-2 small-abs-12 large-abs-2 " data-site-alias="" data-section="" data-instance="102614" itemscope>
+    <style></style>
+    <div class="content" style="">
+        
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t16 tm16 font-Roboto"
+    style=""
+    >About Us
+</h2>
+                <p itemprop="description" 
+    class="subtitle t14 tm14 font-Roboto"
+    style=""
+    >
+    <a href="https://www.blocksandfiles.com/contact-us">Contact us</a><br><a href="https://situationpublishing.com/contact/" target="_blank">Advertise with us</a><br><a href="https://www.blocksandfiles.com/about-us" aria-label="About Blocks &amp; Files">Who we are</a><br><a href="https://www.blocksandfiles.com/newsletter" target="_blank">Newsletter</a>
+</p>
+
+
+
+        
+
+
+
+
+        
+
+        <time itemprop="datePublished" datetime=""></time>
+    </div>
+</article>
+<article data-element-guid="93b271a3-0687-4bc8-8aa0-f8608675b096" class="column small-12 large-2 small-abs-12 large-abs-2 " data-site-alias="" data-section="" data-instance="102615" itemscope>
+    <style></style>
+    <div class="content" style="">
+        
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t16 tm16 font-Roboto"
+    style=""
+    >Our Websites
+</h2>
+                <p itemprop="description" 
+    class="subtitle t14 tm14 font-Roboto"
+    style=""
+    >
+    <a href="https://www.nextplatform.com/" target="_blank">The Next Platform</a><br><a href="https://devclass.com/" target="_blank">DevClass</a><br><a href="https://www.theregister.com/" target="_blank">The Register</a>
+</p>
+
+
+
+        
+
+
+
+
+        
+
+        <time itemprop="datePublished" datetime=""></time>
+    </div>
+</article>
+<article data-element-guid="95965a77-7ca7-4314-ad6b-45263a326748" class="column small-12 large-2 small-abs-12 large-abs-2 " data-site-alias="" data-section="" data-instance="102616" itemscope>
+    <style></style>
+    <div class="content mobile_no_border_color mobile_no_border_side" style="">
+        
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t16 tm16 font-Roboto"
+    style=""
+    >Your Privacy
+</h2>
+                <p itemprop="description" 
+    class="subtitle t14 tm14 font-Roboto"
+    style=""
+    >
+    <a href="https://www.blocksandfiles.com/cookies" aria-label="Cookies Policy">Cookies Policy</a><br><a href="https://www.blocksandfiles.com/privacy">Privacy Policy</a><br><a href="https://www.blocksandfiles.com/tc" aria-label="Terms and Conditions for Blocks and Files">Ts &amp; Cs</a><br><a href="https://www.blocksandfiles.com/tc" aria-label="Your Consent Options">Your Consent Options</a>
+</p>
+
+
+
+        
+
+
+
+
+        
+
+        <time itemprop="datePublished" datetime=""></time>
+    </div>
+</article>
+<article data-element-guid="cf683f5c-2c72-45ed-adc7-1d2b49035294" class="column small-12 large-3 small-abs-12 large-abs-3 " data-site-alias="" data-section="" data-instance="102617" itemscope>
+    <style></style>
+    <div class="content mobile_no_border_color mobile_no_border_side" style="">
+        
+
+
+
+
+        <div class="media ">
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+                <h2 itemprop="headline" 
+    class="headline t16 tm14"
+    style=""
+    >Archives <br class="newline newline-desktop"><span data-lab-fontface="Roboto" class="font-Roboto font-weight-normal m-font-weight-normal t14" data-lab-font_weight_desktop="font-weight-normal" data-lab-text_size_desktop="14"><a href="https://www.blocksandfiles.com/archive">B&amp;F news dating back to 2019</a></span><br class="newline newline-desktop">
+</h2>
+
+
+        
+
+
+
+
+        
+
+        <time itemprop="datePublished" datetime=""></time>
+    </div>
+</article>
+<article data-element-guid="181414e4-8d1d-4724-9997-6e1172b8476c" class="column small-12 large-3 small-abs-12 large-abs-3 " data-site-alias="" data-section="" data-instance="102619" itemscope>
+    <style>@media (max-width: 1023px) { [data-element-guid="181414e4-8d1d-4724-9997-6e1172b8476c"] .content { margin-right:14% !important; margin-left:12% !important; } }</style>
+    <div class="content color_mobile_no_bg_color border-side-left mobile_border-side-top border_width_2 border_width_mobile_2" style="">
+        
+
+
+
+
+        <div class="media ">
+                
+                
+                
+                
+                
+                
+                <div data-element-guid="2f5fde96-d7da-483d-abd8-5991a1502f25" id="markup_102620" class="markupbox column small-12 large-12 small-abs-12 large-abs-3">
+    <style></style>
+    <div class="content fullwidthTarget" style="">
+
+        
+
+        
+
+            <div>
+<img src="https://www.blocksandfiles.com/files/2025/10/09/SituationPublishing_Logo_Evolution_Twolines-White-Barlow (1).svg" alt="Situation Publishing Logo" style="max-width: 200px; height: auto; display: block; margin: 0 auto 0.5rem;">
+    <p style="font-family: Roboto, sans-serif; font-size: 12px; color: #FFFFFF; margin: 0;">
+        Copyright. All rights reserved © 1998-2026.
+    </p>
+</div>
+
+        
+        
+    </div>
+</div>
+
+                
+                
+                
+
+            <div class="floatingText">
+
+                <div class="labels">
+                </div>
+            </div>
+            
+
+        </div>
+
+
+
+        
+
+
+        
+
+
+
+
+        
+
+        <time itemprop="datePublished" datetime=""></time>
+    </div>
+</article>
+</div>
+</div>
+
+</footer>
+
+
+
+<script src="/view-resources/baseview/public/common/build/baseview_dependencies_dom.js?v=1793778822-L4" data-cookieconsent="ignore"></script>
+<script src="/view-resources/baseview/public/common/adLabel.js?v=1793778822-L4"></script>
+
+        <script>
+            window.dachserData.handlers = {
+                parallax: function(item) {
+                    if (window.Dac && window.Dac.Parallax) {
+                        new Dac.Parallax(item);
+                    } else {
+                        console.warn('parallax: Missing required class Dac.Parallax. Content will not animate.');
+                    }
+                },
+                swipehelper: function(item) {
+                    if (window.Dac && window.Dac.SwipeHelper) {
+                        var element = document.querySelector(item.selector);
+                        if (!element) {
+                            console.warn('SwipeHelper: Missing element for selector: "' + item.selector + '".');
+                            return null;
+                        }
+                        return new Dac.SwipeHelper(element, item);
+                    } else {
+                        console.warn('SwipeHelper: Missing required function Dac.SwipeHelper.');
+                        return null;
+                    } 
+                },
+                readprogress: function(item) {
+                    if (window.Dac && window.Dac.ReadProgress) {
+                        var element = document.querySelector(item.selector);
+                        if (!element) {
+                            console.warn('ReadProgress: Missing element for selector: "' + item.selector + '".');
+                            return;
+                        }
+                        new Dac.ReadProgress(element, item);
+                    } else {
+                        console.warn('ReadProgress: Missing required function Dac.ReadProgress.');
+                    } 
+                },
+                tabnavigation: function(item) {
+                    if (window.Dac && window.Dac.TabNavigation) {
+                        new Dac.TabNavigation(item);
+                    } else {
+                        console.warn('TabNavigation: Missing required function Dac.Tabnavigation.');
+                    } 
+                },
+                elementattributetoggler: function(item) {
+                    if (window.Dac && window.Dac.ElementAttributeToggler) {
+                        new Dac.ElementAttributeToggler(item);
+                    } else {
+                        console.warn('ElementAttributeToggler: Missing required class Dac.ElementAttributeToggler.');
+                    } 
+                },
+                articlelists: (item) => {
+                    if (window.Dac && window.Dac.ArticleLists) {
+                        new Dac.ArticleLists(item);
+                    } else {
+                        console.warn('ElementAttributeToggler: Missing required class Dac.ArticleLists.');
+                    }
+                }
+            };
+
+            window.dachserData.execute = () => {
+            
+                // Parallax
+                // Register each element requiering js-animations
+                const parallaxQueue = window.dachserData.get('parallax') || [];
+                parallaxQueue.forEach(item => {
+                    window.dachserData.handlers.parallax(item);
+                });
+            
+                // SwipeHelper, used by several components like ArticleScroller etc.
+                // Register each element using SwipeHelper:
+                const swipehelperQueue = window.dachserData.get('swipehelper') || [];
+                swipehelperQueue.forEach(item => {
+                    window.dachserData.setInstance(
+                        'swipehelper',
+                        item.selector,
+                        window.dachserData.handlers.swipehelper(item)
+                    );
+                });
+
+                // ReadProgress
+                const readprogressQueue = window.dachserData.get('readprogress') || [];
+                readprogressQueue.forEach(item => {
+                    window.dachserData.handlers.readprogress(item);
+                });
+            
+                // Tab-navigation
+                const tabnavigationQueue = window.dachserData.get('tabnavigation') || [];
+                tabnavigationQueue.forEach(item => {
+                    window.dachserData.handlers.tabnavigation(item);
+                });
+
+                // ElementAttributeToggler
+                const elementAttributeTogglerQueue = window.dachserData.get('elementattributetoggler') || [];
+                elementAttributeTogglerQueue.forEach(item => {
+                    window.dachserData.handlers.elementattributetoggler(item);
+                });
+
+                const articlelistsQueue = window.dachserData.get('articlelists') || [];
+                articlelistsQueue.forEach(item => {
+                    window.dachserData.handlers.articlelists(item);
+                });
+            };
+
+            (function () {
+
+                window.dachserData.execute();
+            
+            }());
+        </script>
+
+
+
+
+        <script >document.addEventListener("DOMContentLoaded", () => {
+    const link = document.querySelector('[aria-label="Your Consent Options"]');
+    if (!link) return;
+
+    let ready = false;
+
+    link.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (ready) {
+            googlefc.callbackQueue.push(googlefc.showRevocationMessage);
+        }
+    });
+
+    let attempts = 0;
+    const check = setInterval(() => {
+        if (typeof googlefc !== "undefined" && googlefc.callbackQueue) {
+            clearInterval(check);
+            ready = true;
+        } else if (++attempts >= 6) {
+            clearInterval(check);
+            link.remove();
+        }
+    }, 1000);
+});</script>
+        
+    </body>
+</html>
