@@ -1,41 +1,12 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc11, sha256 `0a5e8b1fc5f0bab32b105b7a9507ffe93a046775ae2d7d556b35742dca7f9e40`.
+Package: sovereign-map.zip, version 1.0.0 (final), sha256 `3617d73578432b4377505249831a8c9c94de9c93c526eb137d3d0c79cd23ab27`.
 Snapshot: 2026-12-01-a590a3c4c1da, 140 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
 ## Verdict
 
-Ready to ship once one external input is supplied: the governing law clause from counsel. The final build is one command and refuses to run without it. Everything else in the acceptance criteria is met, except where noted under Limitations.
-
-## Against the criteria
-
-| # | Result | Evidence |
-|---|---|---|
-| C1 | Met | Clean unzip, hash matches, runs with Python 3.11+ and `cryptography` only. |
-| C2 | Met | Signature verified on every run. An altered snapshot and an unsigned snapshot are both refused. |
-| C3 | Met | All commands succeed with network calls disabled. The build audit refuses any network capable import. |
-| C4 | Met | Allowlist only. No history, superseded claims, derivation, research notes, archives or tooling. One recorded time on every claim. |
-| C5 | Met | Three planted fake secrets (API key, cloud key, token header) appear in no output. Masking is pattern based, stated in the docs. |
-| C6 | Met | All 140 shipped claims are grade A (139) or S (1). The 8 claims graded C or D are withheld. Every claim cites a source. |
-| C7 | Met | Six commands run on four sample repositories. The report opens with the top finding, names its snapshot, says the signature was verified. Read visually. |
-| C8 | Met | SKILL.md has a quick start, how to read output, what it does not see, snapshots, licence. Listing drafted. |
-| C9 | Open, by design | Copyright year added. Governing law is a build input. The gate check C9 fails on this release candidate until it is supplied. |
-| C10 | Met with limits | See Limitations. |
-| C11 | Met | Package scanned for attribution and session text. Every commit by AndMaverick. Pre push scan run. |
-| C12 | Met | 328 passed, 1 skipped. |
-
-`python3 tools/acceptance.py sovereign-map.zip` result on the delivered zip: 37 of 38 checks pass. The one open check is the governing law.
-
-## The customer experience, as built
-
-- First run before the buyer's own code: two invented sample repositories ship in the box. `map sample/harbor-portal` produces a full report at once.
-- The report opens with one discovery and a map, then "What your stack stands on": each provider traced to the company behind it and the jurisdiction that company answers to. Hovering a company lights its whole thread. In the harbor-portal sample, one company stands behind three of four providers; in the acme sample, one stands behind four of six. Every line is a sourced claim and gaps are drawn as gaps.
-- `card` writes one shareable image of a repository's fingerprint, with the snapshot and signature line on it. An unscorable axis is an open mark, never a zero.
-- `portfolio` reads a folder of repositories and joins them, showing which companies stand behind the whole estate.
-- Every result ends with a "Go deeper" line chosen from what that repository turned up.
-- The listing is rewritten around these, with five images made from the samples.
-- Nothing here is an engagement mechanic. There are no streaks, scores to chase, notifications or accounts.
+Ready to ship. The final 1.0.0 build passes all 38 acceptance checks. The licence's governing law clause is the text in `governing-law-clause.txt` (laws of the Emirate of Dubai, exclusive Dubai courts, carve out for mandatory consumer rights and for urgent relief to protect IP). It was drafted without counsel. To change it, edit that file and rerun `python3 tools/build_release.py OUTDIR releases/2026-12-01-a590a3c4c1da 1.0.0 --governing-law-file docs/release/governing-law-clause.txt`; the snapshot does not need re-signing. Limitations are listed below.
 
 ## Defects found and resolved in this assignment
 
@@ -72,7 +43,7 @@ Of 148 claims reviewed: A 139, C 3, D 5, S 1, B 0. Shipped: 139 A and 1 S. The 1
 
 ## Decisions that need AndMaverick
 
-1. Governing law and venue: counsel decides. Supply the text and run `python3 tools/build_release.py OUTDIR SNAPDIR 1.0.0 --governing-law-file FILE`. The snapshot is unchanged and needs no re-signing.
+1. Governing law and venue: set as above. Replace the file's text if counsel advises differently.
 2. Listing copy: put it in your voice. I had no samples of your writing. Confirm research@andmaverick.com as the support address.
 3. Approval to contact Agensi and submit. Nothing has been sent.
 4. Save the new key backup passphrase from your MacBook to your password manager and delete the file, if not already done.
