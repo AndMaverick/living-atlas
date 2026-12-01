@@ -29,7 +29,6 @@ PUBLIC_KEYS: dict = {
 
 _PACKAGE = os.path.dirname(os.path.abspath(__file__))
 BUNDLED = os.path.join(_PACKAGE, "data", "snapshot")
-WORKING = os.path.join(_PACKAGE, "data", "atlas")   # the private research copy; absent from every release
 
 
 class SnapshotError(Exception):
@@ -58,13 +57,22 @@ def _sha(path: str) -> str:
 
 
 def files_in(root: str) -> list:
+    """Every file under root except SNAPSHOT.json. A link of any kind is refused: it could point outside the folder."""
     out = []
-    for dirpath, _, names in os.walk(root):
+    for dirpath, dirs, names in os.walk(root):
+        for n in dirs + names:
+            if os.path.islink(os.path.join(dirpath, n)):
+                raise SnapshotError(f"{root}: {os.path.relpath(os.path.join(dirpath, n), root)} is a link; a snapshot holds plain files only")
         for n in names:
             rel = os.path.relpath(os.path.join(dirpath, n), root).replace(os.sep, "/")
             if rel != "SNAPSHOT.json":
                 out.append(rel)
     return sorted(out)
+
+
+def _plain_name(rel) -> bool:
+    return (isinstance(rel, str) and rel != "" and not rel.startswith("/") and "\\" not in rel
+            and all(part not in ("", ".", "..") for part in rel.split("/")))
 
 
 def _check(public: bytes, message: bytes, signature: bytes) -> bool:
@@ -73,6 +81,10 @@ def _check(public: bytes, message: bytes, signature: bytes) -> bool:
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
     except ImportError:
         raise SnapshotError("the 'cryptography' package is required to check the snapshot signature, and it is not installed; run: pip install cryptography") from None
+    except (KeyboardInterrupt, SystemExit):
+        raise
+    except BaseException as e:   # a broken binding can panic instead of raising ImportError
+        raise SnapshotError(f"the 'cryptography' package is installed but does not work ({type(e).__name__}); reinstall it with: pip install --upgrade cryptography") from None
     try:
         Ed25519PublicKey.from_public_bytes(public).verify(signature, message)
         return True
@@ -90,11 +102,15 @@ def verify(directory: str, keys: Optional[dict] = None) -> dict:
         meta = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise SnapshotError(f"{directory}: SNAPSHOT.json cannot be read ({e})") from None
+    if not isinstance(meta, dict):
+        raise SnapshotError(f"{directory}: SNAPSHOT.json is not a snapshot record")
     if meta.get("format") != FORMAT:
         raise SnapshotError(f"{directory}: unknown snapshot format {meta.get('format')!r}")
     sig, key_id = meta.get("signature"), meta.get("key_id")
     if not sig or not key_id:
         raise SnapshotError(f"{directory}: the snapshot is not signed")
+    if not isinstance(sig, str) or not isinstance(key_id, str) or not isinstance(meta.get("files"), dict):
+        raise SnapshotError(f"{directory}: SNAPSHOT.json is malformed")
     if key_id not in keys:
         raise SnapshotError(f"{directory}: signed by an unknown key ({key_id})")
     try:
@@ -103,7 +119,10 @@ def verify(directory: str, keys: Optional[dict] = None) -> dict:
         ok = False
     if not ok:
         raise SnapshotError(f"{directory}: the signature does not match; this snapshot was not made by its stated key or has been altered")
-    listed = meta.get("files", {})
+    listed = meta["files"]
+    for rel in listed:
+        if not _plain_name(rel):
+            raise SnapshotError(f"{directory}: the signed list names {rel!r}, which is not a plain file inside the snapshot")
     for rel in sorted(set(files_in(directory)) - set(listed)):
         raise SnapshotError(f"{directory}: {rel} is not listed in SNAPSHOT.json")
     for rel, digest in sorted(listed.items()):
@@ -128,6 +147,8 @@ _cache: dict = {}
 def use(directory: Optional[str]) -> None:
     """Read this snapshot folder instead of the bundled one (a newer snapshot downloaded on its own)."""
     global _override
+    if directory is not None and not str(directory).strip():
+        raise SnapshotError("--snapshot was given an empty folder name")
     _override = directory
 
 
@@ -136,19 +157,14 @@ def current() -> Data:
         return _data(_override, verified=True)
     if os.path.exists(os.path.join(BUNDLED, "SNAPSHOT.json")):
         return _data(BUNDLED, verified=True)
-    if os.path.isdir(WORKING):
-        return _data(WORKING, verified=False)
     raise SnapshotError("no snapshot is installed with this product")
 
 
-def _data(directory: str, verified: bool) -> Data:
+def _data(directory: str, verified: bool = True) -> Data:
     key = (directory, verified)
     if key not in _cache:
-        if verified:
-            meta = verify(directory)
-            sid, signed, kid = meta["snapshot_id"], True, meta["key_id"]
-        else:
-            sid, signed, kid = Atlas.load(os.path.join(directory, "claims.jsonl")).snapshot().id, False, ""
+        meta = verify(directory)
+        sid, signed, kid = meta["snapshot_id"], True, meta["key_id"]
         _cache[key] = Data(directory, os.path.join(directory, "claims.jsonl"), os.path.join(directory, "dossiers"),
                            os.path.join(directory, "targets.json"), sid, signed, kid)
     return _cache[key]

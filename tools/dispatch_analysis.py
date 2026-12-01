@@ -21,6 +21,9 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import private_atlas  # noqa: E402
+private_atlas.install()
 from living_atlas.exposure import NAMES, jur_label, load_atlas  # noqa: E402
 from living_atlas.store import jurisdictions, ultimate_parents  # noqa: E402
 

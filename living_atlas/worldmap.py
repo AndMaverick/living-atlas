@@ -1,6 +1,6 @@
 """The projection the map is drawn in: Natural Earth, centered on the Gulf.
 
-The land mask comes from tools/build_landmask.js. The projection formulas here
+The land mask is a simplified world outline. The projection formulas here
 match d3 and are checked against reference points the build wrote beside the mask.
 """
 from __future__ import annotations

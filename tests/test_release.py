@@ -34,9 +34,10 @@ def signed(tmp_path_factory):
 
 @pytest.fixture(autouse=True)
 def _reset_snapshot():
-    snapshot.use(None)
+    import private_atlas
+    private_atlas.install()
     yield
-    snapshot.use(None)
+    private_atlas.install()
 
 
 # --- the signature -----------------------------------------------------------------------------------
@@ -142,8 +143,7 @@ def test_the_snapshot_withholds_history_and_research_notes(signed):
     assert len(shipped) == len(believed)
     assert {r["recorded_at"] for r in shipped} == {private.snapshot().known_at}
     for r in shipped:
-        assert r["attrs"]["atlas_claim"] in believed                       # traceable by AndMaverick
-        assert set(r["attrs"]) <= {"atlas_claim", "basis", *es.KEEP_ATTRS}
+        assert set(r["attrs"]) <= {"basis", *es.KEEP_ATTRS}
         assert ";" not in r["attrs"].get("basis", "")
         assert not r["derived_from"] and not r["backfilled"]
         assert r["sources"], "citations ship"
@@ -153,7 +153,10 @@ def test_the_snapshot_withholds_history_and_research_notes(signed):
         d = json.load(open(os.path.join(signed["dir"], "dossiers", name)))
         assert "unresolved" not in d
         assert {v["reason"] for v in d["relationships"].values()} <= {es.GAP_TEXT, es.NOT_DISCLOSED_TEXT}
-    assert json.load(open(os.path.join(signed["dir"], "SNAPSHOT.json")))["source_snapshot"] == private.snapshot().id
+    meta = json.load(open(os.path.join(signed["dir"], "SNAPSHOT.json")))
+    assert "source_snapshot" not in meta and "atlas_claim" not in open(os.path.join(signed["dir"], "claims.jsonl")).read()
+    trace = json.load(open(signed["dir"] + ".trace.json"))               # beside the snapshot, never inside it
+    assert trace["private_snapshot"] == private.snapshot().id and set(trace["claims"].values()) == set(believed)
 
 
 @pytest.mark.parametrize("fixture", ["ai_startup", "enterprise_app", "sovereign_app", "adversarial_app"])
@@ -164,6 +167,8 @@ def test_the_reduced_snapshot_gives_the_same_findings_as_the_full_atlas(signed, 
 
     def run(*cmd, use=None):
         snapshot._cache.clear()
+        import private_atlas
+        private_atlas.install()
         args = (["--snapshot", use] if use else []) + list(cmd)
         assert cli.main(args) == 0
         return capsys.readouterr().out
@@ -172,7 +177,9 @@ def test_the_reduced_snapshot_gives_the_same_findings_as_the_full_atlas(signed, 
         full, reduced = run(*cmd), run(*cmd, use=signed["dir"])
         strip = lambda t: "\n".join(x for x in t.splitlines() if "snapshot" not in x)  # noqa: E731
         assert strip(full) == strip(reduced)
-    assert run("coverage").splitlines()[-1] == run("coverage", use=signed["dir"]).splitlines()[-1]
+    reduced_cov = run("coverage", use=signed["dir"]).splitlines()
+    assert run("coverage").splitlines()[-2] == reduced_cov[-2]
+    assert "signature verified (test-key)" in reduced_cov[-1]
 
 
 def test_a_refused_snapshot_stops_the_command_loudly(signed, tmp_path, capsys):
@@ -317,3 +324,28 @@ def test_a_key_backup_fails_closed(tmp_path):
         kb.decrypt(b"nothing", "a long enough passphrase")
     with pytest.raises(SystemExit, match="16 characters"):
         kb.encrypt(b"x", "short")
+
+
+def test_there_is_no_unsigned_fallback(tmp_path):
+    """The working Atlas sits in this repository, yet the product itself will not read it."""
+    snapshot.use(None)
+    snapshot._cache.clear()
+    assert not os.path.exists(snapshot.BUNDLED)
+    with pytest.raises(snapshot.SnapshotError, match="no snapshot is installed"):
+        snapshot.current()
+
+
+def test_a_linked_file_or_folder_in_a_snapshot_is_refused(signed, tmp_path):
+    d = _copy(signed, tmp_path)
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    (outside / "zzz.json").write_text("{}")
+    os.rename(os.path.join(d, "dossiers"), str(tmp_path / "moved"))
+    os.symlink(str(tmp_path / "moved"), os.path.join(d, "dossiers"))
+    with pytest.raises(snapshot.SnapshotError, match="link"):
+        snapshot.verify(d, signed["keys"])
+
+
+def test_an_empty_snapshot_argument_is_refused():
+    with pytest.raises(snapshot.SnapshotError, match="empty"):
+        snapshot.use("  ")

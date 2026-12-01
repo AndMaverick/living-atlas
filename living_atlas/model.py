@@ -34,7 +34,7 @@ RELATIONSHIPS = {
     "jurisdiction": ("domiciled_in", "operates", "sits_in", "processes_in"),
 }
 
-# How a source came to be, in descending authority. The weights live in evidence.py.
+# How a source came to be, in descending authority. Higher in the list means more authority.
 TIERS = ("regulatory_filing", "corporate_registry", "contractual_disclosure", "regulatory_filing_mirror",
          "official_documentation", "company_statement", "independent_reporting")
 

@@ -2,7 +2,7 @@
 
 Five dimensions, each from 0 to 100, each with the arithmetic that produced it printed beside it.
 A dimension that cannot be scored from what is known says so and shows no number.
-Nothing is learned or tuned: the formulas below are the whole method, version 0.1.
+Nothing is learned or tuned: the formulas below are the whole method, version 0.2.
 
 Geographic visibility        providers whose location the repository states, as a share of all providers.
 Ownership transparency       among providers whose ownership has been researched, the share whose ownership chain
@@ -104,7 +104,7 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
     if studied:
         k = sum(1 for v in studied if dz.states(atlas, VENDOR_ORG[v], as_of, notes.get(VENDOR_ORG[v]))["ownership"][0] == "documented")
         dims.append(Dimension("ownership", "Ownership transparency", _pct(k, len(studied)),
-                              f"of {len(studied)} provider{'s' if len(studied) != 1 else ''} with researched ownership, {k} {'has' if k == 1 else 'have'} owners named by a source"))
+                              f"{len(names)} provider{'s' if len(names) != 1 else ''} read, {len(studied)} with researched ownership, of which {k} {'has' if k == 1 else 'have'} owners named by a source"))
     else:
         dims.append(Dimension("ownership", "Ownership transparency", None, "no provider here has had its ownership researched yet"))
     # 3 infrastructure independence

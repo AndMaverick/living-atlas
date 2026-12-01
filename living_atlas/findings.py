@@ -479,7 +479,7 @@ def make_findings(evidence: tuple, home: Optional[Place], places: tuple, seen: f
     unused = sorted(v for v in deps if v not in used)
     if unused:
         n = len(unused)
-        head = f"{_join(unused)} {_verb(n, 'is', 'are')} declared as {_verb(n, 'a dependency', 'dependencies')}, but nothing in the code calls {_verb(n, 'it', 'them')}."
+        head = f"{_join(unused)} {_verb(n, 'is', 'are')} declared as {_verb(n, 'a dependency', 'dependencies')}, but no call to {_verb(n, 'it', 'them')} was recognised in the code."
         dims = _dims(0.60, 0.35, 0.80, 0.70, novelty("unused_dependency"))
         out.append(Finding("unused_dependency", head,
                            "The declared architecture is larger than the one that runs. A reader of the manifest will assume data goes there.",
@@ -511,7 +511,7 @@ def make_findings(evidence: tuple, home: Optional[Place], places: tuple, seen: f
                            "Choose a home region and write it into the deployment configuration, then record where each provider runs.",
                            ev, dims, _score(dims),
                            facets=(("Established", f"{n} provider{'s are' if n != 1 else ' is'} named in the lines above. "
-                                                   "No cloud region appears anywhere in the files read."),
+                                                   "No cloud region that this product can place appears in the files read."),
                                    ("Unresolved", "Where any of them processes data, and who controls them."))))
 
     out.sort(key=lambda f: (-f.score, f.kind, f.evidence[0].where if f.evidence else ""))

@@ -14,7 +14,7 @@ from typing import Optional
 from .catalog import AWS_CODE, azure_codes, lookup
 
 SKIP_DIRS = {
-    ".git", "node_modules", "__pycache__", ".venv", "venv", "env", "dist", "build", "target", "vendor",
+    ".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", "target", "vendor",
     ".next", ".tox", "site-packages", "coverage", ".mypy_cache", ".pytest_cache", "tests", "test", "__tests__",
 }
 SKIP_FILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "Cargo.lock", "go.sum", "Pipfile.lock", "uv.lock"}
@@ -69,7 +69,11 @@ CLIENTS = {
     "OpenAI": "OpenAI", "AsyncOpenAI": "OpenAI", "AzureOpenAI": "Azure OpenAI", "Anthropic": "Anthropic",
     "AsyncAnthropic": "Anthropic", "Mistral": "Mistral", "Groq": "Groq", "Together": "Together", "Cohere": "Cohere",
     "Pinecone": "Pinecone", "QdrantClient": "Qdrant",
+    "ChatOpenAI": "OpenAI", "OpenAIEmbeddings": "OpenAI", "AzureChatOpenAI": "Azure OpenAI", "ChatAnthropic": "Anthropic",
+    "ChatMistralAI": "Mistral", "ChatGroq": "Groq", "ChatCohere": "Cohere",
 }
+LEGACY_MODULE_CALL = re.compile(r"\b(openai|anthropic)\.(?:chat\.completions|ChatCompletion|Completion|Embedding|embeddings|responses|messages)\b")
+LOCAL_BASE = re.compile(r"(?:base_url|baseURL|baseUrl|api_base|endpoint|azure_endpoint)\s*[:=]\s*[\"']https?://(?:localhost|127\.|0\.0\.0\.0|\[::1\]|10\.|192\.168\.|host\.docker\.internal)")
 AWS_CLIENT_CALLS = {"client", "resource", "Session"}
 LOCATION_KEYS = re.compile(
     r"\b(base_url|baseURL|baseUrl|api_base|endpoint|endpoint_url|azure_endpoint|region|region_name|host|url|location)\s*[:=]"
@@ -124,6 +128,11 @@ class ScanResult:
 
 
 SECRET_PATTERNS = (
+    (re.compile(r"([A-Za-z][A-Za-z0-9+.-]*://)[^\s/@'\"]+@"), r"\1[redacted]@"),
+    (re.compile(r"\bAIza[0-9A-Za-z_-]{30,}"), "[redacted]"),
+    (re.compile(r"(?i)([?&](?:key|api[_-]?key|apikey|access[_-]?token|token|secret|password|auth)=)[^&\s\"']+"), r"\1[redacted]"),
+    (re.compile(r"(?i)\b(x-goog-api-key|x-api-key|api-key)(\s*[:=]\s*)[^\s\"']+"), r"\1\2[redacted]"),
+    (re.compile(r"(?i)\b((?:password|passwd|secret|token|api[_-]?key)\s*=\s*)[^\s\"'#]{6,}"), r"\1[redacted]"),
     (re.compile(r"(https?://)[^\s/@'\"]+@"), r"\1[redacted]@"),
     (re.compile(r"(?i)\b(?:sk|pk|rk)[-_](?:live|test|proj|ant)?[-_]?[A-Za-z0-9_-]{16,}"), "[redacted]"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[redacted]"),
@@ -310,10 +319,16 @@ def scan_text(rel: str, text: str) -> list:
                     continue
                 if cls:
                     out.append(_ev("endpoint", rel, n, line, host=h, category=cls[0], vendor=cls[1], region_jur=regional_host(h)))
+        lm = LEGACY_MODULE_CALL.search(line)
+        if lm and "(" in line and not re.match(r"\s*(from|import|#|//)", line):
+            out.append(_ev("client", rel, n, line, vendor="OpenAI" if lm.group(1) == "openai" else "Anthropic", sdk=lm.group(1),
+                           service="", explicit=False, explicit_key=""))
         if "(" in line and any(k in line for k in CLIENT_KEYS):
             client, service = None, ""
             m = PY_CLIENT.search(line) or JS_CLIENT.search(line)
             b = BOTO.search(line)
+            if m and LOCAL_BASE.search(_statement(lines, i)):
+                m = None  # a client pointed at this machine or a private address is not an outside service
             if m and not re.match(r"\s*(from|import)\b", line) and not re.match(r"\s*(class|def)\b", line):
                 client = (CLIENTS[m.group(1)], m.group(1))
             elif b:
@@ -373,9 +388,10 @@ def scan_images(rel: str, text: str) -> list:
 
 def _files(root: str):
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".git"))
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and d != ".git"
+                             and not os.path.exists(os.path.join(dirpath, d, "pyvenv.cfg")))
         for name in sorted(filenames):
-            if name in SKIP_FILES or TEST_FILE.search(name):
+            if name in SKIP_FILES or TEST_FILE.search(name) or os.path.islink(os.path.join(dirpath, name)):
                 continue
             ext = os.path.splitext(name)[1].lower()
             if (ext in CODE_EXT or name in CODE_NAMES or name.startswith(".env") or (name.startswith("requirements") and ext == ".txt")
@@ -414,7 +430,7 @@ def scan(root: str) -> ScanResult:
             evidence.extend(scan_images(rel, text))
     kept = []
     for e in evidence:
-        if e.kind == "endpoint" and e.get("category") == "external" and len(own) >= 5:
+        if e.kind == "endpoint" and e.get("category") == "external" and len(own) >= 5 and e.get("vendor") not in set(NAMED_EXTERNAL.values()):
             stem = _stem(e.get("vendor", "").split(".")[0])
             if stem and (stem == own or stem in own or own in stem):
                 continue  # the repository's own domain is not an outside service

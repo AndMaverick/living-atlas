@@ -45,7 +45,7 @@ COUNTRY_POINT = {
     "DK": (56.0, 10.0), "NO": (61.0, 8.0), "PL": (52.0, 19.0), "QA": (25.3, 51.2), "SA": (24.0, 45.0),
     "EU": (50.0, 10.0),  # the European Union as a whole, drawn in the middle of Europe
 }
-EU_MEMBERS = {"AT", "BE", "DE", "DK", "ES", "FR", "IE", "IT", "PL", "SE"}  # the members this table can place
+EU_MEMBERS = {"AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"}
 
 COUNTRY_NAME = {
     "US": "the United States", "ZA": "South Africa", "HK": "Hong Kong", "IN": "India", "ID": "Indonesia",

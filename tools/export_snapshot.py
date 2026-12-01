@@ -14,8 +14,9 @@ Withheld: every claim no longer believed, and so all superseded history; when ea
          specificity; derivation links; open research questions; saved source extracts; archived documents;
          the observation log; evidence packages; findings; the tools and the research method.
 
-Each shipped claim names its private counterpart in `atlas_claim`, so AndMaverick can trace any citation
-back to the full record. The snapshot is signed with tools/sign_snapshot.py. This tool writes local files only.
+Nothing in the snapshot names the private record. AndMaverick traces a shipped claim back through OUTDIR.trace.json,
+written beside the snapshot and never inside it. The snapshot is signed with tools/sign_snapshot.py. This tool writes
+local files only.
 """
 from __future__ import annotations
 
@@ -44,7 +45,6 @@ def reduce_claim(c: Claim, known_at: str) -> dict:
     basis = str(c.attr("basis", "")).split(";")[0].strip()
     if basis:
         attrs["basis"] = basis
-    attrs["atlas_claim"] = c.id
     return Claim(
         subject=c.subject, predicate=c.predicate, object=c.object, valid_from=c.valid_from, valid_to=c.valid_to,
         recorded_at=known_at, sources=c.sources, status=c.status, attrs=tuple(attrs.items()),
@@ -73,7 +73,13 @@ def export(outdir: str, data: str = DATA, key: str = "", key_id: str = "") -> di
     atlas = Atlas.load(os.path.join(data, "claims.jsonl"))
     private = atlas.snapshot()
     believed = [c for c in atlas.believed() if c.status != "inferred"]
-    shipped = sorted((reduce_claim(c, private.known_at) for c in believed),
+    trace = {}
+    shipped_rows = []
+    for c in believed:
+        r = reduce_claim(c, private.known_at)
+        trace[Claim.from_dict(r).id] = c.id
+        shipped_rows.append(r)
+    shipped = sorted(shipped_rows,
                      key=lambda r: (r["predicate"], r["subject"], r["object"], r["valid_from"]))
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "claims.jsonl"), "w", encoding="utf-8") as f:
@@ -87,9 +93,9 @@ def export(outdir: str, data: str = DATA, key: str = "", key_id: str = "") -> di
     _write_json(os.path.join(outdir, "targets.json"), {"version": targets["version"], "targets": targets["targets"]}, 1)
     out = Atlas.load(os.path.join(outdir, "claims.jsonl")).snapshot()
     meta = {"format": snap.FORMAT, "snapshot_id": out.id, "root": out.root, "claims": out.count, "known_at": out.known_at,
-            "source_snapshot": private.id,
             "files": {rel: snap._sha(os.path.join(outdir, rel)) for rel in snap.files_in(outdir)}}
     _write_json(os.path.join(outdir, "SNAPSHOT.json"), meta, 1)
+    _write_json(outdir.rstrip("/\\") + ".trace.json", {"snapshot_id": out.id, "private_snapshot": private.id, "claims": trace}, 1)
     if key:
         import sign_snapshot
         sign_snapshot.sign_snapshot(outdir, key, key_id)

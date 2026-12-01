@@ -58,10 +58,20 @@ def _map(args) -> int:
     except (OSError, ValueError):
         behind = ""
     page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html)
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(page)
+    try:
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(page)
+    except OSError as e:
+        print(f"living-atlas: cannot write {out}: {e.strerror or e}", file=sys.stderr)
+        return 2
     print(f"  map written to {out}")
+    print(f"  {_credit()}")
     return 0
+
+
+def _credit() -> str:
+    d = snapshot.current()
+    return f"AndMaverick Living Atlas, snapshot {d.snapshot_id}" + (f", signature verified ({d.key_id})." if d.signed else ".")
 
 
 def _ordered(exp) -> list:
@@ -81,7 +91,7 @@ def _exposure(args) -> int:
         print(f"living-atlas: not a directory: {args.path}", file=sys.stderr)
         return 2
     try:
-        atlas = load_atlas(args.atlas) if args.atlas else load_atlas()
+        atlas = load_atlas()
     except (OSError, ValueError) as e:
         print(f"living-atlas: {e}", file=sys.stderr)
         return 2
@@ -124,7 +134,7 @@ def _exposure(args) -> int:
     if exp.unknown:
         print(f"  Not yet in the Atlas: {unknown_text(exp.unknown)}.")
     print("  This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires.")
-    print(f"  AndMaverick Living Atlas, snapshot {snap.id}.")
+    print(f"  {_credit()}")
     return 0
 
 
@@ -180,7 +190,7 @@ def _sphere(args) -> int:
         print(f"  {t.vendor}: {t.relationship}, {note}" + (f" ({t.status})" if t.status else ""))
     if not ties:
         print("  Nothing the Atlas documents ties this repository's providers to it.")
-    print(f"  AndMaverick Living Atlas, snapshot {snap.id}.")
+    print(f"  {_credit()}")
     return 0
 
 
@@ -193,7 +203,7 @@ def _fingerprint_cmd(args) -> int:
     report = analyze(result.evidence)
     fp = compute_fingerprint(report, result.evidence, atlas, args.as_of)
     if args.json:
-        print(json.dumps({"as_of": fp.as_of, "method": fp.version, "providers": fp.providers, "ultimate_parents": fp.ultimate_parents,
+        print(json.dumps({"snapshot": snapshot.current().snapshot_id, "as_of": fp.as_of, "method": fp.version, "providers": fp.providers, "ultimate_parents": fp.ultimate_parents,
                           "jurisdictions": fp.jurisdictions,
                           "research_coverage": [{"label": l, "done": k, "of": m} for l, k, m in fp.coverage],
                           "dimensions": [{"name": d.label, "score": d.score, "arithmetic": d.why} for d in fp.dimensions]}, indent=2))
@@ -204,6 +214,7 @@ def _fingerprint_cmd(args) -> int:
     print(f"  Providers {fp.providers}   Ultimate parents {fp.ultimate_parents}   Jurisdictions {fp.jurisdictions}")
     for label, k, m in fp.coverage:
         print(f"  Research coverage, separate from the scores: {k} of {m} {label}")
+    print(f"  {_credit()}")
     return 0
 
 
@@ -223,7 +234,7 @@ def _coverage(args) -> int:
             documented += sum(1 for n in names if st[n][0] == "documented")
             researched += sum(1 for n in names if dz.researched(st[n][0]))
     if args.json:
-        print(json.dumps({"as_of": args.as_of, "cells": cells, "documented": documented, "researched": researched,
+        print(json.dumps({"snapshot": snapshot.current().snapshot_id, "as_of": args.as_of, "cells": cells, "documented": documented, "researched": researched,
                           "providers": [{"name": n, "category": c, **dict(zip(names, s))} for n, c, s, _ in rows]}, indent=2))
         return 0
     mark = {"documented": "x", "not_disclosed": "n", "gap": "o", "unresearched": "."}
@@ -232,7 +243,8 @@ def _coverage(args) -> int:
         print(f"{n:<22}{c:<15}" + "".join(f"{('~' if inh and v == 'documented' else mark[v]):<7}" for v in s))
     own = sum(1 for r in rows if not r[3])
     print("x documented   n researched, the provider does not disclose it   o researched, not yet found   . not researched   ~ parent company only")
-    print(f"{documented} of {cells} cells documented, {researched} researched, across {own} providers that are companies in their own right.")
+    print(f"{documented} of {cells} cells documented across {own} providers that are companies in their own right. The rest are not yet documented.")
+    print(_credit())
     return 0
 
 
@@ -306,6 +318,9 @@ def _dossier(args) -> int:
 
 
 def main(argv=None) -> int:
+    if sys.version_info < (3, 11):
+        print("living-atlas: this product needs Python 3.11 or newer.", file=sys.stderr)
+        return 2
     try:
         return _main(argv)
     except snapshot.SnapshotError as e:
@@ -331,7 +346,6 @@ def _main(argv=None) -> int:
     x = sub.add_parser("exposure", help="who owns, hosts and controls the providers a repository uses")
     x.add_argument("path"); x.add_argument("--as-of", default=date.today().isoformat(), help="a date, YYYY-MM-DD")
     x.add_argument("--since", help="compare with this earlier date instead")
-    x.add_argument("--atlas", help="a claims file to use instead of the one shipped")
     x.add_argument("--json", action="store_true")
     sp = sub.add_parser("sphere", help="what one organization touches across a repository")
     sp.add_argument("path"); sp.add_argument("org"); sp.add_argument("--as-of", default=date.today().isoformat()); sp.add_argument("--json", action="store_true")
@@ -342,7 +356,8 @@ def _main(argv=None) -> int:
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
     cv.add_argument("--as-of", default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
-    snapshot.use(args.snapshot)
+    if args.snapshot is not None:
+        snapshot.use(args.snapshot)
     if args.cmd == "sphere":
         return _sphere(args)
     if args.cmd == "fingerprint":
