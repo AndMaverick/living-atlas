@@ -1,6 +1,6 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc7, sha256 `396043287dbee897976be6e4675158e0b4df92c794f283933d5876675db8bdd6`.
+Package: sovereign-map.zip, version 1.0.0-rc7, sha256 `c90688d396994a736bc81c2d4a1e18237429ab07a30f140992b5bc1d65518f35`.
 Snapshot: 2026-12-01-9d2a96a696cd, 137 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
