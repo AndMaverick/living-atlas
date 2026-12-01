@@ -25,7 +25,7 @@ Price stays at $40. Nothing here has been sent to Agensi or anyone else. Figures
 
 | Question | Measurable without telemetry | How |
 | --- | --- | --- |
-| First run completion | Partly | The tool is read only and local. Agensi's own install and purchase counts show reach. Completion needs the reader to say so, so the output ends with one plain line asking whether the first discovery was a surprise. |
+| First run completion | Partly | The tool is read only and local. Agensi's own install and purchase counts show reach. Completion needs the reader to say so, so the output should end with one plain line asking whether the first discovery was a surprise. That line is not built yet. |
 | Voluntary second run | Not from the tool | Distinct run fingerprints appear on every page. A second run can be counted only if the user shares or returns it, or if opt in reporting is added. |
 | Free to paid conversion | Yes, if Agensi reports it | Ask Agensi for downloads of the free runs against paid purchases. |
 | Organic sharing | Yes | Count public pages and posts carrying "AndMaverick Living Atlas, snapshot" or a run fingerprint. |
