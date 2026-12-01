@@ -1,0 +1,60 @@
+australiacentral | Australia Central | Australia
+australiacentral2 | Australia Central 2 | Australia
+australiaeast | Australia East | Australia
+australiasoutheast | Australia Southeast | Australia
+austriaeast | Austria East | Austria
+belgiumcentral | Belgium Central | Belgium
+brazilsouth | Brazil South | Brazil
+brazilsoutheast | Brazil Southeast | Brazil
+canadacentral | Canada Central | Canada
+canadaeast | Canada East | Canada
+centralindia | Central India | India
+centralus | Central US | United States
+chilecentral | Chile Central | Chile
+denmarkeast | Denmark East | Denmark
+eastasia | East Asia | Asia Pacific
+eastus | East US | United States
+eastus2 | East US 2 | United States
+francecentral | France Central | France
+francesouth | France South | France
+germanynorth | Germany North | Germany
+germanywestcentral | Germany West Central | Germany
+indiasouthcentral | India South Central | India
+indonesiacentral | Indonesia Central | Indonesia
+israelcentral | Israel Central | Israel
+italynorth | Italy North | Italy
+japaneast | Japan East | Japan
+japanwest | Japan West | Japan
+koreacentral | Korea Central | Korea
+koreasouth | Korea South | Korea
+malaysiawest | Malaysia West | Malaysia
+mexicocentral | Mexico Central | Mexico
+newzealandnorth | New Zealand North | New Zealand
+northcentralus | North Central US | United States
+northeurope | North Europe | Europe
+norwayeast | Norway East | Norway
+norwaywest | Norway West | Norway
+polandcentral | Poland Central | Poland
+qatarcentral | Qatar Central | Qatar
+saudiarabiaeast | Saudi Arabia East | Saudi Arabia
+southafricanorth | South Africa North | South Africa
+southafricawest | South Africa West | South Africa
+southcentralus | South Central US | United States
+southindia | South India | India
+southeastasia | Southeast Asia | Asia Pacific
+southeastasia3 | Southeast Asia 3 | Malaysia
+spaincentral | Spain Central | Spain
+swedencentral | Sweden Central | Sweden
+switzerlandnorth | Switzerland North | Switzerland
+switzerlandwest | Switzerland West | Switzerland
+taiwannorth | Taiwan North | Taiwan
+uaecentral | UAE Central | UAE
+uaenorth | UAE North | UAE
+uksouth | UK South | United Kingdom
+ukwest | UK West | United Kingdom
+westcentralus | West Central US | United States
+westeurope | West Europe | Europe
+westindia | West India | India
+westus | West US | United States
+westus2 | West US 2 | United States
+westus3 | West US 3 | United States

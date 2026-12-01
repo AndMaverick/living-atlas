@@ -1,0 +1,18 @@
+{
+  "aws_regions.txt": {
+    "url": "https://docs.aws.amazon.com/ja_jp/global-infrastructure/latest/regions/aws-regions.html",
+    "retrieved_at": "2026-12-01T06:10:00Z",
+    "hash_of": "extract",
+    "note": "Region table as returned by the fetch tool, saved verbatim. Labels are in Japanese; codes and countries are as listed."
+  },
+  "azure_regions.txt": {
+    "url": "https://learn.microsoft.com/azure/reliability/regions-list",
+    "retrieved_at": "2026-12-01T06:12:00Z",
+    "hash_of": "extract",
+    "note": "Region table as returned by the fetch tool, saved verbatim. Some rows name a geography group, not a country; those stay unresolved."
+  },
+  "gcp": {
+    "status": "not sourced",
+    "note": "The region pages were closed to the fetch tool, and the locations page lists no region codes. Google Cloud regions stay unresolved until a sourced page is read."
+  }
+}

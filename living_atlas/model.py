@@ -35,7 +35,9 @@ CLAIM_KEYS = {
     "kind", "subject", "predicate", "object", "valid_from", "valid_to", "recorded_at",
     "sources", "status", "backfilled", "derived_from", "attrs",
 }
-SOURCE_KEYS = {"url", "retrieved_at", "sha256"}
+SOURCE_KEYS = {"url", "retrieved_at", "sha256", "hash_of"}
+SOURCE_REQUIRED = {"url", "retrieved_at", "sha256"}
+HASH_OF = ("page", "extract")
 SUPERSEDE_KEYS = {"kind", "claim_id", "at", "reason"}
 
 
@@ -79,8 +81,11 @@ class Source:
     url: str
     retrieved_at: str
     sha256: str
+    hash_of: str = "page"  # "page": the archived page itself. "extract": the table or text pulled out of it.
 
     def __post_init__(self) -> None:
+        if self.hash_of not in HASH_OF:
+            raise ValueError(f"hash_of must be one of {list(HASH_OF)}")
         if not (isinstance(self.url, str) and self.url.startswith("https://") and " " not in self.url and len(self.url) > 12):
             raise ValueError(f"source url must be an https address: {self.url!r}")
         check_stamp(self.retrieved_at, "source retrieved_at")
@@ -88,7 +93,7 @@ class Source:
             raise ValueError("source sha256 must be 64 lowercase hex characters (the hash of the archived page)")
 
     def to_dict(self) -> dict:
-        return {"url": self.url, "retrieved_at": self.retrieved_at, "sha256": self.sha256}
+        return {"url": self.url, "retrieved_at": self.retrieved_at, "sha256": self.sha256, "hash_of": self.hash_of}
 
     @classmethod
     def from_dict(cls, d: Any) -> "Source":
@@ -97,10 +102,10 @@ class Source:
         extra = set(d) - SOURCE_KEYS
         if extra:
             raise ValueError(f"unknown key in source: {sorted(extra)}")
-        missing = SOURCE_KEYS - set(d)
+        missing = SOURCE_REQUIRED - set(d)
         if missing:
             raise ValueError(f"source is missing: {sorted(missing)}")
-        return cls(d["url"], d["retrieved_at"], d["sha256"])
+        return cls(d["url"], d["retrieved_at"], d["sha256"], d.get("hash_of", "page"))
 
 
 @dataclass(frozen=True)
