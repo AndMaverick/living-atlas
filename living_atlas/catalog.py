@@ -43,7 +43,9 @@ COUNTRY_POINT = {
     "SE": (62.0, 15.0), "CH": (46.8, 8.2), "IL": (31.5, 34.8), "MX": (23.0, -102.0), "BH": (26.0, 50.5),
     "AE": (24.5, 54.4), "BR": (-14.0, -51.0), "AT": (47.5, 14.5), "BE": (50.6, 4.5), "CL": (-33.0, -71.0),
     "DK": (56.0, 10.0), "NO": (61.0, 8.0), "PL": (52.0, 19.0), "QA": (25.3, 51.2), "SA": (24.0, 45.0),
+    "EU": (50.0, 10.0),  # the European Union as a whole, drawn in the middle of Europe
 }
+EU_MEMBERS = {"AT", "BE", "DE", "DK", "ES", "FR", "IE", "IT", "PL", "SE"}  # the members this table can place
 
 COUNTRY_NAME = {
     "US": "the United States", "ZA": "South Africa", "HK": "Hong Kong", "IN": "India", "ID": "Indonesia",
@@ -52,10 +54,10 @@ COUNTRY_NAME = {
     "GB": "the United Kingdom", "IT": "Italy", "FR": "France", "ES": "Spain", "SE": "Sweden",
     "CH": "Switzerland", "IL": "Israel", "MX": "Mexico", "BH": "Bahrain", "AE": "the UAE", "BR": "Brazil",
     "AT": "Austria", "BE": "Belgium", "CL": "Chile", "DK": "Denmark", "NO": "Norway", "PL": "Poland",
-    "QA": "Qatar", "SA": "Saudi Arabia",
+    "QA": "Qatar", "SA": "Saudi Arabia", "EU": "the EU",
 }
 
-AWS_CODE = re.compile(r"\b(?:us|eu|ap|af|sa|ca|me|il|mx)-[a-z]+-\d\b")
+AWS_CODE = re.compile(r"\b(?:us|eu|ap|af|sa|ca|me|il|mx)-[a-z]+-\d[a-f]?\b")  # a trailing letter is an availability zone
 
 
 @dataclass(frozen=True)

@@ -27,6 +27,15 @@ h1{font-size:clamp(24px,4.6vw,40px);line-height:1.15;font-weight:650;margin:22px
 .counts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .counts span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--dim)}
 .counts b{color:var(--text);font-weight:650}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.strip div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.strip b{display:block;font-size:clamp(26px,5vw,38px);line-height:1.1;font-weight:650;letter-spacing:-.01em}
+.strip span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.strip .warn b{color:var(--fog)}
+.facets{margin:12px 0 2px;display:grid;gap:5px;font-size:13.5px}
+.facets div{display:grid;grid-template-columns:118px 1fr;gap:10px}
+.facets dt{color:var(--dim);margin:0}.facets dd{margin:0;color:var(--text)}
+@media (max-width:560px){.facets div{grid-template-columns:1fr;gap:0}.strip{gap:6px}.strip div{padding:10px 12px}}
 .map{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 svg{display:block;width:100%;height:auto}
 .legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 16px 14px;color:var(--dim);font-size:13px}
@@ -111,7 +120,7 @@ def _map_svg(report: Report) -> str:
 
     arcs, nodes, labels = [], [], []
     for p in report.places:
-        if p.kind != "region" or not p.point or not home_pt:
+        if p.kind not in ("region", "vendor") or not p.point or not home_pt:
             continue
         crosses = p.jur != home.jur
         color = "var(--cross)" if crosses else "var(--stay)"
@@ -138,6 +147,11 @@ def _map_svg(report: Report) -> str:
         labels.append((x, y + 30, p.label, "var(--fog)"))
     out.extend(arcs)
     out.extend(nodes)
+    if report.stats.located == 0 and report.stats.providers:
+        out.append(f'<text x="{w / 2:.0f}" y="{h * 0.40:.0f}" text-anchor="middle" font-size="44" font-weight="650" fill="#e8eef5" '
+                   f'stroke="{GROUND}" stroke-width="8" paint-order="stroke">0 confirmed locations</text>'
+                   f'<text x="{w / 2:.0f}" y="{h * 0.40 + 30:.0f}" text-anchor="middle" font-size="16" fill="var(--fog)" '
+                   f'stroke="{GROUND}" stroke-width="5" paint-order="stroke">{report.stats.providers} providers, none placed by this repository</text>')
 
     internal = [p for p in report.places if p.kind == "internal"]
     if home_pt or not home:
@@ -150,7 +164,8 @@ def _map_svg(report: Report) -> str:
         labels.append((hx, hy - 22 if hy < lane_y else hy + 30, base + (f" + {len(internal)} internal" if internal else ""), "var(--home)"))
 
     for x, y, text, color in labels:
-        x = min(max(x, 70), w - 70)
+        half = len(text) * 4.2 + 8
+        x = min(max(x, half), w - half)
         out.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" font-size="14" fill="{color}" '
                    f'stroke="{GROUND}" stroke-width="4" paint-order="stroke" font-weight="600">{_e(text)}</text>')
     if fog_places or not home:
@@ -168,16 +183,26 @@ def _alt(report: Report) -> str:
 
 
 def _counts(report: Report) -> str:
-    located = sum(1 for p in report.places if p.kind in ("app", "region") and p.point)
-    fog = sum(1 for p in report.places if p.fog and p.kind == "vendor")
+    st = report.stats
     cross = sum(1 for f in report.flows if f.crosses)
-    return (f'<div class="counts"><span><b>{located}</b> located</span><span><b>{fog}</b> not stated</span>'
-            f'<span><b>{cross}</b> cross a border</span><span><b>{report.evidence_count}</b> lines of evidence</span></div>')
+    warn = " warn" if st.unresolved_pct else ""
+    cells = (f'<div><b>{st.providers}</b><span>External providers</span></div>'
+             f'<div><b>{st.located}</b><span>Confirmed locations</span></div>'
+             f'<div class="{warn.strip()}"><b>{st.unresolved_pct}%</b><span>Unresolved providers</span></div>')
+    note = f'<div class="counts"><span><b>{cross}</b> cross a border</span><span><b>{report.evidence_count}</b> lines of evidence</span></div>'
+    return f'<div class="strip">{cells}</div>{note}' if st.providers else note
 
 
 def _evidence(items) -> str:
     rows = "".join(f'<div><em>{_e(e.where)}</em>{_e(e.text)}</div>' for e in items)
     return f'<div class="ev">{rows}</div>' if rows else ""
+
+
+def _facets(f) -> str:
+    if not f.facets:
+        return ""
+    rows = "".join(f"<div><dt>{_e(k)}</dt><dd>{_e(v)}</dd></div>" for k, v in f.facets)
+    return f'<dl class="facets">{rows}</dl>'
 
 
 def _dims(f) -> str:
@@ -193,6 +218,7 @@ def _cards(report: Report) -> str:
             f'<div class="card{" first" if i == 0 else ""}">{tag}<h3>{_e(f.headline)}</h3>'
             + (f"<p>{_e(f.detail)}</p>" if f.detail else "")
             + _evidence(f.evidence)
+            + _facets(f)
             + f'<p class="fix"><b>What to do.</b> {_e(f.fix)}</p>'
             + _dims(f) + f'<p class="why">{_e(f.why)}</p></div>'
         )

@@ -1,0 +1,7 @@
+services:
+  db:
+    image: postgres:16
+  cache:
+    image: redis:7
+  api:
+    image: 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/api:1

@@ -89,6 +89,7 @@ NAMED_EXTERNAL = {
 CALL_CONTEXT = re.compile(
     r"(?i)(fetch\(|axios|requests\.|httpx|urllib|urlopen|\.get\(|\.post\(|curl\s|wget\s|webhook|endpoint|base_?url|api_?(?:url|host|base)|\bhost\b|(?:service|server|supabase|api)_?url\s*[:=])"
 )
+ENV_URL = re.compile(r"\b[A-Z][A-Z0-9_]*_(?:URL|URI|HOST|ENDPOINT|BASE)\b")
 REGION_CONTEXT = re.compile(r"(?i)(location|region)")
 
 
@@ -161,6 +162,11 @@ def classify_host(host: str) -> Optional[tuple]:
     return "external", ".".join(parts[-2:])
 
 
+def _api_host(h: str) -> bool:
+    """A named vendor's API or sign in host is architecture even without a call in sight. Its marketing and payment link hosts are not."""
+    return any(h == k or h.endswith("." + k) for k in NAMED_EXTERNAL) and h.startswith(("api.", "login.", "auth.", "oauth.", "hooks."))
+
+
 def _known_vendor_host(h: str) -> bool:
     """A bare hostname in quotes counts only when it is a vendor we can name, to keep strings like file names out."""
     if h in MODEL_HOSTS:
@@ -185,58 +191,175 @@ def _statement(lines: list, start: int) -> str:
     return " ".join(out)
 
 
+DEFAULT_BEFORE = re.compile(r"(\|\||\?\?|:-|\bdefault\b[^,=]{0,12}[:=]?\s*|(?:getenv|environ\.get|env|\.get)\([^)]*,\s*)\s*[\"'`]?$", re.I)
+PLACEHOLDER = re.compile(r"(?i)(placeholder|your[-_ ]|<your|example|xxxx|changeme)")
+TEST_FILE = re.compile(r"(?i)(\.|_|-)(test|spec|stories|story|mock|mocks)\.[a-z0-9]+$|^test_.*\.py$|\.d\.ts$|\.min\.|\.lock$")
+EXAMPLE_FILE = re.compile(r"(?i)(example|sample|template|\.dist)")
+DOC_EXT = {".md", ".mdx", ".rst", ".txt"}
+CLIENT_KEYS = tuple(CLIENTS) + ("boto3",)
+AZURE_ALT = None
+DECLARE = re.compile(
+    r"(?i)\b(?:data|everything|all[^.]{0,30}|customer[^.]{0,20}|records|documents|storage)\b[^.\n]{0,50}?"
+    r"\b(?:stays?|remains?|resides?|is stored|are stored|is hosted|are hosted|hosted|stored|runs?|processed)\b[^.\n]{0,25}?"
+    r"\b(?:in|within|inside|on)\s+(?:the\s+)?(EU|European Union|UAE|Germany|Ireland|France|Singapore|India|Japan|Canada|"
+    r"United Kingdom|UK|Switzerland|Australia|Brazil|Saudi Arabia|Qatar|Bahrain|United States|US)\b"
+)
+DECLARE_JUR = {
+    "eu": "EU", "european union": "EU", "uae": "AE", "germany": "DE", "ireland": "IE", "france": "FR", "singapore": "SG",
+    "india": "IN", "japan": "JP", "canada": "CA", "united kingdom": "GB", "uk": "GB", "switzerland": "CH",
+    "australia": "AU", "brazil": "BR", "saudi arabia": "SA", "qatar": "QA", "bahrain": "BH", "united states": "US", "us": "US",
+}
+# Hostnames that state a region in their own name. The repo says it, so it is evidence, not a guess.
+REGIONAL_HOSTS = (
+    (re.compile(r"(?:^|\.)(eu)(?:-assets)?\.i\.posthog\.com$|^eu\.posthog\.com$"), "EU"),
+    (re.compile(r"(?:^|\.)us(?:-assets)?\.i\.posthog\.com$|^us\.posthog\.com$"), "US"),
+    (re.compile(r"\.de\.sentry\.io$"), "EU"),
+    (re.compile(r"\.us\.sentry\.io$"), "US"),
+    (re.compile(r"datadoghq\.eu$"), "EU"),
+    (re.compile(r"(?:^|\.)api\.eu\.mailgun\.net$|^api\.eu\.amplitude\.com$|^api-eu\.mixpanel\.com$"), "EU"),
+)
+AZURE_OPENAI = re.compile(r"\.openai\.azure\.com$")
+
+
+def regional_host(h: str) -> str:
+    for pattern, jur in REGIONAL_HOSTS:
+        if pattern.search(h):
+            return jur
+    return ""
+
+
+def _azure_regex():
+    global AZURE_ALT
+    if AZURE_ALT is None:
+        AZURE_ALT = re.compile(r"(?<![a-z0-9])(" + "|".join(azure_codes()) + r")(?![a-z0-9])")
+    return AZURE_ALT
+
+
+def _declared(rel: str, n: int, line: str) -> list:
+    m = DECLARE.search(line)
+    jur = DECLARE_JUR.get(m.group(1).lower()) if m else None
+    return [_ev("declared", rel, n, line, jur=jur, phrase=m.group(1))] if jur else []
+
+
+def scan_doc(rel: str, text: str) -> list:
+    """Prose and comments can only declare. They never count as infrastructure."""
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        out.extend(_declared(rel, n, line))
+    return out
+
+
 def scan_text(rel: str, text: str) -> list:
     out: list = []
     lines = text.splitlines()
-    azure = azure_codes()
+    azure_re = _azure_regex()
     for i, line in enumerate(lines):
         n = i + 1
+        if len(line) > 2000:
+            continue
         if _is_comment(line):
+            out.extend(_declared(rel, n, line))
             continue
         regions = []
-        for m in AWS_CODE.finditer(line):
-            info = lookup(m.group(0), "aws")
-            if info:
-                regions.append(info)
+        if "-" in line:
+            for m in AWS_CODE.finditer(line):
+                code = m.group(0)
+                info = lookup(code[:-1] if code[-1].isalpha() else code, "aws")
+                if info:
+                    regions.append((info, m.start()))
         if REGION_CONTEXT.search(line):
-            low = line.lower()
-            for code in azure:
-                if re.search(r"(?<![a-z0-9])" + code + r"(?![a-z0-9])", low):
-                    info = lookup(code, "azure")
-                    if info and info not in regions:
-                        regions.append(info)
-                    break
-        window = " ".join(lines[max(0, i - 2): i + 3])
-        hint = REPLICA.search(window)
-        for info in regions:
-            out.append(_ev("region", rel, n, line, provider=info.provider, code=info.code, jur=info.jur or "",
-                           replica=bool(hint), hint=hint.group(0).lower() if hint else ""))
-        hosts = [m.group(1).lower() for m in URL.finditer(line)]
-        for m in QUOTED_HOST.finditer(line):
-            h = m.group(1).lower()
-            if h not in hosts and _known_vendor_host(h):
-                hosts.append(h)
-        for h in hosts:
-            if h.endswith(INTERNAL_SUFFIXES):
-                out.append(_ev("internal", rel, n, line, host=h))
-                continue
-            cls = classify_host(h)
-            if cls and cls[0] == "external" and not CALL_CONTEXT.search(line):
-                continue
-            if cls:
-                out.append(_ev("endpoint", rel, n, line, host=h, category=cls[0], vendor=cls[1]))
-        client, service = None, ""
-        m = PY_CLIENT.search(line) or JS_CLIENT.search(line)
-        b = BOTO.search(line)
-        if m and not re.match(r"\s*(from|import)\b", line) and not re.match(r"\s*(class|def)\b", line):
-            client = (CLIENTS[m.group(1)], m.group(1))
-        elif b:
-            client, service = ("AWS", "boto3"), b.group(2) or ""
-        if client:
-            stmt = _statement(lines, i)
-            key = LOCATION_KEYS.search(stmt)
-            out.append(_ev("client", rel, n, line, vendor=client[0], sdk=client[1], service=service,
-                           explicit=bool(key), explicit_key=key.group(1) if key else ""))
+            m = azure_re.search(line.lower())
+            if m:
+                info = lookup(m.group(1), "azure")
+                if info and all(info is not r for r, _ in regions):
+                    regions.append((info, m.start()))
+        if regions:
+            window = " ".join(lines[max(0, i - 2): i + 3])
+            hint = REPLICA.search(window)
+            for info, pos in regions:
+                if ".dkr.ecr." in line:
+                    out.append(_ev("registry", rel, n, line, provider=info.provider, code=info.code, jur=info.jur or ""))
+                    continue
+                before = line[:pos].rstrip()
+                is_default = bool(DEFAULT_BEFORE.search(before)) or bool(EXAMPLE_FILE.search(rel))
+                out.append(_ev("region", rel, n, line, provider=info.provider, code=info.code, jur=info.jur or "",
+                               replica=bool(hint), hint=hint.group(0).lower() if hint else "", default=is_default))
+        if "." in line and ("://" in line or "'" in line or '"' in line):
+            hosts = [m.group(1).lower() for m in URL.finditer(line)] if "://" in line else []
+            if "'" in line or '"' in line:
+                for m in QUOTED_HOST.finditer(line):
+                    h = m.group(1).lower()
+                    if h not in hosts and _known_vendor_host(h):
+                        hosts.append(h)
+            for h in hosts:
+                if h.endswith(INTERNAL_SUFFIXES):
+                    out.append(_ev("internal", rel, n, line, host=h))
+                    continue
+                if PLACEHOLDER.search(line):
+                    continue
+                cls = ("model_api", "Azure OpenAI") if AZURE_OPENAI.search(h) else classify_host(h)
+                if cls and cls[0] == "external" and not (CALL_CONTEXT.search(line) or ENV_URL.search(line) or _api_host(h)):
+                    continue
+                if cls:
+                    out.append(_ev("endpoint", rel, n, line, host=h, category=cls[0], vendor=cls[1], region_jur=regional_host(h)))
+        if "(" in line and any(k in line for k in CLIENT_KEYS):
+            client, service = None, ""
+            m = PY_CLIENT.search(line) or JS_CLIENT.search(line)
+            b = BOTO.search(line)
+            if m and not re.match(r"\s*(from|import)\b", line) and not re.match(r"\s*(class|def)\b", line):
+                client = (CLIENTS[m.group(1)], m.group(1))
+            elif b:
+                client, service = ("AWS", "boto3"), b.group(2) or ""
+            if client:
+                stmt = _statement(lines, i)
+                key = LOCATION_KEYS.search(stmt)
+                out.append(_ev("client", rel, n, line, vendor=client[0], sdk=client[1], service=service,
+                               explicit=bool(key), explicit_key=key.group(1) if key else ""))
+    return out
+
+
+PACKAGES = {
+    "openai": "OpenAI", "anthropic": "Anthropic", "@anthropic-ai/sdk": "Anthropic", "pinecone": "Pinecone",
+    "pinecone-client": "Pinecone", "@pinecone-database/pinecone": "Pinecone", "qdrant-client": "Qdrant",
+    "@qdrant/js-client-rest": "Qdrant", "sentry-sdk": "Sentry", "@sentry/node": "Sentry", "@sentry/browser": "Sentry",
+    "@sentry/react": "Sentry", "@sentry/nextjs": "Sentry", "posthog": "PostHog", "posthog-js": "PostHog",
+    "posthog-node": "PostHog", "mistralai": "Mistral", "@mistralai/mistralai": "Mistral", "groq": "Groq",
+    "groq-sdk": "Groq", "cohere": "Cohere", "cohere-ai": "Cohere", "ddtrace": "Datadog",
+    "@datadog/browser-rum": "Datadog", "@segment/analytics-next": "Segment", "analytics-node": "Segment",
+}
+DEP_LINE = re.compile(r"^\s*[\"']?([@A-Za-z0-9_./-]+?)[\"']?\s*(?:[=<>~!^:]|$)")
+SELF_HOSTED = ("postgres", "mysql", "mariadb", "mongo", "redis", "qdrant", "minio", "clickhouse", "kafka", "rabbitmq",
+               "elasticsearch", "opensearch", "weaviate", "chroma", "ollama", "vllm")
+IMAGE = re.compile(r"^\s*(?:-\s*)?image:\s*[\"']?([^\s\"'#]+)|^\s*FROM\s+(?:--platform=\S+\s+)?([^\s]+)", re.I)
+
+
+def scan_dependencies(rel: str, text: str) -> list:
+    name = os.path.basename(rel).lower()
+    out = []
+    if not (name.startswith("requirements") and name.endswith(".txt") or name in ("package.json", "pyproject.toml")):
+        return out
+    for n, line in enumerate(text.splitlines(), 1):
+        m = DEP_LINE.match(line)
+        if m and m.group(1).lower() in PACKAGES:
+            out.append(_ev("dependency", rel, n, line, vendor=PACKAGES[m.group(1).lower()], package=m.group(1).lower()))
+    return out
+
+
+def scan_images(rel: str, text: str) -> list:
+    name = os.path.basename(rel).lower()
+    if not (name.startswith(("dockerfile", "docker-compose", "compose")) or name.endswith((".yml", ".yaml"))):
+        return []
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        m = IMAGE.match(line)
+        if not m:
+            continue
+        ref = (m.group(1) or m.group(2) or "").lower()
+        base = ref.split("/")[-1].split(":")[0].split("@")[0]
+        for key in SELF_HOSTED:
+            if key in base:
+                out.append(_ev("service", rel, n, line, name=key, image=ref))
+                break
     return out
 
 
@@ -244,18 +367,26 @@ def _files(root: str):
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".git"))
         for name in sorted(filenames):
-            if name in SKIP_FILES:
+            if name in SKIP_FILES or TEST_FILE.search(name):
                 continue
             ext = os.path.splitext(name)[1].lower()
-            if ext in CODE_EXT or name in CODE_NAMES or name.startswith("docker-compose") or name.startswith(".env"):
-                yield os.path.join(dirpath, name)
+            if (ext in CODE_EXT or name in CODE_NAMES or name.startswith(".env") or (name.startswith("requirements") and ext == ".txt")
+                    or (name.startswith("docker-compose") and ext in (".yml", ".yaml"))):
+                yield os.path.join(dirpath, name), "code"
+            elif ext in DOC_EXT and (name.lower().startswith(("readme", "security", "architecture", "sovereign")) or "docs" in dirpath.split(os.sep)):
+                yield os.path.join(dirpath, name), "doc"
+
+
+def _stem(x: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", x.lower())
 
 
 def scan(root: str) -> ScanResult:
     t0 = time.perf_counter()
     root = os.path.abspath(root)
+    own = _stem(os.path.basename(root))
     evidence, count = [], 0
-    for path in _files(root):
+    for path, mode in _files(root):
         try:
             if os.path.getsize(path) > MAX_BYTES:
                 continue
@@ -266,9 +397,22 @@ def scan(root: str) -> ScanResult:
         except OSError:
             continue
         count += 1
-        evidence.extend(scan_text(os.path.relpath(path, root), text))
-    evidence.sort(key=lambda e: (e.file, e.line, e.kind, e.data))
-    return ScanResult(tuple(evidence), count, round(time.perf_counter() - t0, 3))
+        rel = os.path.relpath(path, root)
+        if mode == "doc":
+            evidence.extend(scan_doc(rel, text))
+        else:
+            evidence.extend(scan_text(rel, text))
+            evidence.extend(scan_dependencies(rel, text))
+            evidence.extend(scan_images(rel, text))
+    kept = []
+    for e in evidence:
+        if e.kind == "endpoint" and e.get("category") == "external" and len(own) >= 5:
+            stem = _stem(e.get("vendor", "").split(".")[0])
+            if stem and (stem == own or stem in own or own in stem):
+                continue  # the repository's own domain is not an outside service
+        kept.append(e)
+    kept.sort(key=lambda e: (e.file, e.line, e.kind, e.data))
+    return ScanResult(tuple(kept), count, round(time.perf_counter() - t0, 3))
 
 
 def verify_evidence(root: str, items) -> list:

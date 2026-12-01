@@ -155,8 +155,10 @@ def test_unplaced_vendors_are_never_given_a_country():
     for name in ("ai_startup", "enterprise_app", "sovereign_app"):
         _, _, rep = run(name)
         for p in rep.places:
-            if p.kind == "vendor":
+            if p.kind == "vendor" and not p.stated:
                 assert p.point is None and p.jur == ""
+            if p.kind == "vendor" and p.stated:
+                assert any(e.get("region_jur") for e in p.evidence)  # the hostname itself says the region
 
 
 # Ranking --------------------------------------------------------------------------------------
@@ -214,3 +216,194 @@ def test_regions_in_two_countries_without_a_replica_are_reported_as_a_split(tmp_
     rep = analyze(scan(str(tmp_path)).evidence)
     assert rep.findings[0].kind == "region_split"
     assert "Ireland" in rep.findings[0].headline and "Singapore" in rep.findings[0].headline
+
+
+# ---- Round two: what a hostname says, fallbacks, consequence, geography, adversarial, infrastructure files ----
+
+def _repo(tmp_path, files):
+    for rel, body in files.items():
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(body)
+    return str(tmp_path)
+
+
+@pytest.mark.parametrize("host,jur", [
+    ("eu.i.posthog.com", "EU"), ("us.i.posthog.com", "US"), ("o1.ingest.de.sentry.io", "EU"),
+    ("o1.ingest.us.sentry.io", "US"), ("api.eu.amplitude.com", "EU"),
+])
+def test_a_hostname_that_states_a_region_places_the_vendor(tmp_path, host, jur):
+    root = _repo(tmp_path, {"a.ts": f'const POSTHOG_HOST = "https://{host}";\n'})
+    ev = [e for e in scan(root).evidence if e.kind == "endpoint"]
+    assert [e.get("region_jur") for e in ev] == [jur]
+    rep = analyze(tuple(ev))
+    vendor = next(p for p in rep.places if p.kind == "vendor")
+    assert vendor.stated and vendor.jur == jur and vendor.point is not None
+    assert not any(f.kind.startswith("unplaced") for f in rep.findings)
+
+
+def test_a_hostname_without_a_region_is_not_given_one(tmp_path):
+    root = _repo(tmp_path, {"a.ts": 'const HOST = "https://app.posthog.com";\n'})
+    ev = [e for e in scan(root).evidence if e.kind == "endpoint"]
+    assert [e.get("region_jur") for e in ev] == [""]
+
+
+@pytest.mark.parametrize("line,default", [
+    ("region: env('R') || 'us-east-1',", True), ("const r = process.env.R ?? 'us-east-1'", True),
+    ('r = os.getenv("R", "us-east-1")', True), ("R=${R:-us-east-1}", True), ('  default = "us-east-1"', True),
+    ('region = "us-east-1"', False), ('regions = ["a", "us-east-1"]', False),
+])
+def test_fallback_regions_are_told_from_set_regions(line, default):
+    ev = [e for e in scan_text("x.cfg", line) if e.kind == "region"]
+    assert [e.get("default") for e in ev] == [default]
+
+
+def test_a_fallback_region_is_the_opening_finding_and_is_not_called_home(tmp_path):
+    root = _repo(tmp_path, {"storage.ts": "const c = new S3Client({ region: env('UPLOAD_REGION') || 'us-east-1' });\n"})
+    rep = analyze(scan(root).evidence)
+    assert rep.findings[0].kind == "region_default"
+    assert "fallback" in rep.findings[0].headline and "United States" in rep.findings[0].headline
+    assert rep.home_is_default and rep.home.label.endswith("by default")
+    assert not any(f.headline.startswith("Everything this repo places") for f in rep.findings)
+
+
+def test_an_example_environment_file_is_not_a_finding_of_its_own(tmp_path):
+    root = _repo(tmp_path, {".env.example": 'AWS_REGION="us-east-1"\n'})
+    assert analyze(scan(root).evidence).findings == ()
+
+
+def test_what_travels_changes_the_rank(tmp_path):
+    root = _repo(tmp_path, {
+        "assets/review.js": 'var s = document.createElement("script"); s.src = "https://www.googletagmanager.com/gtag/js";\n',
+        "backend/functions/inquiry/handler.ts":
+            'const res = await deps.fetch("https://api.resend.com/emails", { method: "POST", body: JSON.stringify({ email }) });\n',
+    })
+    rep = analyze(scan(root).evidence)
+    ext = next(f for f in rep.findings if f.kind == "unplaced_external")
+    assert "Resend" in ext.headline
+    assert "carries personal data" in ext.detail
+    kinds = [f.kind for f in rep.findings]
+    assert kinds.index("unplaced_external") < kinds.index("unplaced_telemetry")
+
+
+def test_every_vendor_finding_says_control_is_unresolved_and_what_is_inferred():
+    for name in ("ai_startup", "enterprise_app", "sovereign_app"):
+        _, _, rep = run(name)
+        for f in rep.findings:
+            if f.kind.startswith("unplaced"):
+                facets = dict(f.facets)
+                assert facets["Who controls it"].startswith("Unresolved")
+                assert "Inferred" in facets["What travels"]
+
+
+def test_no_geography_names_the_gap_and_counts_it(tmp_path):
+    root = _repo(tmp_path, {"m.py": 'import requests\nrequests.post("https://api.openai.com/v1/chat/completions")\n'
+                                    'requests.post("https://api.mistral.ai/v1/chat/completions")\n'})
+    rep = analyze(scan(root).evidence)
+    assert rep.findings[0].kind == "no_geography"
+    assert rep.findings[0].headline == "Your infrastructure has a geography. This repository doesn't know it."
+    assert (rep.stats.providers, rep.stats.located, rep.stats.unresolved_pct) == (2, 0, 100)
+    page = render_html(rep, "x", 1, 0.01)
+    assert "0 confirmed locations" in page and "100%" in page
+
+
+# The adversarial repository: what it declares is not what it runs.
+
+def test_adversarial_repo_declared_architecture_is_caught_against_executable_configuration():
+    root, _, rep = run("adversarial_app")
+    kinds = [f.kind for f in rep.findings]
+    top = rep.findings[0]
+    assert top.kind == "declared_vs_actual"
+    assert [e.where for e in top.evidence] == ["README.md:3", "terraform/envs/prod.tfvars:1"]
+    assert {"region_default", "env_override", "unused_dependency", "undeclared_dependency"} <= set(kinds)
+    env = next(f for f in rep.findings if f.kind == "env_override")
+    assert "Production deploys to the United States" in env.headline and "Ireland" in env.headline
+    assert verify_evidence(root, [e for f in rep.findings for e in f.evidence]) == []
+
+
+def test_adversarial_repo_commented_out_and_registry_regions_are_not_placement():
+    _, r, rep = run("adversarial_app")
+    assert not any(e.kind == "region" and e.get("code") == "eu-central-1" for e in r.evidence)
+    assert any(e.kind == "registry" and e.get("code") == "ap-southeast-1" for e in r.evidence)
+    assert "SG" not in {p.jur for p in rep.places}
+
+
+def test_unused_and_undeclared_dependencies_name_the_right_vendors():
+    _, _, rep = run("adversarial_app")
+    unused = next(f for f in rep.findings if f.kind == "unused_dependency")
+    undeclared = next(f for f in rep.findings if f.kind == "undeclared_dependency")
+    assert "OpenAI and Pinecone" in unused.headline and "Anthropic" in undeclared.headline
+
+
+def test_a_claim_that_matches_the_configuration_is_not_flagged(tmp_path):
+    root = _repo(tmp_path, {"README.md": "All customer data stays in the EU.\n", "main.tf": 'provider "aws" {\n  region = "eu-west-1"\n}\n'})
+    assert not any(f.kind == "declared_vs_actual" for f in analyze(scan(root).evidence).findings)
+
+
+# Infrastructure files: Terraform first, then Kubernetes, then Docker.
+
+def test_terraform_variable_default_and_environment_override(tmp_path):
+    root = _repo(tmp_path, {
+        "variables.tf": 'variable "region" {\n  default = "eu-west-1"\n}\n',
+        "envs/prod.tfvars": 'region = "us-east-1"\n',
+        "main.tf": 'provider "aws" {\n  region = var.region\n}\n',
+    })
+    ev = {(e.file, e.get("default")) for e in scan(root).evidence if e.kind == "region"}
+    assert ev == {("variables.tf", True), ("envs/prod.tfvars", False)}
+
+
+def test_terraform_replica_in_another_region_is_a_finding(tmp_path):
+    root = _repo(tmp_path, {"main.tf": 'provider "aws" {\n  region = "eu-west-1"\n}\nprovider "aws" {\n  alias = "dr"\n  region = "us-east-1"\n}\n'})
+    assert analyze(scan(root).evidence).findings[0].kind == "replica_abroad"
+
+
+def test_kubernetes_zone_resolves_to_its_region(tmp_path):
+    root = _repo(tmp_path, {"deploy.yaml": "nodeSelector:\n  topology.kubernetes.io/zone: me-central-1a\n"})
+    ev = [e for e in scan(root).evidence if e.kind == "region"]
+    assert [(e.get("code"), e.get("jur")) for e in ev] == [("me-central-1", "AE")]
+
+
+def test_a_container_registry_region_is_not_where_data_lives(tmp_path):
+    root = _repo(tmp_path, {"deploy.yaml": "image: 1234.dkr.ecr.ap-southeast-1.amazonaws.com/api:1\n"})
+    ev = scan(root).evidence
+    assert [e.kind for e in ev] == ["registry"]
+    assert analyze(ev).findings == ()
+
+
+def test_compose_databases_are_self_hosted_and_inside(tmp_path):
+    root = _repo(tmp_path, {"docker-compose.yml": "services:\n  db:\n    image: postgres:16\n  q:\n    image: qdrant/qdrant\n"})
+    rep = analyze(scan(root).evidence)
+    assert sorted(p.label for p in rep.places if p.kind == "internal") == ["postgres", "qdrant"]
+
+
+def test_dockerfile_environment_url_is_an_outside_service(tmp_path):
+    root = _repo(tmp_path, {"Dockerfile": "FROM python:3.12\nENV BILLING_URL=https://api.acme-billing.com/v2\n"})
+    assert [e.get("vendor") for e in scan(root).evidence if e.kind == "endpoint"] == ["acme-billing.com"]
+
+
+# Noise the real repositories taught us to ignore.
+
+def test_test_files_placeholders_and_own_domain_are_not_architecture(tmp_path):
+    root = _repo(tmp_path / "documenso", {
+        "app.test.ts": 'fetch("https://api.openai.com/v1")\n',
+        "form.tsx": 'placeholder="https://your-endpoint.openai.azure.com"\n',
+        "mail.ts": "const baseUrl = 'https://documenso.com';\n",
+    })
+    assert scan(root).evidence == ()
+
+
+def test_azure_openai_hosts_are_a_model_provider(tmp_path):
+    root = _repo(tmp_path, {"a.py": 'client = {"azure_endpoint": "https://acme.openai.azure.com/"}\n'})
+    assert [e.get("vendor") for e in scan(root).evidence if e.kind == "endpoint"] == ["Azure OpenAI"]
+
+
+def test_a_region_only_in_an_example_file_is_a_default_not_a_home(tmp_path):
+    rep = analyze(scan(_repo(tmp_path, {".env.example": 'AWS_REGION="us-east-1"\n'})).evidence)
+    assert rep.home_is_default
+
+
+def test_facet_text_is_escaped():
+    from living_atlas.findings import Finding, Report, Stats
+    f = Finding("x", "h", "d", "fix", (), (("surprise", 0.5),), 0.5, "Ranked first.", (("What travels", "<b onload=1>x</b>"),))
+    page = render_html(Report(None, (), (), (f,), "0" * 64, 0, Stats(0, 0, 0)), "r", 0, 0.0)
+    assert "<b onload=1>" not in page and "&lt;b onload=1&gt;" in page
