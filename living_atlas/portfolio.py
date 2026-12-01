@@ -233,7 +233,9 @@ def render(repos: list, root: str, snapshot_line: str, as_of: str) -> str:
     sub = ""
     if len(big) >= 2:
         covered = sum(1 for r in repos if any(p in big for _, p, _, _ in r.chain.to_parent))
-        title = f"{'All ' + str(total) if covered == total and total > 1 else str(covered) + ' of your ' + str(total)} repositories lead back to {_join_names([chainmod.co(c) for c in big[:3]])}."
+        names = _join_names([chainmod.co(c) for c in big[:3]])
+        title = (f"Every one of your {total} repositories leads back to at least one of {names}." if covered == total and total > 1
+                 else f"{covered} of your {total} repositories lead back to at least one of {names}.")
         n_ties, own, stake, host = _tie_kinds(repos, big[:3])
         bits = [f"{own} ownership" if own else "", f"{stake} minority stake{'s' if stake != 1 else ''}" if stake else "", f"{host} documented hosting" if host else ""]
         bits = [b for b in bits if b]

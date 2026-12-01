@@ -41,6 +41,7 @@ def test_sovereign_app_still_yields_a_consequential_finding():
     top = rep.findings[0]
     assert top.kind == "unplaced_telemetry"
     assert top.headline.startswith("Every location this repo states is in the UAE.")
+    assert "It never says where" in top.headline and "do not say" not in top.headline
     assert "Sentry" in top.headline
     assert [e.where for e in top.evidence] == ["service/config.py:10"]
     kinds = [f.kind for f in rep.findings]

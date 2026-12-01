@@ -1,6 +1,6 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc8, sha256 `48b078711f0e04c9a43dc419d6923b37e567fe3abe0a531e93b5224f064520ae`.
+Package: sovereign-map.zip, version 1.0.0-rc9, sha256 `543e2b4edc969d8060049bc5a08efd0b97db7fd0bcc0d4a5c232f173ad0cd7d0`.
 Snapshot: 2026-12-01-9d2a96a696cd, 137 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
@@ -95,3 +95,7 @@ Gate result for rc7: tests 329 passed, acceptance 37 of 38, the one open check b
 ## Finishing touches (rc8)
 
 Brighter landmasses with a glow beneath them. The opening headline for a repo with one home country now reads "Every location this repo states is in the United States. Anthropic and OpenAI do not say where they run." Meters are labelled Evidence or Concentration on the card and in the report, and concentration meters use a violet to crimson bar. Invented sample apps say so in the report, the card and the estate view. Listing images are rendered with larger labels. Gate result: tests 329 passed, acceptance 37 of 38, the open check being the governing law clause.
+
+## Accuracy wording (rc9)
+
+Two headlines said more than the evidence does. The opening finding now reads "It never says where Anthropic and OpenAI run", which describes the repository and not the providers. The estate headline now reads "Every one of your 16 repositories leads back to at least one of Amazon, Alphabet and Microsoft", which says the estate collectively converges on them and does not say each repository reaches all three. Gate result: tests 329 passed, acceptance 37 of 38, the open check being the governing law clause.
