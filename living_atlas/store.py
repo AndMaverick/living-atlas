@@ -204,7 +204,7 @@ class Atlas:
 
     def save(self, path: str) -> None:
         tmp = path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             for rec in self._log:
                 f.write(json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n")
         os.replace(tmp, path)
