@@ -69,6 +69,16 @@ Where several providers in one role (model APIs, vector databases) each document
 
 Scale: the 50 providers are reviewed by hand. Beyond a few hundred the same two commands would be driven from a schedule with a human reading only the claims that `check` flags. Registries and filings with structured feeds (EDGAR, company registers) would be fetched directly rather than through summaries. That is a different operation and is not built.
 
+## Provenance of sources
+
+Every source is currently a saved extract: the fetch tool returns a summary with short quotes, and the Atlas stores that answer and its hash. Extracts are labelled as such and graded accordingly. Before commercial publication each extract should be replaced by the archived primary document.
+
+`python3 tools/archive.py NAME` does the replacement step. It stores the raw document with its hash and grades every quoted passage that rests on it as exact, cells only (a table row whose pieces are all present), or missing. It needs network access to the source host, which this workspace does not have, so it has been tested against local files only. Until it has run on a real source, no claim is anchored to a primary document.
+
+## First findings
+
+`python3 tools/dispatch_analysis.py` answers three questions from claims alone: where apparently independent providers share infrastructure parents, which ultimate parents sit behind the most providers, and which jurisdictions the documented chains touch. A provider with nothing documented is never counted as independent. Output for each snapshot is kept in `docs/findings/`.
+
 ## Depth before breadth
 
 The first 50 providers are listed in `living_atlas/data/atlas/targets.json` across model providers, cloud, vector databases, payments, identity, observability, data and communications. `coverage` shows which of the five relationships are documented for each. The list does not grow until a provider has every cell filled or a recorded reason a cell cannot be.

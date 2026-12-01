@@ -119,3 +119,26 @@ def test_two_real_vector_databases_are_not_called_converged_when_one_leaves_host
     exp = build(["Weaviate", "Zilliz"], load_atlas(), "2026-12-01", categories={"Weaviate": "vector_db", "Zilliz": "vector_db"})
     assert exp.convergence == ()
     assert any("a cloud its customers can choose" in l for l in describe(exp))
+
+
+def test_archive_grades_quotes_against_a_primary_document(tmp_path, monkeypatch):
+    import archive
+    page = tmp_path / "p.html"
+    page.write_text("<html><script>x</script><body>The laws of the State of <b>California</b>, United States, where PostHog is based.</body></html>")
+    monkeypatch.setattr(archive.ba, "SRC", str(tmp_path / "src"))
+    os.makedirs(tmp_path / "src")
+    prov = {"posthog_terms.txt": {"url": page.as_uri(), "retrieved_at": "2026-12-01T00:00:00Z"}}
+    (tmp_path / "src" / "PROVENANCE.json").write_text(json.dumps(prov))
+    r = archive.archive("posthog_terms", fetch=lambda u: page.read_bytes())
+    grades = {g for _, qs in r["claims"] for _, g in qs}
+    assert grades <= {"exact", "cells", "missing"} and (tmp_path / "src" / "posthog_terms.page").exists()
+    assert archive.grade("a | b", "a then b") == "cells" and archive.grade("zzz", "a then b") == "missing"
+
+
+def test_dispatch_analysis_counts_only_documented_providers():
+    import dispatch_analysis as da
+    res = da.analyse("2026-12-01")
+    assert res["providers"] == 40 and res["snapshot"].startswith("2026-12-01-")
+    model = res["diversification"]["model"]
+    assert model["documented"] + len(model["undocumented"]) == model["providers"]
+    assert not any(j.startswith("jur:") for j in res["jurisdictions"]["outside_us"])

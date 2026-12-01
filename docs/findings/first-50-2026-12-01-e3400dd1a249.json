@@ -1,0 +1,1652 @@
+{
+ "as_of": "2026-12-01",
+ "concentration": [
+  {
+   "customer_chosen": 3,
+   "infrastructure": 18,
+   "names": [
+    "Amazon Web Services",
+    "Anthropic",
+    "Chroma",
+    "Datadog",
+    "Hugging Face",
+    "New Relic",
+    "Okta (Auth0)",
+    "OpenAI",
+    "Pinecone",
+    "Plaid",
+    "PostHog",
+    "Resend",
+    "Sentry",
+    "Stripe",
+    "Supabase",
+    "Upstash",
+    "Vercel",
+    "Zilliz",
+    "xAI"
+   ],
+   "org": "org:amazon.com-inc",
+   "ownership": 1,
+   "parent": "Amazon.com, Inc.",
+   "processing": 0,
+   "providers": 19
+  },
+  {
+   "customer_chosen": 3,
+   "infrastructure": 15,
+   "names": [
+    "Anthropic",
+    "Chroma",
+    "Cohere",
+    "Datadog",
+    "Hugging Face",
+    "New Relic",
+    "Okta (Auth0)",
+    "OpenAI",
+    "Pinecone",
+    "Sentry",
+    "Stripe",
+    "Supabase",
+    "Upstash",
+    "Vercel",
+    "Zilliz"
+   ],
+   "org": "org:alphabet-inc",
+   "ownership": 0,
+   "parent": "Alphabet Inc.",
+   "processing": 0,
+   "providers": 15
+  },
+  {
+   "customer_chosen": 1,
+   "infrastructure": 8,
+   "names": [
+    "Anthropic",
+    "Databricks",
+    "Datadog",
+    "Grafana Labs",
+    "New Relic",
+    "OpenAI",
+    "Pinecone",
+    "Stripe",
+    "Upstash",
+    "Vercel",
+    "Zilliz"
+   ],
+   "org": "org:microsoft-corp",
+   "ownership": 1,
+   "parent": "Microsoft Corporation",
+   "processing": 3,
+   "providers": 11
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 5,
+   "names": [
+    "New Relic",
+    "Resend",
+    "Sentry",
+    "Supabase",
+    "Upstash",
+    "xAI"
+   ],
+   "org": "org:cloudflare-inc",
+   "ownership": 0,
+   "parent": "Cloudflare, Inc.",
+   "processing": 1,
+   "providers": 6
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Cohere",
+    "Databricks",
+    "Grafana Labs",
+    "Segment",
+    "Weaviate"
+   ],
+   "org": "org:twilio-inc",
+   "ownership": 1,
+   "parent": "Twilio Inc.",
+   "processing": 4,
+   "providers": 5
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 5,
+   "names": [
+    "Chroma",
+    "Cohere",
+    "Resend",
+    "Supabase",
+    "Upstash"
+   ],
+   "org": "org:vercel-inc",
+   "ownership": 0,
+   "parent": "Vercel, Inc.",
+   "processing": 0,
+   "providers": 5
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Chroma",
+    "Upstash",
+    "Weaviate",
+    "Zilliz"
+   ],
+   "org": "org:stripe",
+   "ownership": 0,
+   "parent": "Stripe",
+   "processing": 4,
+   "providers": 4
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Databricks",
+    "Grafana Labs",
+    "OpenAI",
+    "Upstash"
+   ],
+   "org": "org:openai-foundation",
+   "ownership": 1,
+   "parent": "the OpenAI Foundation",
+   "processing": 3,
+   "providers": 4
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Databricks",
+    "Grafana Labs",
+    "Upstash"
+   ],
+   "org": "org:anthropic",
+   "ownership": 0,
+   "parent": "Anthropic",
+   "processing": 3,
+   "providers": 3
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "OpenAI",
+    "Stripe",
+    "Zilliz"
+   ],
+   "org": "org:snowflake-inc",
+   "ownership": 0,
+   "parent": "Snowflake, Inc.",
+   "processing": 2,
+   "providers": 3
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Upstash",
+    "Zilliz"
+   ],
+   "org": "org:auth0-llc",
+   "ownership": 0,
+   "parent": "Auth0, LLC",
+   "processing": 2,
+   "providers": 2
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Okta (Auth0)",
+    "Weaviate"
+   ],
+   "org": "org:mongodb-inc",
+   "ownership": 0,
+   "parent": "MongoDB, Inc.",
+   "processing": 1,
+   "providers": 2
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Chroma",
+    "Upstash"
+   ],
+   "org": "org:posthog-inc",
+   "ownership": 0,
+   "parent": "PostHog Inc.",
+   "processing": 2,
+   "providers": 2
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:accenture-international-limited",
+   "ownership": 0,
+   "parent": "Accenture International Limited",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Stripe"
+   ],
+   "org": "org:amazon-internet-services-private-limited",
+   "ownership": 0,
+   "parent": "Amazon Internet Services Private Limited",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:cerebras",
+   "ownership": 0,
+   "parent": "Cerebras",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:cinder-technologies-inc",
+   "ownership": 0,
+   "parent": "Cinder Technologies, Inc.",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:cloudflare-ltd",
+   "ownership": 0,
+   "parent": "Cloudflare, Ltd.",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:coreweave-inc",
+   "ownership": 0,
+   "parent": "CoreWeave, Inc.",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Stripe"
+   ],
+   "org": "org:databricks-inc",
+   "ownership": 0,
+   "parent": "Databricks, Inc.",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Resend"
+   ],
+   "org": "org:datadog-inc",
+   "ownership": 0,
+   "parent": "Datadog, Inc.",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "New Relic"
+   ],
+   "org": "org:fastly-inc",
+   "ownership": 0,
+   "parent": "Fastly",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:fivetran-inc",
+   "ownership": 0,
+   "parent": "Fivetran, Inc.",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Supabase"
+   ],
+   "org": "org:fly-io-inc",
+   "ownership": 0,
+   "parent": "Fly.io, Inc.",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:merge-api-inc",
+   "ownership": 0,
+   "parent": "Merge API, Inc.",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Cohere"
+   ],
+   "org": "org:new-relic-inc",
+   "ownership": 0,
+   "parent": "New Relic, Inc.",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 1,
+   "infrastructure": 1,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:oracle-corp",
+   "ownership": 0,
+   "parent": "Oracle Corporation",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Resend"
+   ],
+   "org": "org:planetscale-inc",
+   "ownership": 0,
+   "parent": "PlanetScale, Inc.",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:pylon-labs",
+   "ownership": 0,
+   "parent": "Pylon Labs",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:salesforce",
+   "ownership": 0,
+   "parent": "Salesforce",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Cohere"
+   ],
+   "org": "org:sentry",
+   "ownership": 0,
+   "parent": "Sentry",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:taskus-llc",
+   "ownership": 0,
+   "parent": "TaskUs, LLC",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Supabase"
+   ],
+   "org": "org:upstash-inc",
+   "ownership": 0,
+   "parent": "Upstash, Inc.",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "OpenAI"
+   ],
+   "org": "org:workos-inc",
+   "ownership": 0,
+   "parent": "WorkOS, Inc.",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Upstash"
+   ],
+   "org": "org:clerk",
+   "ownership": 0,
+   "parent": "clerk",
+   "processing": 1,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 1,
+   "names": [
+    "Hugging Face"
+   ],
+   "org": "org:ovhcloud",
+   "ownership": 0,
+   "parent": "ovhcloud",
+   "processing": 0,
+   "providers": 1
+  },
+  {
+   "customer_chosen": 0,
+   "infrastructure": 0,
+   "names": [
+    "Adyen"
+   ],
+   "org": "org:t-rowe-price-group-inc",
+   "ownership": 1,
+   "parent": "t-rowe-price-group-inc",
+   "processing": 0,
+   "providers": 1
+  }
+ ],
+ "diversification": {
+  "cloud": {
+   "documented": 1,
+   "pairs": 0,
+   "pairs_sharing_a_parent": 0,
+   "providers": 4,
+   "shared": {},
+   "undocumented": [
+    "Amazon Web Services",
+    "Cloudflare",
+    "CoreWeave"
+   ]
+  },
+  "comms": {
+   "documented": 1,
+   "pairs": 0,
+   "pairs_sharing_a_parent": 0,
+   "providers": 2,
+   "shared": {},
+   "undocumented": [
+    "Twilio"
+   ]
+  },
+  "data": {
+   "documented": 2,
+   "pairs": 1,
+   "pairs_sharing_a_parent": 1,
+   "providers": 6,
+   "shared": {
+    "Alphabet Inc.": [
+     "Supabase",
+     "Upstash"
+    ],
+    "Amazon.com, Inc.": [
+     "Supabase",
+     "Upstash"
+    ],
+    "Cloudflare, Inc.": [
+     "Supabase",
+     "Upstash"
+    ],
+    "Vercel, Inc.": [
+     "Supabase",
+     "Upstash"
+    ]
+   },
+   "undocumented": [
+    "Databricks",
+    "MongoDB Atlas",
+    "Neon",
+    "Snowflake"
+   ]
+  },
+  "identity": {
+   "documented": 1,
+   "pairs": 0,
+   "pairs_sharing_a_parent": 0,
+   "providers": 2,
+   "shared": {},
+   "undocumented": [
+    "Clerk"
+   ]
+  },
+  "model": {
+   "documented": 5,
+   "pairs": 10,
+   "pairs_sharing_a_parent": 9,
+   "providers": 10,
+   "shared": {
+    "Alphabet Inc.": [
+     "Anthropic",
+     "Cohere",
+     "Hugging Face",
+     "OpenAI"
+    ],
+    "Amazon.com, Inc.": [
+     "Anthropic",
+     "Hugging Face",
+     "OpenAI",
+     "xAI"
+    ],
+    "Microsoft Corporation": [
+     "Anthropic",
+     "OpenAI"
+    ]
+   },
+   "undocumented": [
+    "DeepSeek",
+    "Groq",
+    "Meta (Llama)",
+    "Mistral AI",
+    "Moonshot AI"
+   ]
+  },
+  "observability": {
+   "documented": 4,
+   "pairs": 6,
+   "pairs_sharing_a_parent": 6,
+   "providers": 6,
+   "shared": {
+    "Alphabet Inc.": [
+     "Datadog",
+     "New Relic",
+     "Sentry"
+    ],
+    "Amazon.com, Inc.": [
+     "Datadog",
+     "New Relic",
+     "PostHog",
+     "Sentry"
+    ],
+    "Cloudflare, Inc.": [
+     "New Relic",
+     "Sentry"
+    ],
+    "Microsoft Corporation": [
+     "Datadog",
+     "New Relic"
+    ]
+   },
+   "undocumented": [
+    "Grafana Labs",
+    "Segment"
+   ]
+  },
+  "payments": {
+   "documented": 2,
+   "pairs": 1,
+   "pairs_sharing_a_parent": 1,
+   "providers": 5,
+   "shared": {
+    "Amazon.com, Inc.": [
+     "Plaid",
+     "Stripe"
+    ]
+   },
+   "undocumented": [
+    "Adyen",
+    "Block (Square)",
+    "PayPal"
+   ]
+  },
+  "vector": {
+   "documented": 3,
+   "pairs": 3,
+   "pairs_sharing_a_parent": 3,
+   "providers": 5,
+   "shared": {
+    "Alphabet Inc.": [
+     "Chroma",
+     "Pinecone",
+     "Zilliz"
+    ],
+    "Amazon.com, Inc.": [
+     "Chroma",
+     "Pinecone",
+     "Zilliz"
+    ],
+    "Microsoft Corporation": [
+     "Pinecone",
+     "Zilliz"
+    ]
+   },
+   "undocumented": [
+    "Qdrant",
+    "Weaviate"
+   ]
+  }
+ },
+ "jurisdictions": {
+  "outside_us": {
+   "Australia": [
+    "Datadog",
+    "Okta (Auth0)",
+    "OpenAI"
+   ],
+   "Belgium": [
+    "Okta (Auth0)"
+   ],
+   "Brazil": [
+    "OpenAI"
+   ],
+   "Canada": [
+    "Okta (Auth0)",
+    "OpenAI",
+    "Zilliz"
+   ],
+   "China": [
+    "DeepSeek"
+   ],
+   "Finland": [
+    "OpenAI"
+   ],
+   "France": [
+    "Hugging Face",
+    "Mistral AI",
+    "OpenAI"
+   ],
+   "Germany": [
+    "Chroma",
+    "Datadog",
+    "Okta (Auth0)",
+    "OpenAI",
+    "PostHog",
+    "Qdrant"
+   ],
+   "India": [
+    "Okta (Auth0)",
+    "OpenAI",
+    "Stripe",
+    "Zilliz"
+   ],
+   "Indonesia": [
+    "OpenAI"
+   ],
+   "Ireland": [
+    "Okta (Auth0)",
+    "OpenAI"
+   ],
+   "Italy": [
+    "Datadog",
+    "OpenAI"
+   ],
+   "Japan": [
+    "Datadog",
+    "Okta (Auth0)",
+    "OpenAI",
+    "Zilliz"
+   ],
+   "Norway": [
+    "OpenAI"
+   ],
+   "Singapore": [
+    "OpenAI",
+    "Zilliz"
+   ],
+   "South Africa": [
+    "OpenAI"
+   ],
+   "South Korea": [
+    "OpenAI"
+   ],
+   "Sweden": [
+    "OpenAI"
+   ],
+   "Switzerland": [
+    "OpenAI"
+   ],
+   "the EU": [
+    "Sentry"
+   ],
+   "the Netherlands": [
+    "Adyen",
+    "Okta (Auth0)",
+    "OpenAI"
+   ],
+   "the Philippines": [
+    "OpenAI"
+   ],
+   "the UAE": [
+    "OpenAI"
+   ],
+   "the United Kingdom": [
+    "Datadog",
+    "OpenAI"
+   ]
+  },
+  "touching_us": 32
+ },
+ "providers": 40,
+ "rows": [
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [
+    "AE",
+    "AU",
+    "BR",
+    "CA",
+    "CH",
+    "DE",
+    "FI",
+    "FR",
+    "GB",
+    "ID",
+    "IE",
+    "IN",
+    "IT",
+    "JP",
+    "KR",
+    "NL",
+    "NO",
+    "PH",
+    "SE",
+    "SG",
+    "US",
+    "ZA"
+   ],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:cerebras",
+    "org:coreweave-inc",
+    "org:microsoft-corp",
+    "org:oracle-corp"
+   ],
+   "jurisdictions": [
+    "AE",
+    "AU",
+    "BR",
+    "CA",
+    "CH",
+    "DE",
+    "FI",
+    "FR",
+    "GB",
+    "ID",
+    "IE",
+    "IN",
+    "IT",
+    "JP",
+    "KR",
+    "NL",
+    "NO",
+    "PH",
+    "SE",
+    "SG",
+    "US",
+    "ZA"
+   ],
+   "name": "OpenAI",
+   "org": "org:openai-group-pbc",
+   "owners": [
+    "org:microsoft-corp",
+    "org:openai-foundation"
+   ],
+   "processors": [
+    "org:accenture-international-limited",
+    "org:cinder-technologies-inc",
+    "org:cloudflare-ltd",
+    "org:fivetran-inc",
+    "org:merge-api-inc",
+    "org:pylon-labs",
+    "org:salesforce",
+    "org:snowflake-inc",
+    "org:taskus-llc",
+    "org:workos-inc"
+   ]
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Anthropic",
+   "org": "org:anthropic",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "FR"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "FR"
+   ],
+   "name": "Mistral AI",
+   "org": "org:mistral-ai",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:vercel-inc"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Cohere",
+   "org": "org:cohere-inc",
+   "owners": [],
+   "processors": [
+    "org:new-relic-inc",
+    "org:sentry",
+    "org:twilio-inc"
+   ]
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Meta (Llama)",
+   "org": "org:meta-platforms-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:amazon.com-inc"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "xAI",
+   "org": "org:x-ai",
+   "owners": [],
+   "processors": [
+    "org:cloudflare-inc"
+   ]
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [
+    "CN"
+   ],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [
+    "CN"
+   ],
+   "name": "DeepSeek",
+   "org": "org:deepseek",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [],
+   "name": "Moonshot AI",
+   "org": "org:moonshot-ai",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [],
+   "name": "Groq",
+   "org": "org:groq-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "model",
+   "customer_chosen": [],
+   "data_locations": [
+    "FR",
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:ovhcloud"
+   ],
+   "jurisdictions": [
+    "FR",
+    "US"
+   ],
+   "name": "Hugging Face",
+   "org": "org:hugging-face-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "cloud",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Amazon Web Services",
+   "org": "org:amazon-web-services-inc",
+   "owners": [
+    "org:amazon.com-inc"
+   ],
+   "processors": []
+  },
+  {
+   "category": "cloud",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "CoreWeave",
+   "org": "org:coreweave-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "cloud",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Cloudflare",
+   "org": "org:cloudflare-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "cloud",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Vercel",
+   "org": "org:vercel-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "vector",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Pinecone",
+   "org": "org:pinecone-systems-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "vector",
+   "customer_chosen": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Weaviate",
+   "org": "org:weaviate-bv",
+   "owners": [],
+   "processors": [
+    "org:mongodb-inc",
+    "org:stripe",
+    "org:twilio-inc"
+   ]
+  },
+  {
+   "category": "vector",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "DE"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "DE"
+   ],
+   "name": "Qdrant",
+   "org": "org:qdrant-solutions",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "vector",
+   "customer_chosen": [],
+   "data_locations": [
+    "CA",
+    "IN",
+    "JP",
+    "SG",
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "jurisdictions": [
+    "CA",
+    "IN",
+    "JP",
+    "SG",
+    "US"
+   ],
+   "name": "Zilliz",
+   "org": "org:zilliz",
+   "owners": [],
+   "processors": [
+    "org:auth0-llc",
+    "org:snowflake-inc",
+    "org:stripe"
+   ]
+  },
+  {
+   "category": "vector",
+   "customer_chosen": [],
+   "data_locations": [
+    "DE",
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:vercel-inc"
+   ],
+   "jurisdictions": [
+    "DE",
+    "US"
+   ],
+   "name": "Chroma",
+   "org": "org:chroma",
+   "owners": [],
+   "processors": [
+    "org:posthog-inc",
+    "org:stripe"
+   ]
+  },
+  {
+   "category": "payments",
+   "customer_chosen": [],
+   "data_locations": [
+    "IN",
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon-internet-services-private-limited",
+    "org:amazon.com-inc",
+    "org:databricks-inc",
+    "org:microsoft-corp",
+    "org:snowflake-inc"
+   ],
+   "jurisdictions": [
+    "IN",
+    "US"
+   ],
+   "name": "Stripe",
+   "org": "org:stripe",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "payments",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "PayPal",
+   "org": "org:paypal-holdings-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "payments",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "NL"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "NL"
+   ],
+   "name": "Adyen",
+   "org": "org:adyen-nv",
+   "owners": [
+    "org:t-rowe-price-group-inc"
+   ],
+   "processors": []
+  },
+  {
+   "category": "payments",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Block (Square)",
+   "org": "org:block-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "payments",
+   "customer_chosen": [],
+   "data_locations": [
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:amazon.com-inc"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Plaid",
+   "org": "org:plaid-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "identity",
+   "customer_chosen": [],
+   "data_locations": [
+    "AU",
+    "BE",
+    "CA",
+    "DE",
+    "IE",
+    "IN",
+    "JP",
+    "NL",
+    "US"
+   ],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:mongodb-inc"
+   ],
+   "jurisdictions": [
+    "AU",
+    "BE",
+    "CA",
+    "DE",
+    "IE",
+    "IN",
+    "JP",
+    "NL",
+    "US"
+   ],
+   "name": "Okta (Auth0)",
+   "org": "org:okta-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "identity",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [],
+   "name": "Clerk",
+   "org": "org:clerk",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "observability",
+   "customer_chosen": [],
+   "data_locations": [
+    "AU",
+    "DE",
+    "GB",
+    "IT",
+    "JP",
+    "US"
+   ],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "jurisdictions": [
+    "AU",
+    "DE",
+    "GB",
+    "IT",
+    "JP",
+    "US"
+   ],
+   "name": "Datadog",
+   "org": "org:datadog-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "observability",
+   "customer_chosen": [],
+   "data_locations": [
+    "EU",
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:cloudflare-inc"
+   ],
+   "jurisdictions": [
+    "EU",
+    "US"
+   ],
+   "name": "Sentry",
+   "org": "org:sentry",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "observability",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:cloudflare-inc",
+    "org:fastly-inc",
+    "org:microsoft-corp"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "New Relic",
+   "org": "org:new-relic-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "observability",
+   "customer_chosen": [],
+   "data_locations": [
+    "DE",
+    "US"
+   ],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [
+    "org:amazon.com-inc"
+   ],
+   "jurisdictions": [
+    "DE",
+    "US"
+   ],
+   "name": "PostHog",
+   "org": "org:posthog-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "observability",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Segment",
+   "org": "org:segment-io-inc",
+   "owners": [
+    "org:twilio-inc"
+   ],
+   "processors": []
+  },
+  {
+   "category": "observability",
+   "customer_chosen": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ],
+   "data_locations": [
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Grafana Labs",
+   "org": "org:grafana-labs",
+   "owners": [],
+   "processors": [
+    "org:anthropic",
+    "org:microsoft-corp",
+    "org:openai-foundation",
+    "org:twilio-inc"
+   ]
+  },
+  {
+   "category": "data",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:cloudflare-inc",
+    "org:fly-io-inc",
+    "org:upstash-inc",
+    "org:vercel-inc"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Supabase",
+   "org": "org:supabase-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "data",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Snowflake",
+   "org": "org:snowflake-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "data",
+   "customer_chosen": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp",
+    "org:oracle-corp"
+   ],
+   "data_locations": [
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Databricks",
+   "org": "org:databricks-inc",
+   "owners": [],
+   "processors": [
+    "org:anthropic",
+    "org:microsoft-corp",
+    "org:openai-foundation",
+    "org:twilio-inc"
+   ]
+  },
+  {
+   "category": "data",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "MongoDB Atlas",
+   "org": "org:mongodb-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "data",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [],
+   "jurisdictions": [],
+   "name": "Neon",
+   "org": "org:neon",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "data",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [],
+   "infrastructure": [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:cloudflare-inc",
+    "org:vercel-inc"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Upstash",
+   "org": "org:upstash-inc",
+   "owners": [],
+   "processors": [
+    "org:anthropic",
+    "org:auth0-llc",
+    "org:clerk",
+    "org:microsoft-corp",
+    "org:openai-foundation",
+    "org:posthog-inc",
+    "org:stripe"
+   ]
+  },
+  {
+   "category": "comms",
+   "customer_chosen": [],
+   "data_locations": [],
+   "domiciles": [
+    "US"
+   ],
+   "infrastructure": [],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Twilio",
+   "org": "org:twilio-inc",
+   "owners": [],
+   "processors": []
+  },
+  {
+   "category": "comms",
+   "customer_chosen": [],
+   "data_locations": [
+    "US"
+   ],
+   "domiciles": [],
+   "infrastructure": [
+    "org:amazon.com-inc",
+    "org:cloudflare-inc",
+    "org:datadog-inc",
+    "org:planetscale-inc",
+    "org:vercel-inc"
+   ],
+   "jurisdictions": [
+    "US"
+   ],
+   "name": "Resend",
+   "org": "org:resend",
+   "owners": [],
+   "processors": []
+  }
+ ],
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "with_any_infrastructure": 19,
+ "with_any_jurisdiction": 36,
+ "with_any_ownership_chain": 4
+}

@@ -1,0 +1,82 @@
+First 50 providers, snapshot 2026-12-01-e3400dd1a249, as of 2026-12-01
+
+Of 40 providers that are companies in their own right: 19 have documented infrastructure, 4 have a documented owner above them, 36 have any documented jurisdiction.
+
+1. False diversification: shared infrastructure parents within one role
+
+cloud: 1 of 4 providers document infrastructure; 0 of 0 pairs of them share an ultimate parent.
+  no parent shared by two or more documented providers
+  not documented: Amazon Web Services, Cloudflare and CoreWeave
+comms: 1 of 2 providers document infrastructure; 0 of 0 pairs of them share an ultimate parent.
+  no parent shared by two or more documented providers
+  not documented: Twilio
+data: 2 of 6 providers document infrastructure; 1 of 1 pairs of them share an ultimate parent.
+  Alphabet Inc.: 2 of 2 documented (Supabase and Upstash)
+  Amazon.com, Inc.: 2 of 2 documented (Supabase and Upstash)
+  Cloudflare, Inc.: 2 of 2 documented (Supabase and Upstash)
+  Vercel, Inc.: 2 of 2 documented (Supabase and Upstash)
+  not documented: Databricks, MongoDB Atlas, Neon and Snowflake
+identity: 1 of 2 providers document infrastructure; 0 of 0 pairs of them share an ultimate parent.
+  no parent shared by two or more documented providers
+  not documented: Clerk
+model: 5 of 10 providers document infrastructure; 9 of 10 pairs of them share an ultimate parent.
+  Alphabet Inc.: 4 of 5 documented (Anthropic, Cohere, Hugging Face and OpenAI)
+  Amazon.com, Inc.: 4 of 5 documented (Anthropic, Hugging Face, OpenAI and xAI)
+  Microsoft Corporation: 2 of 5 documented (Anthropic and OpenAI)
+  not documented: DeepSeek, Groq, Meta (Llama), Mistral AI and Moonshot AI
+observability: 4 of 6 providers document infrastructure; 6 of 6 pairs of them share an ultimate parent.
+  Amazon.com, Inc.: 4 of 4 documented (Datadog, New Relic, PostHog and Sentry)
+  Alphabet Inc.: 3 of 4 documented (Datadog, New Relic and Sentry)
+  Cloudflare, Inc.: 2 of 4 documented (New Relic and Sentry)
+  Microsoft Corporation: 2 of 4 documented (Datadog and New Relic)
+  not documented: Grafana Labs and Segment
+payments: 2 of 5 providers document infrastructure; 1 of 1 pairs of them share an ultimate parent.
+  Amazon.com, Inc.: 2 of 2 documented (Plaid and Stripe)
+  not documented: Adyen, Block (Square) and PayPal
+vector: 3 of 5 providers document infrastructure; 3 of 3 pairs of them share an ultimate parent.
+  Alphabet Inc.: 3 of 3 documented (Chroma, Pinecone and Zilliz)
+  Amazon.com, Inc.: 3 of 3 documented (Chroma, Pinecone and Zilliz)
+  Microsoft Corporation: 2 of 3 documented (Pinecone and Zilliz)
+  not documented: Qdrant and Weaviate
+
+2. Hidden concentration: ultimate parents behind the most providers
+
+Amazon.com, Inc.: 19 providers (infrastructure 18, ownership 1, processing 0, plus 3 where the customer chooses the cloud)
+Alphabet Inc.: 15 providers (infrastructure 15, ownership 0, processing 0, plus 3 where the customer chooses the cloud)
+Microsoft Corporation: 11 providers (infrastructure 8, ownership 1, processing 3, plus 1 where the customer chooses the cloud)
+Cloudflare, Inc.: 6 providers (infrastructure 5, ownership 0, processing 1)
+Twilio Inc.: 5 providers (infrastructure 0, ownership 1, processing 4)
+Vercel, Inc.: 5 providers (infrastructure 5, ownership 0, processing 0)
+Stripe: 4 providers (infrastructure 0, ownership 0, processing 4)
+the OpenAI Foundation: 4 providers (infrastructure 0, ownership 1, processing 3)
+
+3. Geopolitical exposure: jurisdictions touched by documented ownership, infrastructure, processing and data location
+
+United States: 32 of 40 providers.
+Germany: 6 (Chroma, Datadog, Okta (Auth0), OpenAI, PostHog and Qdrant)
+India: 4 (Okta (Auth0), OpenAI, Stripe and Zilliz)
+Japan: 4 (Datadog, Okta (Auth0), OpenAI and Zilliz)
+Australia: 3 (Datadog, Okta (Auth0) and OpenAI)
+Canada: 3 (Okta (Auth0), OpenAI and Zilliz)
+France: 3 (Hugging Face, Mistral AI and OpenAI)
+the Netherlands: 3 (Adyen, Okta (Auth0) and OpenAI)
+the United Kingdom: 2 (Datadog and OpenAI)
+Ireland: 2 (Okta (Auth0) and OpenAI)
+Italy: 2 (Datadog and OpenAI)
+Singapore: 2 (OpenAI and Zilliz)
+the UAE: 1 (OpenAI)
+Belgium: 1 (Okta (Auth0))
+Brazil: 1 (OpenAI)
+Switzerland: 1 (OpenAI)
+China: 1 (DeepSeek)
+the EU: 1 (Sentry)
+Finland: 1 (OpenAI)
+Indonesia: 1 (OpenAI)
+South Korea: 1 (OpenAI)
+Norway: 1 (OpenAI)
+the Philippines: 1 (OpenAI)
+Sweden: 1 (OpenAI)
+South Africa: 1 (OpenAI)
+
+A provider with nothing documented is not counted as independent or as outside any jurisdiction. It is not counted.
+AndMaverick Living Atlas, snapshot 2026-12-01-e3400dd1a249.
