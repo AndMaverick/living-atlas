@@ -1,0 +1,20 @@
+{
+ "category": "vector",
+ "org": "org:zilliz",
+ "provider": "Zilliz",
+ "relationships": {
+  "governance": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "jurisdiction": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "ownership": {
+   "reason": "not yet documented",
+   "state": "gap"
+  }
+ },
+ "researched": "2026-12-01"
+}

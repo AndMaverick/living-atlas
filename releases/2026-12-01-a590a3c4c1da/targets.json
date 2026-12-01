@@ -1,0 +1,265 @@
+{
+ "targets": [
+  {
+   "category": "model",
+   "name": "OpenAI",
+   "org": "org:openai-group-pbc"
+  },
+  {
+   "category": "model",
+   "name": "Anthropic",
+   "org": "org:anthropic"
+  },
+  {
+   "category": "model",
+   "name": "Google AI (Gemini)",
+   "org": "org:google-llc",
+   "product_of_org": true
+  },
+  {
+   "category": "model",
+   "name": "Mistral AI",
+   "org": "org:mistral-ai"
+  },
+  {
+   "category": "model",
+   "name": "Cohere",
+   "org": "org:cohere-inc"
+  },
+  {
+   "category": "model",
+   "name": "Meta (Llama)",
+   "org": "org:meta-platforms-inc"
+  },
+  {
+   "category": "model",
+   "name": "xAI",
+   "org": "org:x-ai"
+  },
+  {
+   "category": "model",
+   "name": "DeepSeek",
+   "org": "org:deepseek"
+  },
+  {
+   "category": "model",
+   "name": "Moonshot AI",
+   "org": "org:moonshot-ai"
+  },
+  {
+   "category": "model",
+   "name": "Alibaba Qwen",
+   "org": "org:alibaba-group",
+   "product_of_org": true
+  },
+  {
+   "category": "model",
+   "name": "Groq",
+   "org": "org:groq-inc"
+  },
+  {
+   "category": "model",
+   "name": "Hugging Face",
+   "org": "org:hugging-face-inc"
+  },
+  {
+   "category": "cloud",
+   "name": "Amazon Web Services",
+   "org": "org:amazon-web-services-inc"
+  },
+  {
+   "category": "cloud",
+   "name": "Microsoft Azure",
+   "org": "org:microsoft-corp",
+   "product_of_org": true
+  },
+  {
+   "category": "cloud",
+   "name": "Google Cloud",
+   "org": "org:google-llc",
+   "product_of_org": true
+  },
+  {
+   "category": "cloud",
+   "name": "Oracle Cloud",
+   "org": "org:oracle-corp",
+   "product_of_org": true
+  },
+  {
+   "category": "cloud",
+   "name": "CoreWeave",
+   "org": "org:coreweave-inc"
+  },
+  {
+   "category": "cloud",
+   "name": "Cloudflare",
+   "org": "org:cloudflare-inc"
+  },
+  {
+   "category": "cloud",
+   "name": "Alibaba Cloud",
+   "org": "org:alibaba-group",
+   "product_of_org": true
+  },
+  {
+   "category": "cloud",
+   "name": "Vercel",
+   "org": "org:vercel-inc"
+  },
+  {
+   "category": "vector",
+   "name": "Pinecone",
+   "org": "org:pinecone-systems-inc"
+  },
+  {
+   "category": "vector",
+   "name": "Weaviate",
+   "org": "org:weaviate-bv"
+  },
+  {
+   "category": "vector",
+   "name": "Qdrant",
+   "org": "org:qdrant-solutions"
+  },
+  {
+   "category": "vector",
+   "name": "Zilliz",
+   "org": "org:zilliz"
+  },
+  {
+   "category": "vector",
+   "name": "Chroma",
+   "org": "org:chroma"
+  },
+  {
+   "category": "payments",
+   "name": "Stripe",
+   "org": "org:stripe"
+  },
+  {
+   "category": "payments",
+   "name": "PayPal",
+   "org": "org:paypal-holdings-inc"
+  },
+  {
+   "category": "payments",
+   "name": "Adyen",
+   "org": "org:adyen-nv"
+  },
+  {
+   "category": "payments",
+   "name": "Block (Square)",
+   "org": "org:block-inc"
+  },
+  {
+   "category": "payments",
+   "name": "Plaid",
+   "org": "org:plaid-inc"
+  },
+  {
+   "category": "identity",
+   "name": "Okta (Auth0)",
+   "org": "org:okta-inc"
+  },
+  {
+   "category": "identity",
+   "name": "Microsoft Entra",
+   "org": "org:microsoft-corp",
+   "product_of_org": true
+  },
+  {
+   "category": "identity",
+   "name": "Clerk",
+   "org": "org:clerk"
+  },
+  {
+   "category": "identity",
+   "name": "Firebase",
+   "org": "org:google-llc",
+   "product_of_org": true
+  },
+  {
+   "category": "observability",
+   "name": "Datadog",
+   "org": "org:datadog-inc"
+  },
+  {
+   "category": "observability",
+   "name": "Sentry",
+   "org": "org:sentry"
+  },
+  {
+   "category": "observability",
+   "name": "New Relic",
+   "org": "org:new-relic-inc"
+  },
+  {
+   "category": "observability",
+   "name": "PostHog",
+   "org": "org:posthog-inc"
+  },
+  {
+   "category": "observability",
+   "name": "Segment",
+   "org": "org:segment-io-inc"
+  },
+  {
+   "category": "observability",
+   "name": "Grafana Labs",
+   "org": "org:grafana-labs"
+  },
+  {
+   "category": "data",
+   "name": "Supabase",
+   "org": "org:supabase-inc"
+  },
+  {
+   "category": "data",
+   "name": "Snowflake",
+   "org": "org:snowflake-inc"
+  },
+  {
+   "category": "data",
+   "name": "Databricks",
+   "org": "org:databricks-inc"
+  },
+  {
+   "category": "data",
+   "name": "MongoDB Atlas",
+   "org": "org:mongodb-inc"
+  },
+  {
+   "category": "data",
+   "name": "Neon",
+   "org": "org:neon"
+  },
+  {
+   "category": "data",
+   "name": "Upstash",
+   "org": "org:upstash-inc"
+  },
+  {
+   "category": "comms",
+   "name": "Twilio",
+   "org": "org:twilio-inc"
+  },
+  {
+   "category": "comms",
+   "name": "SendGrid",
+   "org": "org:twilio-inc",
+   "product_of_org": true
+  },
+  {
+   "category": "comms",
+   "name": "Resend",
+   "org": "org:resend"
+  },
+  {
+   "category": "comms",
+   "name": "Slack",
+   "org": "org:salesforce-inc",
+   "product_of_org": true
+  }
+ ],
+ "version": "0.1"
+}

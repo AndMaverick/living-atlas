@@ -1,0 +1,12 @@
+{
+ "category": "model",
+ "org": "org:openai-group-pbc",
+ "provider": "OpenAI",
+ "relationships": {
+  "jurisdiction": {
+   "reason": "not yet documented",
+   "state": "gap"
+  }
+ },
+ "researched": "2026-12-01"
+}
