@@ -59,6 +59,10 @@ IGNORED_DOMAINS = (
 )
 IGNORED_SUFFIXES = (".internal", ".local", ".svc", ".cluster.local", ".lan", ".test", ".invalid", ".localhost", ".example")
 IGNORED_PREFIXES = ("docs.", "schemas.", "schema.")
+# Two letter country domains put the company one label further left (example.co.uk, example.com.au).
+SECOND_LEVEL = {"co", "com", "org", "net", "gov", "ac", "edu"}
+# Endings that name a file or a property, not a place on the internet: process.env, config.json.
+CODE_TLDS = {"env", "json", "yml", "yaml", "toml", "lock", "cfg", "ini", "conf", "log", "sql", "html", "css", "tsx", "jsx", "xml", "txt"}
 
 # SDK clients. The names say which vendor a client talks to, not where.
 CLIENTS = {
@@ -147,6 +151,8 @@ def classify_host(host: str) -> Optional[tuple]:
     h = host.lower().rstrip(".")
     if "." not in h or h.endswith(IGNORED_SUFFIXES) or h.startswith(IGNORED_PREFIXES):
         return None
+    if h.rsplit(".", 1)[1] in CODE_TLDS or h.rsplit(".", 1)[0] in SECOND_LEVEL:
+        return None
     if any(h == d or h.endswith("." + d) for d in IGNORED_DOMAINS):
         return None
     if h in MODEL_HOSTS:
@@ -159,6 +165,8 @@ def classify_host(host: str) -> Optional[tuple]:
         if h == suffix or h.endswith("." + suffix):
             return "external", vendor
     parts = h.split(".")
+    if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in SECOND_LEVEL:
+        return "external", ".".join(parts[-3:])
     return "external", ".".join(parts[-2:])
 
 

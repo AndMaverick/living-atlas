@@ -9,7 +9,7 @@ import sys
 import os
 import time
 
-from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_jurisdictions, vendors_in
+from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, unknown_text, vendors_in
 from .extract import scan
 from .findings import analyze
 from .render import _behind, render_html
@@ -50,7 +50,7 @@ def _map(args) -> int:
     behind = ""
     try:
         atlas = load_atlas()
-        exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report))
+        exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report), placed_by_vendor(report))
         behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of)
     except (OSError, ValueError):
         behind = ""
@@ -92,7 +92,7 @@ def _exposure(args) -> int:
                 print(f"  Jurisdictions tied to it: {', '.join(jur_label(j) for j in ja) or 'none recorded'} -> {', '.join(jur_label(j) for j in jb) or 'none recorded'}.")
         print(f"  The repository did not change. AndMaverick Living Atlas, snapshot {snap.id}.")
         return 0
-    exp = build_exposure(names, atlas, args.as_of, placed)
+    exp = build_exposure(names, atlas, args.as_of, placed, placed_by_vendor(report))
     if args.json:
         print(json.dumps({
             "as_of": exp.as_of, "snapshot": snap.id, "placed": list(exp.placed), "unknown": list(exp.unknown),
@@ -107,7 +107,7 @@ def _exposure(args) -> int:
     for l in lines or ["Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction."]:
         print(f"  {l}")
     if exp.unknown:
-        print(f"  Not yet in the Atlas: {', '.join(exp.unknown)}.")
+        print(f"  Not yet in the Atlas: {unknown_text(exp.unknown)}.")
     print("  This records ownership, domicile and hosting. It does not say what any law requires.")
     print(f"  AndMaverick Living Atlas, snapshot {snap.id}.")
     return 0

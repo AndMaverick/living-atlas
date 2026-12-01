@@ -8,6 +8,7 @@ import html
 import math
 
 from .catalog import catalog
+from .exposure import unknown_text
 from .findings import Report
 from .worldmap import arc_paths, mask, project
 
@@ -247,7 +248,7 @@ def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: 
     rows += "".join(f'<p class="lin">{_e(l)}</p>' for l in lineage)
     if not rows:
         rows = "<p>Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction.</p>"
-    miss = f" Not yet in the Atlas: {', '.join(unknown)}." if unknown else ""
+    miss = f" Not yet in the Atlas: {unknown_text(unknown)}." if unknown else ""
     return (f"<h2>Who stands behind these providers</h2><div class=\"behind\">{rows}"
             f'<p class="note">As of {_e(as_of)}.{_e(miss)} This records ownership, domicile and hosting. It does not say what any law requires. '
             f"AndMaverick Living Atlas, snapshot {_e(snapshot)}.</p></div>")

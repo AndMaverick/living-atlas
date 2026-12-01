@@ -100,6 +100,7 @@ class Exposure:
     reach: tuple               # jurisdictions that vendors are tied to
     outside: tuple             # jurisdictions tied to vendors where the repo places nothing
     placed: tuple
+    own: tuple = ()            # the repo places this vendor's resources in one jurisdiction; its operator is domiciled in another
     lineage: tuple = ()        # plain sentences: who owns whom, since when, how sure
     crossings: tuple = ()      # a host stores data where the repo places it, and sits under a parent domiciled elsewhere
 
@@ -146,8 +147,23 @@ def _lineage(atlas: Atlas, node: Node, lines: list) -> None:
 
 
 def vendors_in(evidence: Iterable) -> list:
-    names = {e.get("vendor") for e in evidence if e.kind in ("endpoint", "client", "dependency") and e.get("vendor")}
+    # A vendor that is only declared in a manifest, with no call or address anywhere, is not a live dependency.
+    names = {e.get("vendor") for e in evidence if e.kind in ("endpoint", "client") and e.get("vendor")}
     return sorted(names)
+
+
+def placed_by_vendor(report) -> dict:
+    """Where the repository itself puts each vendor's resources, when it says so."""
+    out: dict = {}
+    for p in report.places:
+        if p.kind == "vendor" and p.jur and p.stated:
+            out.setdefault(p.id.split(":", 1)[1], set()).add(p.jur)
+        elif p.kind == "region" and p.jur and p.id.startswith("region:aws:"):
+            out.setdefault("AWS", set()).add(p.jur)
+    h = report.home
+    if h and not report.home_is_default and h.jur and h.evidence and h.evidence[0].get("provider") == "aws":
+        out.setdefault("AWS", set()).add(h.jur)
+    return {k: tuple(sorted(v)) for k, v in out.items()}
 
 
 def placed_jurisdictions(report) -> tuple:
@@ -158,9 +174,10 @@ def placed_jurisdictions(report) -> tuple:
     return tuple(sorted(out))
 
 
-def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, placed: Iterable = ()) -> Exposure:
+def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, placed: Iterable = (), placed_by: Optional[dict] = None) -> Exposure:
     as_of = as_of or date.today().isoformat()
     placed = tuple(sorted(set(placed)))
+    placed_by = placed_by or {}
     vendors, unknown, lineage = [], [], []
     for name in sorted(set(vendor_names)):
         org = VENDOR_ORG.get(name)
@@ -234,7 +251,15 @@ def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, pla
             elsewhere = [d for d in doms if not any(_same(d[1], p) for p in placed)]
             if elsewhere:
                 crossings.append((v.name, h.org, tuple(here), tuple(elsewhere), h.claim))
-    return Exposure(as_of, tuple(vendors), tuple(unknown), tuple(groups), reach, outside, placed, tuple(lineage), tuple(crossings))
+    own = []
+    for v in vendors:
+        here = placed_by.get(v.name, ())
+        if not here:
+            continue
+        elsewhere = [d for d in v.domiciles if not any(_same(d[1], j) for j in here)]
+        if elsewhere:
+            own.append((v.name, tuple(here), tuple(elsewhere)))
+    return Exposure(as_of, tuple(vendors), tuple(unknown), tuple(groups), reach, outside, placed, tuple(own), tuple(lineage), tuple(crossings))
 
 
 def history(vendor_names: Iterable, atlas: Atlas, t1: str, t2: str, placed: Iterable = ()) -> tuple:
@@ -259,10 +284,20 @@ def history(vendor_names: Iterable, atlas: Atlas, t1: str, t2: str, placed: Iter
     return tuple(out)
 
 
+def unknown_text(unknown: tuple, limit: int = 8) -> str:
+    if len(unknown) <= limit:
+        return _list(list(unknown))
+    return f"{', '.join(unknown[:limit])} and {len(unknown) - limit} more"
+
+
 def describe(exp: Exposure) -> list:
     """Plain sentences for the terminal and the page."""
     lines = []
     by_name = {v.name: v for v in exp.vendors}
+    for v_name, here, elsewhere in exp.own:
+        where = _list([jur_label(j) for j in here])
+        owners = sorted({f"{org_label(o)} ({jur_label(j)}{', ' + st if st else ''})" for o, j, st, _ in elsewhere})
+        lines.append(f"This repository places {v_name} in {where}. The operators in its ownership chain are domiciled elsewhere: {_list(owners)}.")
     for v_name, host, here, elsewhere, _ in exp.crossings:
         where = _list([jur_label(j) for j in here])
         owners = sorted({f"{org_label(o)} ({jur_label(j)}{', ' + st if st else ''})" for o, j, st, _ in elsewhere})

@@ -138,3 +138,40 @@ def test_cli_exposure_text_and_json(capsys, tmp_path):
 
 def test_cli_rejects_a_missing_directory(capsys):
     assert main(["exposure", "/no/such/dir"]) == 2
+
+
+def test_country_domains_are_named_by_the_company_not_the_suffix():
+    from living_atlas.extract import classify_host
+    assert classify_host("api.firetext.co.uk") == ("external", "firetext.co.uk")
+    assert classify_host("sandbox.bambora.co.nz") == ("external", "bambora.co.nz")
+    assert classify_host("co.uk") is None and classify_host("com.au") is None
+    assert classify_host("from.env") is None and classify_host("config.json") is None
+    assert classify_host("api.stripe.com")[1] == "Stripe"
+
+
+def test_a_long_vendor_list_is_cut_in_a_headline():
+    from living_atlas.findings import _few
+    assert _few(["a", "b"]) == "a and b"
+    assert _few([str(i) for i in range(10)]) == "0, 1, 2, 3, 4, 5 and 4 more"
+
+
+def test_a_declared_only_vendor_is_not_a_live_dependency():
+    from living_atlas.extract import Evidence
+    from living_atlas.exposure import vendors_in
+    ev = (Evidence("dependency", "r.txt", 1, "sentry-sdk", (("vendor", "Sentry"),)),
+          Evidence("endpoint", "a.py", 2, "x", (("vendor", "OpenAI"),)))
+    assert vendors_in(ev) == ["OpenAI"]
+
+
+def test_aws_placed_in_ireland_has_a_us_operator(tmp_path, capsys):
+    (tmp_path / "a.py").write_text('import boto3\ns3 = boto3.client("s3", region_name="eu-west-1")\n')
+    assert main(["exposure", str(tmp_path), "--as-of", "2026-12-01"]) == 0
+    out = capsys.readouterr().out
+    assert "This repository places AWS in Ireland" in out and "Amazon.com, Inc. (the United States, Delaware)" in out
+
+
+def test_exposure_text_cuts_a_long_unknown_list(capsys, tmp_path):
+    hosts = "\n".join(f'requests.get("https://api.vendor{i}.com/v1")' for i in range(12))
+    (tmp_path / "a.py").write_text("import requests\n" + hosts + "\n")
+    main(["exposure", str(tmp_path)])
+    assert " more." in capsys.readouterr().out

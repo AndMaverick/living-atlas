@@ -117,6 +117,14 @@ def _country(jur: str) -> str:
     return COUNTRY_NAME.get(jur, jur)
 
 
+def _few(items, limit: int = 6) -> str:
+    """A list for a headline: the first few by name, then a count."""
+    items = list(items)
+    if len(items) <= limit:
+        return _join(items)
+    return f"{', '.join(items[:limit])} and {len(items) - limit} more"
+
+
 def _join(items) -> str:
     items = list(items)
     if len(items) <= 1:
@@ -375,13 +383,13 @@ def make_findings(evidence: tuple, home: Optional[Place], places: tuple, seen: f
         data = DATA_CLASS.get(cat, "requests")
         noun = CATEGORY_NOUN.get(cat, "outside service")
         count = (f"an {noun}" if noun[0] in "aeiou" else f"a {noun}") if n == 1 else f"{n} {noun}s"
-        base = f"This repo connects to {count}, {_join(names)}, and nothing in it says where {_verb(n, 'it runs', 'they run')}."
+        base = f"This repo connects to {count}, {_few(names)}, and nothing in it says where {_verb(n, 'it runs', 'they run')}."
         extra = [f"What this repo sends {_verb(n, 'it', 'them')}, such as {data}, is handled somewhere the repo never names."]
         if sig.sensitivity >= 0.85:
             extra.insert(0, (f"The most consequential is {top.label}: it carries {sig.sens_label}." if n > 1
                              else f"It carries {sig.sens_label}."))
         if sovereign:
-            head = f"Everything this repo places is in {home_name}. {_join(names)} {_verb(n, 'is', 'are')} never placed."
+            head = f"Everything this repo places is in {home_name}. {_few(names)} {_verb(n, 'is', 'are')} never placed."
             extra.insert(0, base)
         else:
             head = base
