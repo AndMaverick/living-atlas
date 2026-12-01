@@ -89,3 +89,5 @@ The public sovereign.map repository is a rule engine: you describe an architectu
 - New acceptance checks (C12) cover: engine unchanged, MIT licence kept, the reference architecture's nine errors through the product's entry point, byte identical output from `python -m sovereign_map`, valid SARIF, Mermaid output, the pull request gate passing an unchanged architecture and failing one that adds a violation, and a deterministic draft that the engine accepts. The earlier acceptance suite tested the intelligence product but not the original purpose, and that gap is closed.
 
 Limits of the bridge, stated in SKILL.md: the draft is a starting point. The engine checks a model you write, not the running system, and it does not know what any law requires.
+
+The platform matrix was run again on the combined 1.0.0 package, including the new commands (`draft`, `govern check`, `python -m sovereign_map graph`) and the original 86 engine tests: nine of nine jobs passed.
