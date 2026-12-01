@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Iterable, Optional
 
+from . import snapshot
 from .catalog import COUNTRY_NAME, EU_MEMBERS
 from .store import Atlas, Node, jurisdictions, ultimate_parents
 
-ATLAS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "atlas", "claims.jsonl")
 
 # Scanner vendor name -> organization in the Atlas. Names only: a vendor appears here
 # when the Atlas holds a claim about that very organization. Product names that belong
@@ -36,8 +36,8 @@ VENDOR_ORG = {
 }
 
 
-def load_atlas(path: str = ATLAS_FILE) -> Atlas:
-    return Atlas.load(path)
+def load_atlas(path: str = "") -> Atlas:
+    return Atlas.load(path or snapshot.claims_path())
 
 
 NAMES = {

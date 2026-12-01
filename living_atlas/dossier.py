@@ -15,10 +15,10 @@ import os
 from dataclasses import dataclass
 from typing import Optional
 
+from . import snapshot
 from .relations import relationships
 from .store import Atlas
 
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "atlas", "dossiers")
 RELS = ("ownership", "governance", "infrastructure", "processing", "jurisdiction")
 STATES = ("documented", "not_disclosed", "gap", "unresearched")
 
@@ -33,8 +33,9 @@ class Dossier:
     unresolved: tuple
 
 
-def load(directory: str = DIR) -> dict:
+def load(directory: str = "") -> dict:
     """org id -> Dossier. Raises ValueError on a file that breaks the shape, so a bad dossier is never half used."""
+    directory = directory or snapshot.dossiers_dir()
     out = {}
     if not os.path.isdir(directory):
         return out

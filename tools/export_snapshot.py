@@ -1,112 +1,127 @@
-"""Cut a versioned snapshot of the Atlas for the commercial product to receive.
+"""Cut the reduced, signed snapshot that the commercial product receives.
 
-    python3 tools/export_snapshot.py export OUTDIR
+    python3 tools/export_snapshot.py export OUTDIR [--key KEYFILE --key-id ID]
     python3 tools/export_snapshot.py verify SNAPDIR
 
-A snapshot is a folder holding only what the product reads: claims.jsonl, dossiers/, targets.json, and
-SNAPSHOT.json, which names the snapshot id, the claim count, and the sha256 of every file. It never holds
-the saved source extracts, the observation log, the evidence packages, the findings or the acquisition
-manifest. Those stay in the private research environment. See docs/architecture/separation.md.
+Commercial principle: AndMaverick owns the intelligence infrastructure and sells access to its value.
+Anything shipped for local execution is extractable by the buyer, so the snapshot is reduced by design.
 
-This tool reads and writes local files only.
+Ships:   the relationships the product shows (who owns, hosts, processes for, and is domiciled where), each
+         with its status and its source citations (url, kind of document, date retrieved, document hash);
+         per provider research state, without the reasons or open questions; the provider list.
+Withheld: every claim no longer believed, and so all superseded history; when each claim was recorded (every
+         claim carries the snapshot date); the basis notes beyond their first clause; evidence scores and
+         specificity; derivation links; open research questions; saved source extracts; archived documents;
+         the observation log; evidence packages; findings; the tools and the research method.
+
+Each shipped claim names its private counterpart in `atlas_claim`, so AndMaverick can trace any citation
+back to the full record. The snapshot is signed with tools/sign_snapshot.py. This tool writes local files only.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
-import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 
+from living_atlas import snapshot as snap  # noqa: E402
+from living_atlas.model import Claim  # noqa: E402
 from living_atlas.store import Atlas  # noqa: E402
 
-FORMAT = 1
 DATA = os.path.join(os.path.dirname(HERE), "living_atlas", "data", "atlas")
-SHIPS = ("claims.jsonl", "targets.json", "dossiers")
+KEEP_ATTRS = ("share", "precision", "control", "purpose", "scope", "state", "jurs", "coverage", "named_as", "selectable")
+GAP_TEXT = "not yet documented"
+NOT_DISCLOSED_TEXT = "the provider does not disclose this"
 
 
-def _sha(path: str) -> str:
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+def reduce_claim(c: Claim, known_at: str) -> dict:
+    """The shipped form of one claim. Everything not named here is left behind."""
+    attrs = {k: v for k, v in c.attrs if k in KEEP_ATTRS}
+    basis = str(c.attr("basis", "")).split(";")[0].strip()
+    if basis:
+        attrs["basis"] = basis
+    attrs["atlas_claim"] = c.id
+    return Claim(
+        subject=c.subject, predicate=c.predicate, object=c.object, valid_from=c.valid_from, valid_to=c.valid_to,
+        recorded_at=known_at, sources=c.sources, status=c.status, attrs=tuple(attrs.items()),
+    ).to_dict()
 
 
-def _files(root: str) -> list:
-    out = []
-    for dirpath, _, names in os.walk(root):
-        for n in names:
-            full = os.path.join(dirpath, n)
-            rel = os.path.relpath(full, root).replace(os.sep, "/")
-            if rel != "SNAPSHOT.json":
-                out.append(rel)
-    return sorted(out)
+def reduce_dossier(d: dict) -> dict:
+    out = {k: d[k] for k in ("provider", "org", "category", "researched")}
+    out["relationships"] = {
+        rel: {"state": v["state"], "reason": NOT_DISCLOSED_TEXT if v["state"] == "not_disclosed" else GAP_TEXT}
+        for rel, v in d.get("relationships", {}).items()
+    }
+    return out
 
 
-def export(outdir: str, data: str = DATA) -> dict:
-    """Copy the shipping files, then write SNAPSHOT.json. Refuses a folder that already holds something."""
+def _write_json(path: str, obj, indent=None) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=indent, sort_keys=True, ensure_ascii=False)
+        f.write("\n")
+
+
+def export(outdir: str, data: str = DATA, key: str = "", key_id: str = "") -> dict:
     if os.path.exists(outdir) and os.listdir(outdir):
         raise SystemExit(f"{outdir} is not empty; a snapshot is written once")
     atlas = Atlas.load(os.path.join(data, "claims.jsonl"))
-    snap = atlas.snapshot()
+    private = atlas.snapshot()
+    believed = [c for c in atlas.believed() if c.status != "inferred"]
+    shipped = sorted((reduce_claim(c, private.known_at) for c in believed),
+                     key=lambda r: (r["predicate"], r["subject"], r["object"], r["valid_from"]))
     os.makedirs(outdir, exist_ok=True)
-    for item in SHIPS:
-        src = os.path.join(data, item)
-        dst = os.path.join(outdir, item)
-        if os.path.isdir(src):
-            shutil.copytree(src, dst)
-        else:
-            shutil.copyfile(src, dst)
-    meta = {"format": FORMAT, "snapshot_id": snap.id, "root": snap.root, "claims": snap.count,
-            "known_at": snap.known_at, "files": {rel: _sha(os.path.join(outdir, rel)) for rel in _files(outdir)}}
-    with open(os.path.join(outdir, "SNAPSHOT.json"), "w", encoding="utf-8") as f:
-        json.dump(meta, f, indent=1, sort_keys=True)
-        f.write("\n")
-    return meta
-
-
-def verify(snapdir: str) -> list:
-    """Problems found, empty when the snapshot is intact. Checks hashes, the file list, and the id itself."""
-    path = os.path.join(snapdir, "SNAPSHOT.json")
-    if not os.path.exists(path):
-        return ["SNAPSHOT.json is missing"]
-    meta = json.load(open(path, encoding="utf-8"))
-    problems = []
-    if meta.get("format") != FORMAT:
-        problems.append(f"unknown format {meta.get('format')!r}")
-    have = _files(snapdir)
-    for rel in sorted(set(have) - set(meta.get("files", {}))):
-        problems.append(f"{rel} is not listed in SNAPSHOT.json")
-    for rel, digest in sorted(meta.get("files", {}).items()):
-        full = os.path.join(snapdir, rel)
-        if not os.path.exists(full):
-            problems.append(f"{rel} is missing")
-        elif _sha(full) != digest:
-            problems.append(f"{rel} has changed since the snapshot was cut")
-    if not problems:
-        snap = Atlas.load(os.path.join(snapdir, "claims.jsonl")).snapshot()
-        if snap.id != meta.get("snapshot_id") or snap.root != meta.get("root"):
-            problems.append(f"claims.jsonl gives snapshot {snap.id}, SNAPSHOT.json says {meta.get('snapshot_id')}")
-    return problems
+    with open(os.path.join(outdir, "claims.jsonl"), "w", encoding="utf-8") as f:
+        for r in shipped:
+            f.write(json.dumps(r, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n")
+    ddir = os.path.join(data, "dossiers")
+    for name in sorted(os.listdir(ddir)):
+        if name.endswith(".json"):
+            _write_json(os.path.join(outdir, "dossiers", name), reduce_dossier(json.load(open(os.path.join(ddir, name), encoding="utf-8"))), 1)
+    targets = json.load(open(os.path.join(data, "targets.json"), encoding="utf-8"))
+    _write_json(os.path.join(outdir, "targets.json"), {"version": targets["version"], "targets": targets["targets"]}, 1)
+    out = Atlas.load(os.path.join(outdir, "claims.jsonl")).snapshot()
+    meta = {"format": snap.FORMAT, "snapshot_id": out.id, "root": out.root, "claims": out.count, "known_at": out.known_at,
+            "source_snapshot": private.id,
+            "files": {rel: snap._sha(os.path.join(outdir, rel)) for rel in snap.files_in(outdir)}}
+    _write_json(os.path.join(outdir, "SNAPSHOT.json"), meta, 1)
+    if key:
+        import sign_snapshot
+        sign_snapshot.sign_snapshot(outdir, key, key_id)
+    return json.load(open(os.path.join(outdir, "SNAPSHOT.json"), encoding="utf-8"))
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("export").add_argument("outdir")
-    sub.add_parser("verify").add_argument("snapdir")
+    e = sub.add_parser("export")
+    e.add_argument("outdir")
+    e.add_argument("--key", default="")
+    e.add_argument("--key-id", default="")
+    v = sub.add_parser("verify")
+    v.add_argument("snapdir")
+    v.add_argument("--public-key", default="", help="hex public key to check against, instead of the keys built into the product")
+    v.add_argument("--key-id", default="")
     a = ap.parse_args(argv)
     if a.cmd == "export":
-        m = export(a.outdir)
-        print(f"snapshot {m['snapshot_id']}: {m['claims']} claims, {len(m['files'])} files, written to {a.outdir}")
+        if bool(a.key) != bool(a.key_id):
+            raise SystemExit("--key and --key-id go together")
+        m = export(a.outdir, key=a.key, key_id=a.key_id)
+        print(f"snapshot {m['snapshot_id']}: {m['claims']} claims, {len(m['files'])} files, {'signed by ' + m['key_id'] if m.get('signature') else 'NOT signed'}, written to {a.outdir}")
         return 0
-    problems = verify(a.snapdir)
-    for p in problems:
-        print(p)
-    if not problems:
-        print("snapshot is intact")
-    return 1 if problems else 0
+    try:
+        keys = {a.key_id: a.public_key} if a.public_key else None
+        m = snap.verify(a.snapdir, keys)
+    except snap.SnapshotError as err:
+        print(err)
+        return 1
+    print(f"snapshot {m['snapshot_id']} is intact and signed by {m['key_id']}")
+    return 0
 
 
 if __name__ == "__main__":

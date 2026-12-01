@@ -101,3 +101,7 @@ Method 0.2 replaced 0.1 after a real repository showed ownership transparency at
 3. The Agensi conversation is prepared, not started. See `docs/release/agensi-brief.md`. The price stays at $40.
 
 Feature development is frozen until the first paying customer. The remaining work is research, not features: first hand reading of the primary sources, then the private home for scheduled observations.
+
+## Release candidate (same day)
+
+Settled by AndMaverick: ship a reduced snapshot, keep the full Atlas private, give the Atlas a private GitHub home. Built: reduced snapshot export, Ed25519 signing and verification, external snapshot loading with `--snapshot`, a release builder with a leak audit, clean install tests, and release candidate 0.1.0-rc1. Development is frozen from here. Remaining: first hand primary source reading, the release key, creating the private repository, and customer distribution. See `docs/architecture/separation.md` and `docs/release/readiness.md`.

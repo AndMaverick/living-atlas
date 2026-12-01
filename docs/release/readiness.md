@@ -15,6 +15,22 @@ Price stays at $40. Nothing here has been sent to Agensi or anyone else. Figures
 | Statistics about the AI economy (shared infrastructure, concentration, jurisdictions) | Nine evidence packages, all computed from reported claims. The model provider finding rests on a third party summary for Anthropic. | No, until the Anthropic list is read first hand and the primary documents are archived |
 | Any claim about what a law requires | None. The product records relationships and says so on the page. | Never |
 
+## Release candidate 0.1.0-rc1
+
+Built by `tools/build_release.py` from a reduced snapshot signed with a candidate key. Held in this workspace, not published, not sent to anyone.
+
+| Check | Result |
+| --- | --- |
+| Loads its intelligence from a signed snapshot, and refuses one that is unsigned, altered, extra or from an unknown key | Tested, including a tampered install |
+| Runs from a clean copy with no Atlas, no tools and no repository on the path | Tested on Python 3.11, 3.12 and 3.13 |
+| Makes no network call while analysing | Tested with sockets disabled, and by a check that no network module is imported |
+| No private research file in the package | The build audits every file and fails on a leak. The audit itself is tested against a deliberate leak. |
+| Findings from the reduced snapshot match the full Atlas | Identical on the four fixture repositories, apart from the snapshot id |
+| The release key | Not done. The candidate key is generated in this workspace, so the signature shows the files are unaltered, not who signed them. |
+| Independent audit of the implementation | Not done |
+| SKILL.md and the listing copy | Drafted as plain product description. Not yet read or approved by AndMaverick. |
+| Licence | Not chosen |
+
 ## Order of work before the research is cited
 
 1. Anthropic's own sub-processor list, then the other six headline sources in `docs/source-manifest.txt`.

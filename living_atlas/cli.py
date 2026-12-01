@@ -9,6 +9,7 @@ import sys
 import os
 import time
 
+from . import snapshot
 from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, unknown_text, vendors_in
 from .extract import scan
 from .findings import analyze
@@ -209,8 +210,7 @@ def _fingerprint_cmd(args) -> int:
 def _coverage(args) -> int:
     from . import dossier as dz
     atlas = load_atlas()
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "atlas", "targets.json")
-    targets = json.load(open(path, encoding="utf-8"))["targets"]
+    targets = json.load(open(snapshot.targets_path(), encoding="utf-8"))["targets"]
     notes = dz.load()
     names = dz.RELS
     rows, documented, researched, cells = [], 0, 0, 0
@@ -306,7 +306,17 @@ def _dossier(args) -> int:
 
 
 def main(argv=None) -> int:
+    try:
+        return _main(argv)
+    except snapshot.SnapshotError as e:
+        print(f"living-atlas: {e}", file=sys.stderr)
+        print("living-atlas: nothing was read from this snapshot. Reinstall the product, or use a snapshot published by AndMaverick.", file=sys.stderr)
+        return 2
+
+
+def _main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="living-atlas")
+    p.add_argument("--snapshot", metavar="DIR", help="read this signed snapshot folder instead of the one installed with the product")
     sub = p.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("verify"); v.add_argument("log")
     a = sub.add_parser("as-of"); a.add_argument("log"); a.add_argument("--valid", required=True)
@@ -332,6 +342,7 @@ def main(argv=None) -> int:
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
     cv.add_argument("--as-of", default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
+    snapshot.use(args.snapshot)
     if args.cmd == "sphere":
         return _sphere(args)
     if args.cmd == "fingerprint":

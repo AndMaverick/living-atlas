@@ -42,7 +42,7 @@ The product receives intelligence snapshots (see `docs/architecture/separation.m
 - Can a seller publish a new version of a listed skill, and how quickly is it live?
 - Do existing customers receive updates automatically, on request, or not at all? Is there a charge to them?
 - Can a version number and a changelog show on the listing?
-- Is there a size limit on a skill package? A snapshot is a few hundred kilobytes now.
+- Is there a size limit on a skill package? The whole release candidate is about 100 kilobytes zipped.
 - Can a customer see which version they hold?
 
 ### 5. Ownership of customer relationships
@@ -62,11 +62,11 @@ The product receives intelligence snapshots (see `docs/architecture/separation.m
 - How Agensi handles a copy of the skill appearing elsewhere.
 - Whether the seller can see and approve every place the skill name and description appear.
 
-## Decisions AndMaverick needs to make before the call
+## Settled, and what it means for the call
 
-1. **What of the claims ships.** The snapshot carries the relationships and, by default, each claim's source and hash. Shipping the whole log gives every buyer the research. This is open item 2 in the separation record and bears directly on section 6.
-2. **Whether a paid tier above $40 will exist later.** It changes how the licence and the update terms should read. The price stays at $40 for now.
-3. **How much to say about the Atlas.** The listing can describe the skill without describing the research behind it. That keeps the Atlas private.
+1. **What ships.** A reduced, signed snapshot: the relationships and their source citations, with none of the history, research notes, archived documents or tooling. The full Atlas stays private. Anything shipped is extractable by a buyer, so the listing and the licence assume the relationships and citations can be copied. See `docs/architecture/separation.md`.
+2. **A later paid tier.** Broader Atlas access is reserved for a future commercial intelligence product. Its pricing and packaging are not set. Section 5 should ask whether Agensi permits a buyer to be pointed to it.
+3. **How much to say about the Atlas.** The listing describes the skill, not the research behind it.
 
 ## What the product can truthfully say today
 

@@ -10,8 +10,9 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
 import build_atlas  # noqa: E402
 
+from living_atlas import snapshot  # noqa: E402
 from living_atlas.cli import main  # noqa: E402
-from living_atlas.exposure import ATLAS_FILE, build, describe, history, load_atlas  # noqa: E402
+from living_atlas.exposure import build, describe, history, load_atlas  # noqa: E402
 from living_atlas.model import Claim, Source  # noqa: E402
 from living_atlas.store import Atlas  # noqa: E402
 
@@ -21,7 +22,7 @@ SRC = build_atlas.SRC
 def test_shipped_claims_file_is_what_the_build_produces(tmp_path):
     out = tmp_path / "claims.jsonl"
     build_atlas.build().save(str(out))
-    assert out.read_bytes() == open(ATLAS_FILE, "rb").read()
+    assert out.read_bytes() == open(snapshot.claims_path(), "rb").read()
 
 
 def test_every_extract_matches_its_recorded_hash():
