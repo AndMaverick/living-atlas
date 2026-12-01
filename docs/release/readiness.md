@@ -15,9 +15,9 @@ Price stays at $40. Nothing here has been sent to Agensi or anyone else. Figures
 | Statistics about the AI economy (shared infrastructure, concentration, jurisdictions) | Nine evidence packages, all computed from reported claims. The model provider finding rests on a third party summary for Anthropic. | No, until the Anthropic list is read first hand and the primary documents are archived |
 | Any claim about what a law requires | None. The product records relationships and says so on the page. | Never |
 
-## Release candidate 0.1.0-rc1
+## Release candidate 0.1.0-rc2
 
-Built by `tools/build_release.py` from a reduced snapshot signed with a candidate key. Held in this workspace, not published, not sent to anyone.
+Built by `tools/build_release.py` from a reduced snapshot signed with the permanent release key. Held in this workspace, not published, not sent to anyone.
 
 | Check | Result |
 | --- | --- |
@@ -26,10 +26,12 @@ Built by `tools/build_release.py` from a reduced snapshot signed with a candidat
 | Makes no network call while analysing | Tested with sockets disabled, and by a check that no network module is imported |
 | No private research file in the package | The build audits every file and fails on a leak. The audit itself is tested against a deliberate leak. |
 | Findings from the reduced snapshot match the full Atlas | Identical on the four fixture repositories, apart from the snapshot id |
-| The release key | Not done. The candidate key is generated in this workspace, so the signature shows the files are unaltered, not who signed them. |
-| Independent audit of the implementation | Not done |
+| The release key | Done. Generated on AndMaverick's computer, kept outside every repository. Backup is his to make. |
+| Cryptography | Uses the `cryptography` package for signing and verification. No custom cryptography in the product. |
+| Independent audit | Not done. The package was inspected by hand from the unzipped archive by the same author, which is not independent. |
 | SKILL.md and the listing copy | Drafted as plain product description. Not yet read or approved by AndMaverick. |
-| Licence | Not chosen |
+| Licence | Proprietary, drafted in `release_template/LICENSE.txt`. Counsel review and the governing law are outstanding. A final release is refused until the governing law is set. |
+| Python 3.11, 3.12, 3.13 | 3.12 and 3.13 in the test suite. 3.11 checked by hand in a clean environment. This workspace's system package for 3.11 is broken, which is why the automated 3.11 run skips here. |
 
 ## Order of work before the research is cited
 

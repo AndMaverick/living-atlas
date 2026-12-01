@@ -51,9 +51,9 @@ Never in the package: `sources/` extracts, `OBSERVATIONS.jsonl`, `docs/`, `tests
 
 ## Signing
 
-The product verifies every snapshot before reading it. Verification is Ed25519 in pure standard library Python (`living_atlas/ed25519.py`), so there is nothing to install. It is checked against the RFC 8032 vector and against an independent library in the tests. An unsigned snapshot, an unknown key, an altered file, a file the record does not list, or a claims file that does not match the signed id is refused, with a message, and the command stops with exit code 2. A customer can read a newer snapshot with `--snapshot FOLDER`; it is verified the same way.
+The product verifies every snapshot before reading it, using Ed25519 from the `cryptography` package, an established implementation. The product writes no cryptography of its own. If the package is not installed the product refuses to read any snapshot, and says how to install it. An unsigned snapshot, an unknown key, an altered file, a file the record does not list, or a claims file that does not match the signed id is refused, with a message, and the command stops with exit code 2. A customer can read a newer snapshot with `--snapshot FOLDER`; it is verified the same way.
 
-The secret key never enters the product, a snapshot or a repository. The release candidate is signed with a candidate key generated in this workspace. The signature proves the files are unaltered since signing. It proves nothing about who signed until AndMaverick generates the release key on a machine he controls (`python3 tools/sign_snapshot.py keygen KEYFILE`), keeps the secret there or in a repository secret, and replaces the candidate public key in `living_atlas/snapshot.py`.
+The permanent release key, `release-2026-12`, was generated on AndMaverick's own computer, in a folder outside every repository (`~/.config/andmaverick/signing`, mode 600). The secret key has never left that machine and is not in any repository, workflow or release. Snapshots are signed there: the snapshot record is sent to the machine, signed, and only the signature comes back. The public key is in `living_atlas/snapshot.py`. A secure backup of the key is AndMaverick's to make and keep apart from the machine and from GitHub. A lost key means a new key, a new release and a new public key in the product.
 
 ## Updating the product
 
@@ -61,12 +61,15 @@ The product has no update call. A new snapshot reaches customers the way any new
 
 ## The Atlas's permanent private home
 
-Decided by AndMaverick: a private GitHub repository owned by AndMaverick, `AndMaverick/living-atlas`, with scheduled GitHub Actions for source reviews, private storage for archived documents, and snapshots cut and signed from approved states of it. GitHub Actions may also retrieve the primary documents this workspace cannot reach. That is untested until it runs.
+Decided by AndMaverick and now in place: the private GitHub repository `AndMaverick/living-atlas`. It holds the Atlas, the research tooling, the saved extracts and, as the scheduled reviews run, the archived primary pages and their log. It holds no signing key and no release. Releases are built and signed from it on AndMaverick's computer.
 
-Not yet done: the repository has not been created and nothing has been pushed. The GitHub token in this workspace is invalid, so it cannot be created from here. Before the first push the history is scanned for any tool attribution in author, committer or message, and the push is stopped on a match. Retrieval from SEC sites asks for a contact in the request header. AndMaverick's personal address is not to be used for that. A business address needs choosing.
+Two workflows are defined in `.github/workflows`. `tests.yml` runs the test suite on every push. `source-review.yml` runs weekly and on demand. It fetches the primary pages behind the saved extracts, stores them, and logs what it found against the quoted passages, in `sources/ARCHIVE_LOG.jsonl`. It edits no claim. It refuses to run until the repository variables `RESEARCH_CONTACT` (a monitored business address, sent in the request header so a site such as the SEC can reach whoever is fetching), `COMMIT_NAME` and `COMMIT_EMAIL` are set. Retrieval from these sites through GitHub Actions is untested until the first run.
+
+Backups: a git bundle of the repository is kept on AndMaverick's computer, apart from GitHub. A second independent location is his to choose.
 
 ## Open items
 
 1. **Primary documents are still outstanding.** The snapshot carries reported claims, not claims anchored to archived primary documents. That limit applies to every statistic until the sources in `docs/source-manifest.txt` are read first hand.
-2. **The release key.** See Signing.
-3. **Repository creation and the scheduled reviews.** See the private home above.
+2. **The release key backup.** See Signing.
+3. **Repository variables.** `RESEARCH_CONTACT` must be set before the first scheduled review.
+4. **The licence.** `release_template/LICENSE.txt` is a draft for counsel to review. The governing law is a placeholder, and a final release is refused until it is set.

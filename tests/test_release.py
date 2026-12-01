@@ -15,7 +15,6 @@ import build_release as br  # noqa: E402
 import export_snapshot as es  # noqa: E402
 import sign_snapshot as ss  # noqa: E402
 
-from living_atlas import ed25519 as ed  # noqa: E402
 from living_atlas import snapshot  # noqa: E402
 from living_atlas.store import Atlas  # noqa: E402
 
@@ -42,39 +41,40 @@ def _reset_snapshot():
 
 # --- the signature -----------------------------------------------------------------------------------
 
-def test_ed25519_matches_the_rfc_8032_first_vector():
+def test_the_signature_check_matches_the_rfc_8032_first_vector():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     seed = bytes.fromhex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60")
-    pub = ss.public_key(seed)
-    assert pub.hex() == "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
-    sig = ss.sign(seed, b"")
+    key = Ed25519PrivateKey.from_private_bytes(seed)
+    pub = ss._raw_public(key)
+    assert pub == "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+    sig = key.sign(b"")
     assert sig.hex() == ("e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155"
                          "5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b")
-    assert ed.verify(pub, b"", sig)
+    assert snapshot._check(bytes.fromhex(pub), b"", sig)
 
 
-def test_ed25519_agrees_with_an_independent_library():
-    crypto = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
-    from cryptography.hazmat.primitives import serialization
-    for i in range(5):
-        seed = os.urandom(32)
-        msg = os.urandom(i * 37)
-        key = crypto.Ed25519PrivateKey.from_private_bytes(seed)
-        pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
-        assert ss.public_key(seed) == pub
-        assert ss.sign(seed, msg) == key.sign(msg)
-        assert ed.verify(pub, msg, key.sign(msg))
-        assert not ed.verify(pub, msg + b"x", key.sign(msg))
+def test_the_signature_check_rejects_bad_input():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    key = Ed25519PrivateKey.generate()
+    pub, msg = bytes.fromhex(ss._raw_public(key)), b"hello"
+    sig = key.sign(msg)
+    assert snapshot._check(pub, msg, sig)
+    assert not snapshot._check(pub, msg + b"x", sig)
+    assert not snapshot._check(pub, msg, sig[:-1])
+    assert not snapshot._check(pub[:-1], msg, sig)
+    assert not snapshot._check(pub, msg, bytes([sig[0] ^ 1]) + sig[1:])
 
 
-def test_ed25519_rejects_malformed_input():
-    seed = bytes(range(32))
-    pub, msg = ss.public_key(seed), b"hello"
-    sig = ss.sign(seed, msg)
-    assert ed.verify(pub, msg, sig)
-    assert not ed.verify(pub, msg, sig[:-1])
-    assert not ed.verify(pub[:-1], msg, sig)
-    assert not ed.verify(pub, msg, sig[:32] + (ed.Q).to_bytes(32, "little"))   # S out of range
-    assert not ed.verify(pub, msg, bytes([sig[0] ^ 1]) + sig[1:])
+def test_the_signing_tool_and_the_product_agree_on_the_signed_bytes():
+    meta = {"b": 1, "a": "é", "signature": "x"}
+    assert ss.signed_bytes(meta) == snapshot.signed_bytes(meta)
+
+
+def test_a_missing_crypto_library_stops_verification(signed, monkeypatch):
+    monkeypatch.setitem(sys.modules, "cryptography", None)
+    monkeypatch.setitem(sys.modules, "cryptography.exceptions", None)
+    with pytest.raises(snapshot.SnapshotError, match="pip install cryptography"):
+        snapshot.verify(signed["dir"], signed["keys"])
 
 
 # --- the reduced snapshot ----------------------------------------------------------------------------
@@ -189,7 +189,7 @@ def test_a_refused_snapshot_stops_the_command_loudly(signed, tmp_path, capsys):
 @pytest.fixture(scope="module")
 def release(signed, tmp_path_factory):
     out = str(tmp_path_factory.mktemp("pkg") / "skill")
-    br.build(out, signed["dir"], "test", keys=signed["keys"])
+    br.build(out, signed["dir"], "0.0.0-rc-test", keys=signed["keys"])
     return out
 
 
@@ -201,9 +201,23 @@ def test_the_package_holds_only_what_is_listed(release):
     assert br.audit(release, {"test-key": "00" * 32}) != []          # a wrong key is caught
 
 
+def test_a_final_release_refuses_an_unset_licence(signed, release, tmp_path):
+    assert br.audit(release, signed["keys"]) != []                       # a final release is stricter than a candidate
+    assert br.audit(release, signed["keys"], allow_placeholders=True) == []
+    with pytest.raises(SystemExit, match="placeholder"):
+        br.build(str(tmp_path / "final"), signed["dir"], "1.0.0", keys=signed["keys"])
+
+
+def test_the_package_ships_a_licence_and_names_no_bundled_third_party_code(release):
+    for name in ("LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt"):
+        assert os.path.exists(os.path.join(release, name))
+    assert open(os.path.join(release, "requirements.txt")).read().split() == ["cryptography"]
+    assert "No third party code is included" in open(os.path.join(release, "THIRD_PARTY.txt")).read()
+
+
 def test_the_audit_catches_a_leak(signed, release, tmp_path):
     keys = signed["keys"]
-    assert br.audit(release, keys) == []
+    assert br.audit(release, keys, allow_placeholders=True) == []
     leaky = str(tmp_path / "leaky")
     shutil.copytree(release, leaky)
     extract = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources", "openai_subprocessors.txt")
@@ -240,6 +254,9 @@ def test_a_clean_install_runs_without_the_atlas(release, signed, tmp_path, pytho
     exe = shutil.which(python)
     if not exe:
         pytest.skip(f"{python} is not installed here")
+    works = subprocess.run([exe, "-c", "from cryptography.exceptions import InvalidSignature"], capture_output=True)
+    if works.returncode != 0:
+        pytest.skip(f"{python} here has no working cryptography package")
     root = _clean_install(release, signed, tmp_path)
     where = subprocess.run([exe, "-c", "import living_atlas,sys;print(living_atlas.__file__)"], cwd=root, env=_env(), capture_output=True, text=True)
     assert where.stdout.strip().startswith(root), where.stderr

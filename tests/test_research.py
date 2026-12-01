@@ -170,3 +170,46 @@ def test_the_package_imports_nothing_that_can_reach_the_network():
     banned = re.compile(r"^\s*(import|from)\s+(urllib|socket|requests|http|subprocess|ssl|ftplib|smtplib|telnetlib)\b", re.M)
     hits = [f for f in os.listdir(root) if f.endswith(".py") and banned.search(open(os.path.join(root, f), encoding="utf-8").read())]
     assert hits == []
+
+
+# --- scheduled source review -------------------------------------------------------------------------
+
+import scheduled_review as sr  # noqa: E402
+
+
+def test_the_scheduled_review_will_not_run_without_a_contact(tmp_path):
+    with pytest.raises(SystemExit, match="RESEARCH_CONTACT"):
+        sr.run(__import__("datetime").date(2026, 12, 1), "  ", log=str(tmp_path / "log"))
+
+
+def test_the_scheduled_review_archives_logs_and_survives_a_dead_site(tmp_path, monkeypatch):
+    import datetime
+    import archive as ar
+    monkeypatch.setattr(ar.ba, "SRC", str(tmp_path))
+    prov = json.load(open(os.path.join(os.path.dirname(__file__), "..", "living_atlas", "data", "atlas", "sources", "PROVENANCE.json")))
+    names = sorted(prov)[:2]
+    (tmp_path / "PROVENANCE.json").write_text(json.dumps({n: prov[n] for n in names}))
+    calls, agents = [], []
+
+    def fetch(url):
+        calls.append(url)
+        if len(calls) == 2:
+            raise OSError("host unreachable")
+        return b"<html><body>nothing relevant here</body></html>"
+
+    real = ar.archive
+
+    def spy(n, fetch=None, user_agent=""):
+        agents.append(user_agent)
+        return real(n, fetch=fetch, user_agent=user_agent)
+
+    monkeypatch.setattr(sr.ar, "archive", spy)
+    log = str(tmp_path / "ARCHIVE_LOG.jsonl")
+    rows = sr.run(datetime.date(2026, 12, 1), "a research contact", fetch=fetch, pause=0, log=log)
+    assert len(rows) == 2 and sum("error" in r for r in rows) == 1
+    assert all("a research contact" in a for a in agents)
+    lines = [json.loads(x) for x in open(log)]
+    assert [r["extract"] for r in lines] == [n[:-4] for n in names]
+    ok = next(r for r in lines if "error" not in r)
+    assert ok["page_sha256"] and (tmp_path / (ok["extract"] + ".page")).exists()
+    assert ok["extract"] not in sr.targets(datetime.date(2026, 12, 2))     # archived and not due, so not fetched again

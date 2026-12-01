@@ -61,14 +61,14 @@ def grade(quote: str, text: str) -> str:
     return "missing"
 
 
-def archive(name: str, url: str = "", fetch=None) -> dict:
+def archive(name: str, url: str = "", fetch=None, user_agent: str = "research-archiver") -> dict:
     prov_path = os.path.join(ba.SRC, "PROVENANCE.json")
     prov = json.load(open(prov_path, encoding="utf-8"))
     meta = prov.get(name + ".txt")
     if not meta:
         raise SystemExit(f"{name}: no such extract")
     url = url or meta["url"]
-    raw = fetch(url) if fetch else urlopen(Request(url, headers={"User-Agent": "research-archiver"}), timeout=60).read()
+    raw = fetch(url) if fetch else urlopen(Request(url, headers={"User-Agent": user_agent}), timeout=60).read()
     path = os.path.join(ba.SRC, name + ".page")
     open(path, "wb").write(raw)
     text = to_text(raw)

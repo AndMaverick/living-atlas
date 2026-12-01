@@ -5,6 +5,9 @@ snapshot id, the sha256 of every other file, and an Ed25519 signature over all o
 that never leaves AndMaverick. The matching public keys are listed below. A snapshot that is unsigned, signed
 by an unknown key, altered, or carrying a file it does not list is refused, and the refusal is loud.
 
+The signature is checked by the `cryptography` package, an established implementation. If it is not installed
+the product refuses to read any snapshot rather than skip the check.
+
 The product reads a snapshot and nothing else about the Atlas. This module opens local files only.
 """
 from __future__ import annotations
@@ -15,15 +18,13 @@ import os
 from dataclasses import dataclass
 from typing import Optional
 
-from . import ed25519
 from .store import Atlas
 
 FORMAT = 2
 
 # key id -> public key, hex. A release is signed with exactly one of these.
 PUBLIC_KEYS: dict = {
-    # A candidate key for the release candidate only. Replace it with the release key AndMaverick generates.
-    "candidate-2026-12-01": "0043c73dba4e9f5531fad75c18e6886e1dc71fe43cf3b47d59927c7be7a72891",
+    "release-2026-12": "ecad3ed7c8a87837530342004454c66d40b67126e93fc78cecef031a9ca483a8",
 }
 
 _PACKAGE = os.path.dirname(os.path.abspath(__file__))
@@ -66,6 +67,19 @@ def files_in(root: str) -> list:
     return sorted(out)
 
 
+def _check(public: bytes, message: bytes, signature: bytes) -> bool:
+    try:
+        from cryptography.exceptions import InvalidSignature
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    except ImportError:
+        raise SnapshotError("the 'cryptography' package is required to check the snapshot signature, and it is not installed; run: pip install cryptography") from None
+    try:
+        Ed25519PublicKey.from_public_bytes(public).verify(signature, message)
+        return True
+    except (InvalidSignature, ValueError):
+        return False
+
+
 def verify(directory: str, keys: Optional[dict] = None) -> dict:
     """Return the snapshot's metadata, or raise SnapshotError saying exactly what is wrong."""
     keys = PUBLIC_KEYS if keys is None else keys
@@ -84,7 +98,7 @@ def verify(directory: str, keys: Optional[dict] = None) -> dict:
     if key_id not in keys:
         raise SnapshotError(f"{directory}: signed by an unknown key ({key_id})")
     try:
-        ok = ed25519.verify(bytes.fromhex(keys[key_id]), signed_bytes(meta), bytes.fromhex(sig))
+        ok = _check(bytes.fromhex(keys[key_id]), signed_bytes(meta), bytes.fromhex(sig))
     except ValueError:
         ok = False
     if not ok:

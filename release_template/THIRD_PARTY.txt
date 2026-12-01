@@ -1,0 +1,12 @@
+Third party components
+
+No third party code is included in this package.
+
+The Software needs the Python package "cryptography" to check snapshot signatures. It is not included here. You install it yourself (see requirements.txt) and it is licensed to you by its own authors under their terms.
+
+living_atlas/data/sources holds two small tables of cloud region codes and the countries they sit in, taken from public documentation:
+  aws_regions.txt    https://docs.aws.amazon.com/ja_jp/global-infrastructure/latest/regions/aws-regions.html
+  azure_regions.txt  https://learn.microsoft.com/azure/reliability/regions-list
+They list facts (codes and places). Their provenance is recorded in PROVENANCE.json.
+
+The public repository sovereign.map remains under its own licence. This package is a separate work and shares no code with it.

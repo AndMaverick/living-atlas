@@ -1,0 +1,53 @@
+sovereign.map Commercial Software Licence
+
+Copyright (c) AndMaverick LLC. All rights reserved.
+
+This licence is between AndMaverick LLC ("AndMaverick") and the person or organisation that obtained this package through an authorised distributor ("you"). By installing or using the package you accept it. If you do not accept it, do not install or use the package.
+
+1. What is licensed
+
+"The Software" means the code in this package. "The Snapshot" means the intelligence data in living_atlas/data/snapshot, and any later snapshot AndMaverick publishes for the Software. The Software and the Snapshot together are "the Product".
+
+2. Grant
+
+AndMaverick grants you a non-exclusive, non-transferable, non-sublicensable licence to install the Product on computers you own or control, and to use it to analyse repositories you are entitled to analyse, for your own internal business purposes. You may keep the reports it produces and share them with people who work with you on those repositories. When you publish or present a statement taken from the Snapshot, you must credit it as "AndMaverick Living Atlas, snapshot" followed by the snapshot id the report shows.
+
+3. What you may not do
+
+You may not sell, rent, lend, sublicense, publish or otherwise distribute the Product or any part of it. You may not offer the Product, or analysis produced by it, as a hosted or managed service to others. You may not extract the Snapshot, in whole or in part, to build, train, populate or improve a database, dataset, model or product, or to republish it. You may not remove or alter notices, the snapshot signature or the signature check, or use the Software to read data that AndMaverick has not signed. You may not reverse engineer the Product except where the law says you may despite this clause.
+
+4. Ownership
+
+AndMaverick and its licensors own the Product, the Living Atlas from which the Snapshot is drawn, its research database, historical records, source archives and methods, and all intellectual property in them. The Snapshot is a reduced extract and gives you no right in the Living Atlas. You keep all rights in your own repositories and in your own content. No right is granted except those stated here.
+
+5. Distribution
+
+A marketplace or other distributor may deliver the Product to you under terms agreed with AndMaverick. A distributor receives rights to distribute, not ownership of the Product or of any intellectual property in it. Your rights to the Product come from this licence.
+
+6. Updates
+
+AndMaverick may publish new versions and new snapshots. It is not obliged to publish any, or to publish on any schedule. A snapshot describes relationships as documented at the date it was cut.
+
+7. Nature of the information
+
+The Snapshot records relationships that sources state, with their citations and a status. It is not legal, financial, regulatory or compliance advice, and it makes no statement about what any law requires. A listed relationship does not show how much of any workload is involved. Absence from the Snapshot means a relationship is not documented in it, not that none exists. Check anything you rely on against the cited source.
+
+8. No warranty
+
+The Product is provided "as is" and "as available". To the fullest extent the law allows, AndMaverick gives no warranty of any kind, including of accuracy, completeness, fitness for a particular purpose or non infringement.
+
+9. Limit of liability
+
+To the fullest extent the law allows, AndMaverick is not liable for indirect, incidental, special or consequential loss, or for loss of profit, data or business. Its total liability for any claim is limited to the amount you paid for the Product. Nothing here limits liability that cannot be limited by law.
+
+10. Term and termination
+
+This licence lasts until terminated. It ends at once if you breach it. On termination you must delete the Product. Clauses 3, 4, 7, 8, 9 and 11 survive.
+
+11. Governing law
+
+[GOVERNING LAW AND VENUE: to be set by AndMaverick LLC with its counsel before release.]
+
+12. Third party components
+
+See THIRD_PARTY.txt.

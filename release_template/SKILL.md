@@ -9,7 +9,7 @@ sovereign.map reads a repository as text and reports who stands behind the provi
 
 ## The promise
 
-It runs entirely on this machine. No account, no repository upload, no external processing, no usage tracking, and no network call during analysis. It is plain Python 3.11 or newer with no dependencies to install.
+It runs entirely on this machine. No account, no repository upload, no external processing, no usage tracking, and no network call during analysis. It is Python 3.11 or newer. One package must be installed first, `cryptography`, which checks the snapshot signature: `pip install -r requirements.txt`. Installing it is the only time anything needs a network.
 
 ## Run it
 
@@ -36,4 +36,8 @@ Add `--as-of YYYY-MM-DD` to read the relationships as they stood on a date. Add 
 
 ## Snapshots
 
-The intelligence comes from a signed snapshot installed with the product. Each snapshot is signed by AndMaverick. A snapshot that is unsigned, altered, or signed by an unknown key is refused, and the product says so and stops. A newer snapshot can be read with `python3 -m living_atlas --snapshot FOLDER ...`.
+The intelligence comes from a signed snapshot installed with the product. Each snapshot is signed by AndMaverick. A snapshot that is unsigned, altered, or signed by an unknown key is refused, and the product says so and stops. If `cryptography` is missing, the product refuses to read any snapshot. A newer snapshot can be read with `python3 -m living_atlas --snapshot FOLDER ...`.
+
+## Licence
+
+See LICENSE.txt and THIRD_PARTY.txt.

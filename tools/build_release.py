@@ -25,7 +25,7 @@ sys.path.insert(0, ROOT)
 
 from living_atlas import snapshot as snap  # noqa: E402
 
-PACKAGE_MODULES = ("__init__", "__main__", "catalog", "cli", "dossier", "ed25519", "exposure", "extract", "findings",
+PACKAGE_MODULES = ("__init__", "__main__", "catalog", "cli", "dossier", "exposure", "extract", "findings",
                    "index", "model", "relations", "render", "snapshot", "sovereignty", "store", "worldmap")
 DATA_FILES = ("data/landmask.json", "data/sources/aws_regions.txt", "data/sources/azure_regions.txt", "data/sources/PROVENANCE.json")
 BANNED_IMPORT = re.compile(r"^\s*(import|from)\s+(urllib|socket|requests|http|subprocess|ssl|ftplib|smtplib|telnetlib|asyncio|multiprocessing)\b", re.M)
@@ -34,7 +34,7 @@ PRIVATE = os.path.join(ROOT, "living_atlas", "data", "atlas")
 
 
 def _allowed(rel: str) -> bool:
-    if rel in ("SKILL.md",) or rel in {f"living_atlas/{m}.py" for m in PACKAGE_MODULES}:
+    if rel in ("SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt") or rel in {f"living_atlas/{m}.py" for m in PACKAGE_MODULES}:
         return True
     if rel in {f"living_atlas/{d}" for d in DATA_FILES}:
         return True
@@ -82,14 +82,17 @@ def _private_lines() -> set:
     return lines
 
 
-def audit(root: str, keys=None) -> list:
+def audit(root: str, keys=None, allow_placeholders: bool = False) -> list:
     """Problems that must stop a release. Empty means clean."""
     problems = []
     files = _walk(root)
     for rel in files:
         if not _allowed(rel):
             problems.append(f"{rel}: not on the list of files that ship")
-    for need in ("SKILL.md", "living_atlas/data/snapshot/SNAPSHOT.json", "living_atlas/snapshot.py"):
+    lic = os.path.join(root, "LICENSE.txt")
+    if os.path.exists(lic) and "[GOVERNING LAW" in open(lic, encoding="utf-8").read() and not allow_placeholders:
+        problems.append("LICENSE.txt: still has a placeholder; set the governing law before a final release")
+    for need in ("SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt", "living_atlas/data/snapshot/SNAPSHOT.json", "living_atlas/snapshot.py"):
         if need not in files:
             problems.append(f"{need}: missing")
     for bad in ("living_atlas/data/atlas", "tools", "docs", "tests", "release_template"):
@@ -148,9 +151,9 @@ def build(outdir: str, snapdir: str, version: str, keys=None) -> dict:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(os.path.join(ROOT, "living_atlas", rel), dst)
     shutil.copytree(snapdir, os.path.join(pkg, "data", "snapshot"))
-    skill = open(os.path.join(ROOT, "release_template", "SKILL.md"), encoding="utf-8").read()
-    open(os.path.join(outdir, "SKILL.md"), "w", encoding="utf-8").write(skill)
-    problems = audit(outdir, keys)
+    for name in ("SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt"):
+        shutil.copyfile(os.path.join(ROOT, "release_template", name), os.path.join(outdir, name))
+    problems = audit(outdir, keys, allow_placeholders="rc" in version)
     if problems:
         shutil.rmtree(outdir)
         raise SystemExit("release refused:\n  " + "\n  ".join(problems))

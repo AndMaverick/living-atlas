@@ -55,7 +55,7 @@ The product receives intelligence snapshots (see `docs/architecture/separation.m
 
 ### 6. Protection of AndMaverick's intellectual property
 
-- The licence the buyer receives. It should permit use of the skill by the buyer, and forbid resale, redistribution and reuse of the intelligence snapshot in another product.
+- The licence the buyer receives is `release_template/LICENSE.txt`, a proprietary draft awaiting counsel. AndMaverick LLC keeps ownership of the Product and the Atlas, and the distributor receives distribution rights only. It should permit use of the skill by the buyer, and forbid resale, redistribution and reuse of the intelligence snapshot in another product.
 - Whether Agensi takes any rights over the content, and what it may do with the package beyond hosting and delivering it.
 - Whether Agensi can copy, mirror, bundle or train on a listed skill.
 - What happens to the listing and the package if the seller removes it.

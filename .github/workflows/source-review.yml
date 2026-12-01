@@ -1,0 +1,49 @@
+name: Source review
+
+# Weekly, and on demand. Reads the primary pages behind the saved extracts and records what it finds.
+# It changes no claim. See tools/scheduled_review.py.
+# Needs two repository variables (Settings, Secrets and variables, Actions, Variables):
+#   RESEARCH_CONTACT  a monitored business address, sent in the User-Agent of every request to a source site
+#   COMMIT_NAME and COMMIT_EMAIL  the identity every commit in this repository carries
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    env:
+      RESEARCH_CONTACT: ${{ vars.RESEARCH_CONTACT }}
+      COMMIT_NAME: ${{ vars.COMMIT_NAME }}
+      COMMIT_EMAIL: ${{ vars.COMMIT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require the variables
+        run: |
+          for v in RESEARCH_CONTACT COMMIT_NAME COMMIT_EMAIL; do
+            if [ -z "${!v}" ]; then echo "Set the repository variable $v, then run again." >&2; exit 1; fi
+          done
+      - name: Review sources
+        run: python3 tools/scheduled_review.py
+      - name: Record the result
+        run: |
+          git config user.name "$COMMIT_NAME"
+          git config user.email "$COMMIT_EMAIL"
+          git add living_atlas/data/atlas/sources
+          if git diff --cached --quiet; then
+            echo "nothing new to record"
+          else
+            git commit -m "Source review $(date -u +%F)"
+            git push
+          fi
