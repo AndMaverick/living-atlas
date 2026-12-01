@@ -39,6 +39,14 @@ def run(pkg: str, *args: str, env=None):
                           env=env or {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": pkg})
 
 
+def _ok_json(r) -> bool:
+    try:
+        json.loads(r.stdout)
+        return r.returncode in (0, 1)
+    except ValueError:
+        return False
+
+
 def main(argv=None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
     if len(a) != 1:
@@ -154,6 +162,35 @@ def main(argv=None) -> int:
     r = run(pkg, "govern", "check", os.path.join(drafts[0], "architecture.json"), os.path.join(drafts[0], "policy.json"), "--lint")
     check("C12 the draft is enforced by the rule engine and names its placeholder honestly",
           r.returncode in (0, 1) and "application-data" in r.stdout and "unknown" in r.stdout, (r.stderr or r.stdout)[-200:])
+
+    # C13 agent readiness: a skill an agent can find, select and run without a person
+    skill = open(os.path.join(pkg, "SKILL.md"), encoding="utf-8").read()
+    fm = skill.split("---")[1] if skill.startswith("---") else ""
+    fields = {}
+    for ln in fm.splitlines():
+        if ln and not ln[0].isspace() and ":" in ln:
+            k, v = ln.split(":", 1)
+            fields[k.strip()] = v.strip()
+    desc, when = fields.get("description", ""), fields.get("when_to_use", "")
+    check("C13 SKILL.md frontmatter: name matches its folder, description under 1024, description plus when_to_use under 1536",
+          fields.get("name") == os.path.basename(pkg) == "sovereign-map" and 0 < len(desc) <= 1024 and len(desc) + len(when) <= 1536
+          and desc.startswith("Use when") and all(k in fields for k in ("summary", "version", "tags", "keywords", "use_cases", "license", "compatibility")))
+    check("C13 SKILL.md is short enough to load whole (under 500 lines) and names when not to use the skill",
+          skill.count("\n") < 500 and "## When not to use it" in skill and "## What an agent may and may not say" in skill)
+    r = run(pkg, "govern", "--help")
+    check("C13 the rule engine's own help is reachable for an agent", r.returncode == 0 and "check" in r.stdout and "diff" in r.stdout, (r.stderr or r.stdout)[-200:])
+    r = run(pkg, "map", os.path.join(pkg, "sample", "acme-support-copilot"), "--json")
+    try:
+        got = json.loads(r.stdout)
+        ok = r.returncode == 0 and "OpenAI" in got["providers"] and "verified" in got["signature"] and got["snapshot"] and got["findings"][0]["evidence"]
+    except (ValueError, KeyError, IndexError):
+        ok = False
+    check("C13 map --json names the providers, the snapshot and the signature, and cites evidence lines", ok, (r.stderr or r.stdout)[-200:])
+    r = run(pkg, "map", os.path.join(FIXTURES, "adversarial_app"), "--json")
+    check("C13 every documented JSON command prints valid JSON",
+          all(_ok_json(run(pkg, *c)) for c in (["exposure", os.path.join(pkg, "sample", "acme-support-copilot"), "--json"],
+              ["sphere", os.path.join(pkg, "sample", "acme-support-copilot"), "Amazon", "--json"], ["dossier", "openai", "--json"], ["coverage", "--json"],
+              ["fingerprint", os.path.join(pkg, "sample", "acme-support-copilot"), "--json"], ["govern", "check", arch, pol, "--format", "json"])))
 
     # C5 planted secrets
     leak = os.path.join(tmp, "leak")

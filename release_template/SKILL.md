@@ -1,22 +1,79 @@
 ---
 name: sovereign-map
-description: Discover which AI and infrastructure providers a repository depends on, see who owns and hosts them and where they are incorporated, then write sovereignty rules and enforce them in CI. Nothing leaves the machine.
+description: Use when a task involves AI or cloud data residency, data sovereignty, vendor or provider selection, who owns or hosts a dependency, jurisdiction or cross border transfer risk, or checking an architecture against residency rules. Scans a repository locally, traces each AI and cloud provider to its owner, host and country of incorporation from a signed snapshot, and enforces residency, control and transfer rules with JSON findings. Offline, read only.
+when_to_use: The user asks which AI, LLM, cloud or SaaS vendors a codebase depends on, who owns or hosts a provider, where a vendor is incorporated, whether a vendor choice concentrates risk in one company or country, whether an architecture meets residency, localisation or sovereignty requirements, or wants a pull request gate on new data flows. Not for legal advice, vulnerability scanning, cost or code licence checks.
+summary: Find who stands behind your AI and cloud providers, then enforce your own residency, control and transfer rules. Local, offline, signed evidence.
+version: "1.0.0"
+tags: [data-residency, sovereignty, vendor-risk, ai-governance, compliance, due-diligence, architecture-review]
+keywords: [data residency, data sovereignty, vendor selection, subprocessor, jurisdiction, cross border transfer, LLM provider, ownership, hosting, SARIF, GCC, GDPR, localisation]
+use_cases: [Which AI and cloud vendors does this repo depend on and who owns them, Check this architecture against our residency rules, Compare two AI providers on ownership hosting and jurisdiction, Block a pull request that sends customer data to a new region or vendor, Answer a regulator or customer question about where our AI runs]
+license: Proprietary. LICENSE.txt has complete terms. The sovereign_map engine is MIT.
+compatibility: Python 3.11 or newer and the cryptography package. Runs locally, no network access after install. Works in Claude Code, Codex CLI, Cursor and any agent that can run Python from a folder.
 ---
 
 # sovereign.map
 
-sovereign.map does two jobs and joins them. The Living Atlas side reads a repository as text and reports who stands behind the providers it uses: who owns each one, which cloud hosts it, who processes data for it, and where each is domiciled. It also scores the repository's Sovereignty Fingerprint and shows the arithmetic. The Sovereignty Engine side, the original open source sovereign.map, lets you write residency, control and transfer rules for your data and checks your architecture against them, with findings that name the fix, a pull request gate and SARIF output.
+Tells you who stands behind the AI and cloud providers a codebase uses, and enforces your own residency, control and transfer rules against its architecture. Every relationship it reports cites its source and comes from a snapshot signed by AndMaverick. It runs on this machine, reads files and writes only what you ask it to.
 
-One path runs through both: discover, understand, govern, enforce, monitor.
+## When to use it
 
-## Quick start
+- A task asks which AI, LLM, cloud or SaaS providers a repository depends on, or who owns, hosts or processes data for a provider (for example "who is behind this API", "is this vendor US owned", "where is this company incorporated").
+- A vendor or model choice depends on ownership, hosting or jurisdiction, or on whether two options share the same parent or cloud ("OpenAI or Anthropic for resilience", "do these vendors concentrate us on one company").
+- A data residency, sovereignty, localisation or cross border transfer review: a regulator, customer, board or security questionnaire asks where data is processed and who controls the systems.
+- An architecture needs checking against residency, control or transfer rules, or a pull request should fail when it adds a flow to a new country or vendor.
+- Due diligence on a dependency, an acquisition target or a supplier list.
 
-1. Install the one dependency, once: `pip install -r requirements.txt` (Python 3.11 or newer).
-2. See a full report straight away, on a sample that ships in this folder: `python3 -m living_atlas map sample/harbor-portal --out report.html`
-3. Open `report.html`. It opens with the most consequential finding and a map of where the data goes. Scroll to "What your stack stands on" and hover a company to follow its thread from your providers to where that company is incorporated. Gold lines are ownership, crimson lines are hosting, dotted lines are a minority stake or part of a service, violet means not documented.
-4. Point it at your own code: `python3 -m living_atlas map /path/to/your/repo --out report.html`
+## When not to use it
 
-The report is one self contained file with no outside requests, so it opens anywhere and can be handed to the people who work on that repository. It carries one fixed script that only highlights lines when you hover; the page reads fine without it. Nothing is uploaded and nothing is written except the file you ask for.
+- Questions about what a law requires. It enforces the rules you write and states nothing about any statute.
+- Vulnerability, secret or licence scanning, cost analysis, or performance. It does none of these.
+- A repository with no AI or cloud providers in it. `providers` comes back empty, and empty `findings` then means nothing was found to report, not that the repository was checked and cleared. Do not run it speculatively.
+- Anything that needs live traffic or runtime inspection. It reads source and configuration as text.
+
+## Run it (for an agent)
+
+Set up once, from this skill's folder: `pip install -r requirements.txt`. Use a virtual environment if the project has one. Run every command from this folder, or set `PYTHONPATH` to it. The repository you analyse can be anywhere.
+
+Each command prints JSON with `--json` (for `govern`, `--format json`). Every JSON result carries `snapshot` and `signature`, so you can cite the evidence.
+
+| Question | Command | What comes back |
+|---|---|---|
+| Which providers does this repo use, with findings | `python3 -m living_atlas map PATH --json` | `providers` found; `findings` ranked by consequence, each with `headline`, `detail`, `evidence` (file and line), `fix`; `fingerprint`; `snapshot`, `signature` |
+| Who owns and hosts them, where incorporated | `python3 -m living_atlas exposure PATH --json` | `vendors` with `behind` (owners) and `hosts` (each with `status`, `coverage`, `data_locations`); `lines` in plain words; `unknown` and `undocumented` providers |
+| What changed between two dates | `python3 -m living_atlas exposure PATH --since YYYY-MM-DD --json` | per provider, owners and jurisdictions before and after |
+| What one company touches in this repo | `python3 -m living_atlas sphere PATH "Amazon" --json` | `ties` with relationship, status and claim id |
+| Everything documented about one provider | `python3 -m living_atlas dossier openai --json` | `states` for ownership, governance, infrastructure, processing, jurisdiction |
+| How well documented is a provider | `python3 -m living_atlas coverage --json` | per provider status for each of the five relationships |
+| Starting rules from what the scan found | `python3 -m living_atlas draft PATH --home AE --out DIR` | `DIR/architecture.json` and `DIR/policy.json` to edit |
+| Enforce rules | `python3 -m living_atlas govern check ARCH POLICY --format json` | `ok`, `findings` (rule, reason, `hint` with the fix), `summary`, `exposure`, `egress`; `--format sarif` for code scanning |
+| Gate a change | `python3 -m living_atlas govern diff BEFORE AFTER POLICY --fail-on-new` | new and fixed violations; exit 1 only if the change adds an error |
+
+Exit codes: `0` ok, `1` a rule gate was hit (`govern` only), `2` bad input or a snapshot that cannot be trusted. On exit 2 do not report any finding as fact; say the snapshot could not be verified.
+
+Safe to run unattended: it makes no network call, reads the folder you name, and writes only the file you pass to `--out`. Planted secrets in a scanned repository are masked in every output.
+
+Choose the command by the question. For a first look at an unknown repository run `map PATH --json`, then `exposure PATH --json` if the user wants ownership and hosting. Do not run `govern` until there is an architecture and a policy; `draft` creates a starting pair, but its data classes are a placeholder that the user must correct.
+
+## What an agent may and may not say
+
+- Say what the evidence says, with the `snapshot` id: "per snapshot 2026-12-01-xxxx, OpenAI Group PBC is owned by ... (reported)". The `status` tells how firm it is.
+- "Not documented" means the research has not found it. It never means a relationship does not exist. `unknown` means the repository uses a provider the snapshot has no record of.
+- A host or sub processor listed by a source is a stated relationship, not a measure of how much runs there.
+- A provider's location is only what the repository itself states. If it says nothing, the finding says it does not say.
+- Never turn a finding into a statement about legal compliance. The product records relationships and enforces rules the user wrote.
+- Quote the line numbers in `evidence` so the user can check them. The tool can misread a configuration (a blocked provider can look like a connection), and `fix` suggests what to verify.
+
+## Workflows worth repeating
+
+- Before adding a new AI or cloud SDK: run `exposure PATH --json` before and after, and report whether a new owner, host or country appears.
+- On every pull request that touches architecture: `govern diff main.json branch.json policy.json --fail-on-new`, and write the SARIF with `govern check ... --format sarif`.
+- When choosing between two providers: `dossier A --json` and `dossier B --json`, then compare owners, hosts and jurisdiction, and say where the evidence is thin.
+- On a schedule or before a review: `exposure PATH --since DATE` to see whether who stands behind your providers changed.
+- Across many repositories: `portfolio FOLDER --out estate.html` joins them and shows which companies the whole estate leads back to.
+
+## Hand something to a person
+
+`map PATH --out report.html` writes one self contained report with the opening discovery, a map and the chain of companies behind each provider. `card PATH --out card.svg` writes one shareable image. Say where the file is; the person opens it in a browser.
 
 ## The five step journey
 
@@ -26,9 +83,7 @@ The report is one self contained file with no outside requests, so it opens anyw
 4. Enforce: `python3 -m living_atlas govern check draft/architecture.json draft/policy.json --lint` reports every flow that breaks a rule and says what would fix it. Use `--format sarif` for code scanning and `--fail-on error` as a build gate.
 5. Monitor: `python3 -m living_atlas govern diff before.json after.json draft/policy.json --fail-on-new` fails a pull request only when a change adds a violation. `python3 -m living_atlas exposure PATH --since YYYY-MM-DD` shows whether who stands behind your providers changed between two dates.
 
-The engine on its own, with its reference architecture, a retail bank assistant in the Gulf: `python3 -m living_atlas govern check examples/gulf_rag/architecture.json examples/gulf_rag/policy.json --lint`. It reports nine errors. `govern graph ARCH POLICY --format mermaid` draws it.
-
-The `govern` command runs the rule checker. It is also available directly as `python3 -m sovereign_map`. The rule checker takes the rules you write and enforces them. It does not know what any law requires and is not legal advice.
+A sample to try without your own code: `python3 -m living_atlas map sample/harbor-portal --out report.html`. The engine on its own, with its reference architecture, a retail bank assistant in the Gulf: `python3 -m living_atlas govern check examples/gulf_rag/architecture.json examples/gulf_rag/policy.json --lint`. It reports nine errors. `govern graph ARCH POLICY --format mermaid` draws it. The `govern` command is also available directly as `python3 -m sovereign_map`.
 
 ## Three ways to look at the same truth
 

@@ -1,12 +1,12 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0 (final), sha256 `8ca821aa7cb79017f07a02f610aa0e82637477efc94d13a2af244fd062dd000c`.
+Package: sovereign-map.zip, version 1.0.0 (final), sha256 `cdec0e36ef528646152e5476778a7b862ff641897c028e62865f1f29696fb79e`.
 Snapshot: 2026-12-01-a590a3c4c1da, 140 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
 ## Verdict
 
-Ready to ship. The final 1.0.0 build passes all 47 acceptance checks, including nine that test the original sovereign.map purpose. The licence's governing law clause is the text in `governing-law-clause.txt` (laws of the Emirate of Dubai, exclusive Dubai courts, carve out for mandatory consumer rights and for urgent relief to protect IP). It was drafted without counsel. To change it, edit that file and rerun `python3 tools/build_release.py OUTDIR releases/2026-12-01-a590a3c4c1da 1.0.0 --governing-law-file docs/release/governing-law-clause.txt`; the snapshot does not need re-signing. Limitations are listed below.
+Ready to ship. The final 1.0.0 build passes all 52 acceptance checks, including nine that test the original sovereign.map purpose and five that test agent readiness. The licence's governing law clause is the text in `governing-law-clause.txt` (laws of the Emirate of Dubai, exclusive Dubai courts, carve out for mandatory consumer rights and for urgent relief to protect IP). It was drafted without counsel. To change it, edit that file and rerun `python3 tools/build_release.py OUTDIR releases/2026-12-01-a590a3c4c1da 1.0.0 --governing-law-file docs/release/governing-law-clause.txt`; the snapshot does not need re-signing. Limitations are listed below.
 
 ## Defects found and resolved in this assignment
 
@@ -91,3 +91,9 @@ The public sovereign.map repository is a rule engine: you describe an architectu
 Limits of the bridge, stated in SKILL.md: the draft is a starting point. The engine checks a model you write, not the running system, and it does not know what any law requires.
 
 The platform matrix was run again on the combined 1.0.0 package, including the new commands (`draft`, `govern check`, `python -m sovereign_map graph`) and the original 86 engine tests: nine of nine jobs passed.
+
+## Agent discoverability (1.0.0)
+
+SKILL.md was rewritten for the agents that choose and run skills, from the open Agent Skills specification and Agensi's published requirements (`agensi-requirements.md`). Added: a trigger led description with `when_to_use`, Agensi's `summary`, `tags`, `keywords` and `use_cases`, a "when not to use it" section so the skill is not invoked for work it cannot do, a table of commands with JSON output and exit codes, rules for what an agent may claim, and workflows an engineering team would repeat anyway (before adding an SDK, on each architecture pull request, when choosing between providers, before a review). `map --json` now lists the providers it found, so an empty result cannot be mistaken for a clean one. `govern --help` reaches the engine's own help. Five acceptance checks (C13) cover this.
+
+Open and material: Agensi delivers purchases through its MCP server with no ZIP download and runs scripts one at a time from temporary files. Whether a multi file Python package with a data snapshot and a pip dependency can run that way is not stated publicly. See `agensi-requirements.md` for the five questions to put to Agensi.

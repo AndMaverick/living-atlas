@@ -47,3 +47,12 @@ def test_draft_needs_a_home_and_a_real_folder(tmp_path, capsys):
     with pytest.raises(SystemExit):
         main(["draft", os.path.join(FIX, "ai_startup")])
     assert main(["draft", str(tmp_path / "missing"), "--home", "AE"]) == 2
+
+
+def test_govern_help_reaches_the_engine_and_map_json_lists_providers(capsys):
+    with pytest.raises(SystemExit) as e:
+        main(["govern", "--help"])
+    assert e.value.code == 0 and "check" in capsys.readouterr().out
+    assert main(["map", os.path.join(FIX, "ai_startup"), "--json"]) == 0
+    got = json.loads(capsys.readouterr().out)
+    assert "OpenAI" in got["providers"] and got["signature"] and got["snapshot"]

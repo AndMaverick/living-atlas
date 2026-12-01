@@ -32,6 +32,7 @@ def _map(args) -> int:
     if args.json:
         print(_dump({
             "repo": repo, "files": result.files_scanned, "seconds": round(first, 3), "fingerprint": report.fingerprint,
+            "providers": sorted(set(vendors_in(result.evidence))),
             "findings": [{"kind": f.kind, "headline": f.headline, "detail": f.detail, "score": f.score, "fix": f.fix,
                           "evidence": [{"where": e.where, "text": e.text} for e in f.evidence]} for f in report.findings],
         }, indent=2, sort_keys=True))
@@ -441,6 +442,11 @@ def _main(argv=None) -> int:
         except ValueError:
             raise argparse.ArgumentTypeError(f"{text!r} is not a date; write it as YYYY-MM-DD") from None
         return text
+    raw = list(sys.argv[1:] if argv is None else argv)
+    at = 2 if raw[:1] == ["--snapshot"] else 0
+    if len(raw) > at and raw[at] == "govern":
+        from sovereign_map.cli import main as govern_main
+        return govern_main(raw[at + 1:] or ["--help"])        # the rule engine parses its own arguments, including --help
     p = argparse.ArgumentParser(prog="living-atlas")
     p.add_argument("--snapshot", metavar="DIR", help="read this signed snapshot folder instead of the one installed with the product")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -464,16 +470,13 @@ def _main(argv=None) -> int:
     dr = sub.add_parser("draft", help="turn a scan into a starting architecture and policy for the rule checker")
     dr.add_argument("path"); dr.add_argument("--home", required=True, help="where your own system runs, for example AE or US-East")
     dr.add_argument("--out", default="sovereign-draft", help="folder to write architecture.json and policy.json into"); dr.add_argument("--as-of", type=_day, default=date.today().isoformat())
-    gv = sub.add_parser("govern", help="define sovereignty rules and enforce them: check, diff, graph, exposure, egress, paths, fingerprint")
+    gv = sub.add_parser("govern", add_help=False, help="define sovereignty rules and enforce them: check, diff, graph, exposure, egress, paths, fingerprint")
     gv.add_argument("rest", nargs=argparse.REMAINDER, help="arguments for the rule checker, for example: check architecture.json policy.json --lint")
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
     cv.add_argument("--as-of", type=_day, default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
     if args.snapshot is not None:
         snapshot.use(args.snapshot)
-    if args.cmd == "govern":
-        from sovereign_map.cli import main as govern_main
-        return govern_main(args.rest or ["--help"])
     if args.cmd == "draft":
         return _draft(args)
     if args.cmd == "sphere":
