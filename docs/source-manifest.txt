@@ -1,0 +1,703 @@
+Source acquisition manifest, snapshot 2026-12-01-e3400dd1a249
+
+HEADLINE: 7 sources
+
+openai_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://openai.com/policies/sub-processor-list/
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-alphabet-inc, model-providers-on-amazon.com-inc, model-providers-on-microsoft-corp, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:openai-group-pbc runs_on org:microsoft-corp
+    verify: "Microsoft Corporation"
+    verify: "Cloud infrastructure"
+    verify: "Germany"
+    verify: "United States"
+  claim: org:openai-group-pbc runs_on org:coreweave-inc
+    verify: "CoreWeave, Inc."
+    verify: "Norway"
+    verify: "United Kingdom"
+  claim: org:openai-group-pbc runs_on org:oracle-cloud-infrastructure
+    verify: "Oracle Cloud Infrastructure"
+    verify: "Brazil"
+    verify: "Netherlands"
+  claim: org:openai-group-pbc runs_on org:google-llc
+    verify: "Google Cloud Platform"
+    verify: "Finland"
+    verify: "Singapore"
+  claim: org:openai-group-pbc runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc."
+    verify: "United States"
+  claim: org:openai-group-pbc runs_on org:cerebras
+    verify: "Cerebras"
+    verify: "United States"
+    verify: "Canada"
+
+anthropic_conductatlas  (independent_reporting, retrieved 2026-12-01)
+  url: https://conductatlas.com/platform/anthropic/anthropic-sub-processors/
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-alphabet-inc, model-providers-on-amazon.com-inc, model-providers-on-microsoft-corp, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document, and a first-hand source in place of the third party summary
+  alternative: https://www.anthropic.com/subprocessors
+  alternative: https://trust.anthropic.com/subprocessors
+  claim: org:anthropic runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services cloud infrastructure worldwide"
+  claim: org:anthropic runs_on org:google-llc
+    verify: "Google Cloud Platform cloud infrastructure worldwide"
+  claim: org:anthropic runs_on org:microsoft-corp
+    verify: "Microsoft Azure cloud infrastructure worldwide"
+
+huggingface_privacy  (official_documentation, retrieved 2026-12-01)
+  url: https://huggingface.co/privacy
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-alphabet-inc, model-providers-on-amazon.com-inc, reach-of-alphabet-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:hugging-face-sas domiciled_in jur:FR
+    verify: registered in the Paris Trade and Companies Register
+  claim: org:hugging-face-inc runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services, Inc. | Hosting/Infrastructure | United States
+  claim: org:hugging-face-inc runs_on org:google-llc
+    verify: Google Cloud Platform | Hosting/Infrastructure | United States/EMEA
+  claim: org:hugging-face-inc runs_on org:ovhcloud
+    verify: OVHCloud | Hosting/Infrastructure | France
+
+cohere_trustcenter  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://trustcenter.cohere.com
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-alphabet-inc, reach-of-alphabet-inc, united-states-ties
+  needs: archived primary document
+  claim: org:cohere-inc runs_on org:google-llc
+    verify: Google Cloud
+    verify: Infrastructure Service Provider
+  claim: org:cohere-inc runs_on org:vercel-inc
+    verify: Vercel
+    verify: Web Application Hosting
+  claim: org:new-relic-inc subprocessor_of org:cohere-inc
+    verify: New Relic
+    verify: Platform Monitoring
+  claim: org:sentry subprocessor_of org:cohere-inc
+    verify: Sentry IO
+    verify: Software Delivery Platform
+  claim: org:segment-io-inc subprocessor_of org:cohere-inc
+    verify: Segment
+    verify: Event and Error Handling
+
+alphabet_ex21  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/googexhibit2101q42025.htm
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-alphabet-inc, reach-of-alphabet-inc, united-states-ties
+  needs: archived primary document
+  claim: org:alphabet-inc owns org:google-llc
+    verify: "Google LLC"
+    verify: "a list of subsidiaries of Alphabet Inc."
+    verify: "as of December 31, 2025"
+  claim: org:google-llc domiciled_in jur:US
+    verify: "Google LLC"
+    verify: Delaware
+
+amazon_ex21  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-amazon.com-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:amazon.com-inc owns org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc."
+    verify: "LIST OF SIGNIFICANT SUBSIDIARIES."
+  claim: org:amazon-web-services-inc domiciled_in jur:US
+    verify: "Delaware"
+    verify: "Amazon Web Services, Inc."
+
+xai_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://x.ai/legal/subprocessor-list
+  statistics that depend on it: infrastructure-coverage, model-pairs-sharing-a-parent, model-providers-on-amazon.com-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:x-ai runs_on org:amazon-web-services-inc
+    verify: AWS | Cloud infrastructure | US
+  claim: org:cloudflare-inc subprocessor_of org:x-ai
+    verify: Cloudflare | Content delivery | US
+
+SUPPORTING: 44 sources
+
+upstash_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://upstash.com/trust/subprocessors.pdf
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:upstash-inc runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services | Seattle, WA, US | Cloud provider
+  claim: org:upstash-inc runs_on org:google-llc
+    verify: Google | Mountain View, CA, US | G-Suite (email, calendar, office documents); web site analytics; cloud provider
+  claim: org:upstash-inc runs_on org:cloudflare-inc
+    verify: Cloudflare, Inc. | San Francisco, CA, US | Generative AI services; cloud provider
+  claim: org:upstash-inc runs_on org:vercel-inc
+    verify: Vercel, Inc | Covina, CA, US | Website hosting
+  claim: org:auth0-llc subprocessor_of org:upstash-inc
+    verify: Auth0 | Bellevue, WA, US | Authentication/identity provider
+  claim: org:stripe subprocessor_of org:upstash-inc
+    verify: Stripe | San Francisco (address garbled) | Credit card payment
+  and 4 more claims
+
+stripe_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://stripe.com/en-be/legal/service-providers
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:stripe runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc."
+    verify: "Cloud service provider"
+    verify: "United States"
+  claim: org:stripe runs_on org:amazon-internet-services-private-limited
+    verify: "Amazon Internet Services Private Limited"
+    verify: "India"
+  claim: org:stripe runs_on org:microsoft-corp
+    verify: "Microsoft Corporation (Microsoft Azure)"
+    verify: "Cloud Service Provider"
+  claim: org:stripe runs_on org:snowflake-inc
+    verify: "Snowflake, Inc."
+    verify: "Cloud Service Provider"
+  claim: org:stripe runs_on org:databricks-inc
+    verify: "Databricks, Inc."
+    verify: "Cloud service provider for Stripe Data Pipeline"
+  claim: org:stripe runs_on org:google-llc
+    verify: "Google LLC"
+    verify: "Cloud service provider for Stripe Data Pipeline"
+
+zilliz_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://zilliz.com/trust-center/subprocessors-list
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:zilliz runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services (AWS)
+    verify: Cloud infrastructure, storage, and hosting
+    verify: US, CA, EU, AP (SG, JP)
+  claim: org:zilliz runs_on org:google-llc
+    verify: Google Cloud Service
+    verify: Cloud infrastructure, storage, and hosting
+    verify: US, EU, AP (SG)
+  claim: org:zilliz runs_on org:microsoft-corp
+    verify: Microsoft Azure
+    verify: Cloud infrastructure, storage, and hosting
+    verify: US, EU, AP (IN)
+  claim: org:auth0-llc subprocessor_of org:zilliz
+    verify: Auth0 | Email address, password | Login authentication | US
+  claim: org:snowflake-inc subprocessor_of org:zilliz
+    verify: Snowflake & Tableau
+    verify: User behavior analysis and revenue monitoring
+  claim: org:stripe subprocessor_of org:zilliz
+    verify: Stripe | Email, billing address, invoices, tax ID | Billing and payment processing | US
+
+newrelic_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://newrelic.com/sub-processors
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:new-relic-inc runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services (AWS)
+    verify: "Multiple worldwide."
+  claim: org:new-relic-inc runs_on org:microsoft-corp
+    verify: Microsoft Azure
+    verify: "Multiple Worldwide."
+  claim: org:new-relic-inc runs_on org:google-llc
+    verify: Purpose is "Infrastructure; Cloud service provider; including AI services for intelligence features."
+  claim: org:new-relic-inc runs_on org:cloudflare-inc
+    verify: CloudFlare (traffic routing and security)
+  claim: org:new-relic-inc runs_on org:fastly-inc
+    verify: Fastly (traffic routing)
+
+vercel_dpa  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://vercel.com/legal/dpa
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:vercel-inc domiciled_in jur:US
+    verify: Vercel Inc., a Delaware corporation.
+  claim: org:vercel-inc runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services (AWS):** Operates the Services and hosts Customer Data and backups
+  claim: org:vercel-inc runs_on org:microsoft-corp
+    verify: Microsoft Azure:** Hosts the Services and backups
+  claim: org:vercel-inc runs_on org:google-llc
+    verify: Google Cloud Platform (GCP):** Hosts the Services and backups
+
+datadog_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://datadoghq.com/ja/legal/subprocessors
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:datadog-inc runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc."
+    verify: "Infrastructure services"
+    verify: Australia
+    verify: United Kingdom
+  claim: org:datadog-inc runs_on org:google-llc
+    verify: "Google LLC"
+    verify: "Infrastructure services"
+    verify: Germany
+  claim: org:datadog-inc runs_on org:microsoft-corp
+    verify: "Microsoft Corporation (Azure)"
+    verify: "Infrastructure services"
+
+pinecone_blocksandfiles  (independent_reporting, retrieved 2026-12-01)
+  url: https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document, and a first-hand source in place of the third party summary
+  alternative: https://www.pinecone.io/subprocessors/
+  claim: org:pinecone-systems-inc runs_on org:amazon-web-services-inc
+    verify: "released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds"
+  claim: org:pinecone-systems-inc runs_on org:microsoft-corp
+    verify: "released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds"
+  claim: org:pinecone-systems-inc runs_on org:google-llc
+    verify: "released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds"
+
+okta_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://www.okta.com/legal/trustandcompliance/subprocessors/
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:okta-inc runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services, Inc.
+    verify: hosting and cloud infrastructure
+    verify: "Standard Service – USA"
+  claim: org:okta-inc runs_on org:google-llc
+    verify: Google, Inc.
+    verify: Okta Identity Governance and Privileged Access
+  claim: org:okta-inc runs_on org:mongodb-inc
+    verify: MongoDB, Inc.
+    verify: Privileged Access
+  claim: org:auth0-llc runs_on org:amazon-web-services-inc
+    verify: "Public Cloud: USA, Canada, United Kingdom, European Union, Japan, Australia."
+    verify: Auth0, LLC
+  claim: org:auth0-llc runs_on org:microsoft-corp
+    verify: "a regional failover component is hosted on Microsoft Azure"
+  claim: org:auth0-llc runs_on org:cloudflare-inc
+    verify: Cloudflare, Inc.
+    verify: "Global."
+    verify: not core hosting
+
+supabase_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://supabase.com/legal/subprocessor-list/June-1-2026.pdf
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:supabase-inc runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc Provision of hosting services"
+  claim: org:supabase-inc runs_on org:cloudflare-inc
+    verify: "Cloudflare, Inc Provision of hosting services"
+  claim: org:supabase-inc runs_on org:google-llc
+    verify: "Google, LLC Provision of hosting services"
+  claim: org:supabase-inc runs_on org:fly-io-inc
+    verify: "Fly.io, Inc Provision of hosting services"
+  claim: org:supabase-inc runs_on org:vercel-inc
+    verify: "Vercel, Inc Provision of hosting services"
+  claim: org:supabase-inc runs_on org:upstash-inc
+    verify: "Upstash, Inc Provision of serverless data hosting services"
+
+chroma_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://www.trychroma.com/subprocessors
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:chroma runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services (AWS) | Cloud Infrastructure | USA
+  claim: org:chroma runs_on org:google-llc
+    verify: Google Cloud Platform (GCP) | Cloud Infrastructure | EU
+  claim: org:chroma runs_on org:vercel-inc
+    verify: Vercel | Web Hosting
+  claim: org:stripe subprocessor_of org:chroma
+    verify: Stripe | Payment Processing | USA
+  claim: org:posthog-inc subprocessor_of org:chroma
+    verify: PostHog | Product Analytics | USA & EU
+
+sentry_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://sentry.io/legal/subprocessors
+  statistics that depend on it: infrastructure-coverage, reach-of-alphabet-inc, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:sentry runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc."
+    verify: "Cloud infrastructure services."
+    verify: "European Union" and "United States."
+  claim: org:sentry runs_on org:cloudflare-inc
+    verify: "Cloudflare, Inc."
+    verify: "Cloud infrastructure services."
+  claim: org:sentry runs_on org:google-llc
+    verify: "Google LLC (Google Cloud Platform)"
+    verify: "Cloud infrastructure services."
+
+resend_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://resend.com/legal/subprocessors.md
+  statistics that depend on it: infrastructure-coverage, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:resend runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc. (USA): Third party hosting and sending provider"
+  claim: org:resend runs_on org:vercel-inc
+    verify: "Vercel Inc. (USA): Server hosting"
+  claim: org:resend runs_on org:planetscale-inc
+    verify: "PlanetScale, Inc. (USA): Database hosting"
+  claim: org:resend runs_on org:datadog-inc
+    verify: "Datadog, Inc. (USA): Infrastructure monitoring"
+  claim: org:resend runs_on org:cloudflare-inc
+    verify: "Cloudflare, Inc. (USA): Web application firewall"
+
+plaid_eusa  (official_documentation, retrieved 2026-12-01)
+  url: https://plaid.com/legal/end-user-services-agreement/
+  statistics that depend on it: infrastructure-coverage, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:plaid-inc runs_on org:amazon-web-services-inc
+    verify: store data in AWS regions located in the United States
+
+posthog_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://posthog.com/subprocessors
+  statistics that depend on it: infrastructure-coverage, reach-of-amazon.com-inc, united-states-ties
+  needs: archived primary document
+  claim: org:posthog-inc runs_on org:amazon-web-services-inc
+    verify: "Amazon Web Services, Inc."
+    verify: "Cloud storage of PostHog Cloud data."
+    verify: "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)"
+
+databricks_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://www.databricks.com/subprocessors
+  statistics that depend on it: reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:databricks-inc runs_on org:amazon-web-services-inc
+    verify: Amazon Web Services, Inc. | Cloud hosting | United States | Customer selected (Geo-based)
+  claim: org:databricks-inc runs_on org:google-llc
+    verify: Google LLC | Cloud hosting | United States | Customer selected (Geo-based)
+  claim: org:databricks-inc runs_on org:microsoft-corp
+    verify: Microsoft Corporation | Cloud hosting | United States | Customer selected (Geo-based)
+  claim: org:databricks-inc runs_on org:oracle-corp
+    verify: Oracle Corporation | Cloud hosting | United States | Customer selected (Geo-based)
+  claim: org:anthropic subprocessor_of org:databricks-inc
+    verify: Anthropic, PBC | AI-backed services | United States | Customer selected
+  claim: org:openai-group-pbc subprocessor_of org:databricks-inc
+    verify: OpenAI, L.L.C. | AI-backed services | United States | Customer selected
+  and 1 more claims
+
+grafana_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://grafana.com/legal/list-of-subprocessors/
+  statistics that depend on it: reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:grafana-labs runs_on org:alphabet-inc
+    verify: Alphabet Inc., Google (GCP) | USA (Default)* | Infrastructure and cloud hosting
+  claim: org:grafana-labs runs_on org:amazon.com-inc
+    verify: Amazon.com Inc. (AWS) | USA (Default)* | Infrastructure and cloud hosting
+  claim: org:grafana-labs runs_on org:microsoft-corp
+    verify: Microsoft Corporation (Azure) | USA (Default)* | Infrastructure and cloud hosting
+  claim: org:anthropic subprocessor_of org:grafana-labs
+    verify: Anthropic | USA (Default) | Optional AI feature
+  claim: org:openai-group-pbc subprocessor_of org:grafana-labs
+    verify: OpenAI | USA (Default) | Optional AI feature
+  claim: org:twilio-inc subprocessor_of org:grafana-labs
+    verify: Twilio Inc. (Sendgrid) | USA (Default) | Email and SaaS alerting
+
+openai_structure  (company_statement, retrieved 2026-12-01)
+  url: https://openai.com/our-structure
+  statistics that depend on it: reach-of-microsoft-corp, united-states-ties
+  needs: archived primary document
+  claim: org:openai-foundation owns org:openai-group-pbc
+    verify: "the OpenAI Foundation holds a 26% equity stake in OpenAI Group."
+    verify: "The OpenAI Foundation continues to control the OpenAI Group."
+    verify: "announced on October 28, 2025."
+  claim: org:openai-foundation governs org:openai-group-pbc
+    verify: "The OpenAI Foundation continues to control the OpenAI Group."
+    verify: "appoints all members of the board of directors of OpenAI Group."
+    verify: "announced on October 28, 2025."
+  claim: org:microsoft-corp owns org:openai-group-pbc
+    verify: "Microsoft holds roughly 27% of OpenAI Group."
+    verify: "announced on October 28, 2025."
+
+oracle_10k  (regulatory_filing_mirror, retrieved 2026-12-01)
+  url: https://fortune.com/company-assets/1744/quartr/annual-report-10-k-13b73e9da8dc7704ee6eb61cab54860c-2026-06-22-20-13-49.pdf
+  statistics that depend on it: infrastructure-coverage, united-states-ties
+  needs: archived primary document, from the filing itself rather than a mirror
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Oracle
+  claim: org:oracle-corp domiciled_in jur:US
+    verify: "Oracle Corporation"
+    verify: "Delaware"
+    verify: "For the fiscal year ended May 31, 2026"
+  claim: org:oracle-corp owns org:oracle-cloud-infrastructure
+    verify: "Oracle cloud offerings include Oracle Cloud Applications (OCA) and Oracle Cloud Infrastructure (OCI,"
+
+openai_processors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://openai.com/policies/sub-processor-list/
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:snowflake-inc subprocessor_of org:openai-group-pbc
+    verify: "Snowflake, Inc."
+    verify: "Data warehousing"
+  claim: org:taskus-llc subprocessor_of org:openai-group-pbc
+    verify: "TaskUs, LLC"
+    verify: "Customer support"
+    verify: "Moderation of content"
+    verify: "Philippines"
+  claim: org:salesforce subprocessor_of org:openai-group-pbc
+    verify: "Salesforce"
+    verify: "Customer support"
+    verify: "United Arab Emirates"
+  claim: org:pylon-labs subprocessor_of org:openai-group-pbc
+    verify: "Pylon Labs"
+    verify: "Customer support"
+  claim: org:accenture-international-limited subprocessor_of org:openai-group-pbc
+    verify: "Accenture International Limited"
+    verify: "Moderation of content"
+    verify: "Philippines"
+  claim: org:fivetran-inc subprocessor_of org:openai-group-pbc
+    verify: "Fivetran, Inc."
+    verify: "ETL provider"
+  and 4 more claims
+
+weaviate_subprocessors  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://weaviate.io/subprocessors
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:weaviate-bv runs_on org:amazon-web-services-inc
+    verify: Primary Hosting (customer-selected) | Amazon Web Services
+    verify: Cloud infrastructure and hosting
+  claim: org:weaviate-bv runs_on org:microsoft-corp
+    verify: Primary Hosting (customer-selected) | Microsoft Azure
+    verify: Cloud infrastructure and hosting
+  claim: org:weaviate-bv runs_on org:google-llc
+    verify: Primary Hosting (customer-selected) | Google Cloud Platform
+    verify: Cloud infrastructure and hosting
+  claim: org:mongodb-inc subprocessor_of org:weaviate-bv
+    verify: MongoDB | Storage of billing and provisioning data
+  claim: org:stripe subprocessor_of org:weaviate-bv
+    verify: Stripe | Payment processing
+  claim: org:twilio-inc subprocessor_of org:weaviate-bv
+    verify: Twilio | Email, alerts, and marketing communications
+
+twilio_8k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1447669/000119312520283451/d35452d8k.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:twilio-inc owns org:segment-io-inc
+    verify: "completed its previously announced acquisition of Segment.io, Inc."
+    verify: On November 2, 2020, Twilio Inc.
+  claim: org:twilio-inc domiciled_in jur:US
+    verify: "Delaware | 001-37806 | 26-2574840,"
+    verify: "(State or other Jurisdiction of Incorporation)."
+
+alphabet_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Alphabet
+  claim: org:alphabet-inc domiciled_in jur:US
+    verify: "Alphabet Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2025"
+
+amazon_10k  (regulatory_filing_mirror, retrieved 2026-12-01)
+  url: https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf
+  statistics that depend on it: united-states-ties
+  needs: archived primary document, from the filing itself rather than a mirror
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Amazon.com
+  claim: org:amazon.com-inc domiciled_in jur:US
+    verify: "AMAZON.COM, INC."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2025"
+
+block_10k  (regulatory_filing_mirror, retrieved 2026-12-01)
+  url: https://s29.q4cdn.com/628966176/files/doc_financials/2026/ar/Block-Inc-2025-ARS.pdf
+  statistics that depend on it: united-states-ties
+  needs: archived primary document, from the filing itself rather than a mirror
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Block
+  claim: org:block-inc domiciled_in jur:US
+    verify: "BLOCK, INC."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2025"
+
+cloudflare_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:cloudflare-inc domiciled_in jur:US
+    verify: "Cloudflare, Inc."
+    verify: "Delaware."
+    verify: "For the fiscal year ended December 31, 2025"
+
+coreweave_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:coreweave-inc domiciled_in jur:US
+    verify: "CoreWeave, Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2025"
+
+datadog_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1561550/000156459021009770/ddog-10k_20201231.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Datadog
+  claim: org:datadog-inc domiciled_in jur:US
+    verify: "Datadog, Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2020"
+
+meta_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:meta-platforms-inc domiciled_in jur:US
+    verify: "Meta Platforms, Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2025"
+
+microsoft_10k  (regulatory_filing_mirror, retrieved 2026-12-01)
+  url: https://fortune.com/company-assets/1861/quartr/annual-report-10-k-83e73ff4ec29a490befb68812eb1b111-2026-07-29-20-09-47.pdf
+  statistics that depend on it: united-states-ties
+  needs: archived primary document, from the filing itself rather than a mirror
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Microsoft
+  claim: org:microsoft-corp domiciled_in jur:US
+    verify: "MICROSOFT CORPORATION"
+    verify: "WASHINGTON"
+    verify: "For the Fiscal Year Ended June 30, 2026"
+
+mongodb_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=MongoDB
+  claim: org:mongodb-inc domiciled_in jur:US
+    verify: "MONGODB, INC."
+    verify: "Delaware"
+    verify: "For the fiscal year ended January 31, 2026"
+
+okta_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1660134/000166013421000007/okta-20210131.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Okta
+  claim: org:okta-inc domiciled_in jur:US
+    verify: "Okta, Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended January 31, 2021"
+
+paypal_10k  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:paypal-holdings-inc domiciled_in jur:US
+    verify: "PayPal Holdings, Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended December 31, 2025."
+
+pinecone_dpa  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://pinecone.io/dpa
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  alternative: https://www.pinecone.io/subprocessors/
+  alternative: https://trust.pinecone.io/
+  claim: org:pinecone-systems-inc domiciled_in jur:US
+    verify: "Pinecone Systems, Inc., a Delaware (USA) corporation"
+
+posthog_terms  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://posthog.com/terms
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:posthog-inc domiciled_in jur:US
+    verify: "the laws of the State of California, United States,"
+    verify: "where PostHog is based."
+
+snowflake_10k  (regulatory_filing_mirror, retrieved 2026-12-01)
+  url: https://s26.q4cdn.com/463892824/files/doc_financials/2025/q4/663fb935-b123-4bbb-8827-905bcbb8953c.pdf
+  statistics that depend on it: united-states-ties
+  needs: archived primary document, from the filing itself rather than a mirror
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Snowflake
+  claim: org:snowflake-inc domiciled_in jur:US
+    verify: "SNOWFLAKE INC."
+    verify: "Delaware"
+    verify: "For the fiscal year ended January 31, 2025"
+
+twilio_press  (company_statement, retrieved 2026-12-01)
+  url: https://www.twilio.com/en-us/press/releases/twilio-completes-acquisition-segment-market-leading-customer-data-platform
+  statistics that depend on it: united-states-ties
+  needs: archived primary document
+  claim: org:twilio-inc owns org:segment-io-inc
+    verify: "today announced the successful completion of its previously announced acquisition of Segment"
+    verify: "November 02, 2020"
+
+afm_adyen  (corporate_registry, retrieved 2026-12-01)
+  url: https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=188265
+  needs: archived primary document
+  claim: org:adyen-nv domiciled_in jur:NL
+    verify: Issuing institution Adyen N.V.
+    verify: Place of residence Amsterdam
+  claim: org:t-rowe-price-group-inc owns org:adyen-nv
+    verify: Person obliged to notify T. Rowe Price Group, Inc.
+    verify: Total holding4,81 %
+    verify: Date of transaction 12 feb 2026
+
+deepseek_privacy  (official_documentation, retrieved 2026-12-01)
+  url: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+  needs: archived primary document
+  claim: org:deepseek operates region:cn
+    verify: The Services are provided and controlled by Hangzhou DeepSeek Artificial Intelligence Co., Ltd.
+    verify: we directly collect, process and store your Personal Data in People's Republic of China.
+  claim: region:cn sits_in jur:CN
+    verify: People's Republic of China
+
+alibaba_20f  (regulatory_filing, retrieved 2026-12-01)
+  url: https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm
+  needs: archived primary document
+  claim: org:alibaba-group domiciled_in jur:KY
+    verify: a company incorporated in the Cayman Islands with limited liability on June 28, 1999
+    verify: Alibaba Group Holding Limited is a Cayman Islands holding company
+
+microsoft_github  (company_statement, retrieved 2026-12-01)
+  url: https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/
+  needs: archived primary document
+  claim: org:microsoft-corp owns org:github
+    verify: "Microsoft has completed its acquisition of GitHub."
+    verify: October 26, 2018
+
+mistral_dpa  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://legal.mistral.ai/terms/data-processing-addendum
+  needs: archived primary document
+  claim: org:mistral-ai domiciled_in jur:FR
+    verify: Mistral AI, a French limited joint-stock corporation, incorporated in Paris, under number 952 418 325
+
+qdrant_dpa  (contractual_disclosure, retrieved 2026-12-01)
+  url: https://cloud.qdrant.io/dpa
+  needs: archived primary document
+  claim: org:qdrant-solutions domiciled_in jur:DE
+    verify: Qdrant Solutions GmbH, Chausseestraße 86, 10115 Berlin, Germany
+
+salesforce_10k  (regulatory_filing_mirror, retrieved 2026-12-01)
+  url: https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf
+  needs: archived primary document, from the filing itself rather than a mirror
+  alternative: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Salesforce
+  claim: org:salesforce-inc domiciled_in jur:US
+    verify: "Salesforce, Inc."
+    verify: "Delaware"
+    verify: "For the fiscal year ended January 31, 2026"
+
+salesforce_slack  (company_statement, retrieved 2026-12-01)
+  url: https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/
+  needs: archived primary document
+  claim: org:salesforce-inc owns org:slack-technologies-inc
+    verify: "today announced it has completed its acquisition of Slack Technologies, Inc."
+    verify: "SAN FRANCISCO, July 21, 2021"
+
+BACKGROUND: 3 sources
+
+databricks_neon_announcement  (company_statement, retrieved 2026-12-01)
+  url: https://databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems
+  needs: archived primary document
+
+kimi_privacy  (official_documentation, retrieved 2026-12-01)
+  url: https://platform.kimi.ai/docs/agreement/userprivacy
+  needs: archived primary document
+
+openai_form  (company_statement, retrieved 2026-12-01)
+  url: https://openai.com/our-structure
+  needs: archived primary document
+
+NOT YET READ AT ALL
+
+Anthropic sub-processor list (headline): https://trust.anthropic.com/subprocessors
+  would change: replaces the third party summary behind 3 hosting claims in the model provider finding
+Pinecone sub-processor list (supporting): https://trust.pinecone.io/
+  would change: processing and infrastructure for a vector database
+Mistral sub-processor list (headline): https://trust.mistral.ai/subprocessors
+  would change: would add a sixth model provider to the infrastructure finding
+Groq sub-processor list (headline): https://trust.groq.com/subprocessors
+  would change: would add a seventh model provider
+Meta Llama hosting terms (headline): no URL found
+  would change: Meta's own model service hosting is not documented
+Moonshot / Kimi operator relationship (supporting): https://platform.kimi.ai/docs/agreement/userprivacy
+  would change: how Novascent Private Limited relates to Moonshot AI
+Qdrant sub-processor list (supporting): https://qdrant.to/trust-center
+  would change: vector database infrastructure
+Vercel sub-processor list (supporting): https://security.vercel.com
+  would change: hosting for several providers rests on Vercel
+Clerk sub-processor list (background): https://trust.clerk.com/
+  would change: identity provider processing
+Cohere full sub-processor list (supporting): https://trustcenter.cohere.com/subprocessors
+  would change: the page read shows nine entries and links to a longer list
+Proxy statements for public providers (supporting): https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=
+  would change: ownership and governance cells for every public company are still gaps

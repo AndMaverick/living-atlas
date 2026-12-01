@@ -150,3 +150,23 @@ def test_every_mapped_provider_points_at_an_organization_the_targets_know():
     atlas_orgs = {c.subject for c in load_atlas().all_claims()} | {c.object for c in load_atlas().all_claims()}
     unknown = {v: o for v, o in VENDOR_ORG.items() if o not in targets and o not in atlas_orgs}
     assert not unknown, unknown
+
+
+def test_observing_a_source_appends_history_and_resets_the_review_clock(tmp_path, monkeypatch):
+    from datetime import date
+    monkeypatch.setattr(review, "OBSERVATIONS", str(tmp_path / "OBS.jsonl"))
+    text = open(os.path.join(review.ba.SRC, "posthog_terms.txt"), encoding="utf-8").read().split("\n---\n", 1)[1]
+    a = review.observe("posthog_terms", text, "2027-06-01T00:00:00Z")
+    b = review.observe("posthog_terms", text.replace("California", "Nevada"), "2027-06-02T00:00:00Z")
+    assert a["broken"] == [] and len(b["broken"]) == 1
+    assert len(open(tmp_path / "OBS.jsonl").read().splitlines()) == 2
+    names = {r[0] for r in review.due(date(2027, 8, 1))}
+    assert "posthog_terms" not in names  # read again in June, so not due in August
+
+
+def test_the_package_imports_nothing_that_can_reach_the_network():
+    import re
+    root = os.path.dirname(dz.__file__)
+    banned = re.compile(r"^\s*(import|from)\s+(urllib|socket|requests|http|subprocess|ssl|ftplib|smtplib|telnetlib)\b", re.M)
+    hits = [f for f in os.listdir(root) if f.endswith(".py") and banned.search(open(os.path.join(root, f), encoding="utf-8").read())]
+    assert hits == []

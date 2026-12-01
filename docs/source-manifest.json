@@ -1,0 +1,2041 @@
+{
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "sources": [
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:openai-group-pbc runs_on org:microsoft-corp",
+     "passages": [
+      "\"Microsoft Corporation\"",
+      "\"Cloud infrastructure\"",
+      "\"Germany\"",
+      "\"United States\""
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc runs_on org:coreweave-inc",
+     "passages": [
+      "\"CoreWeave, Inc.\"",
+      "\"Norway\"",
+      "\"United Kingdom\""
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc runs_on org:oracle-cloud-infrastructure",
+     "passages": [
+      "\"Oracle Cloud Infrastructure\"",
+      "\"Brazil\"",
+      "\"Netherlands\""
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc runs_on org:google-llc",
+     "passages": [
+      "\"Google Cloud Platform\"",
+      "\"Finland\"",
+      "\"Singapore\""
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc.\"",
+      "\"United States\""
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc runs_on org:cerebras",
+     "passages": [
+      "\"Cerebras\"",
+      "\"United States\"",
+      "\"Canada\""
+     ]
+    }
+   ],
+   "extract": "openai_subprocessors",
+   "importance": "headline",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "openai:sub-processor-list",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-alphabet-inc",
+    "model-providers-on-amazon.com-inc",
+    "model-providers-on-microsoft-corp",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://openai.com/policies/sub-processor-list/"
+  },
+  {
+   "alternatives": [
+    "https://www.anthropic.com/subprocessors",
+    "https://trust.anthropic.com/subprocessors"
+   ],
+   "claims": [
+    {
+     "claim": "org:anthropic runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services cloud infrastructure worldwide\""
+     ]
+    },
+    {
+     "claim": "org:anthropic runs_on org:google-llc",
+     "passages": [
+      "\"Google Cloud Platform cloud infrastructure worldwide\""
+     ]
+    },
+    {
+     "claim": "org:anthropic runs_on org:microsoft-corp",
+     "passages": [
+      "\"Microsoft Azure cloud infrastructure worldwide\""
+     ]
+    }
+   ],
+   "extract": "anthropic_conductatlas",
+   "importance": "headline",
+   "needs": "archived primary document, and a first-hand source in place of the third party summary",
+   "now": "summary returned by the fetch tool",
+   "origin": "conductatlas:anthropic-sub-processors",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-alphabet-inc",
+    "model-providers-on-amazon.com-inc",
+    "model-providers-on-microsoft-corp",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "independent_reporting",
+   "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:hugging-face-sas domiciled_in jur:FR",
+     "passages": [
+      "registered in the Paris Trade and Companies Register"
+     ]
+    },
+    {
+     "claim": "org:hugging-face-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services, Inc. | Hosting/Infrastructure | United States"
+     ]
+    },
+    {
+     "claim": "org:hugging-face-inc runs_on org:google-llc",
+     "passages": [
+      "Google Cloud Platform | Hosting/Infrastructure | United States/EMEA"
+     ]
+    },
+    {
+     "claim": "org:hugging-face-inc runs_on org:ovhcloud",
+     "passages": [
+      "OVHCloud | Hosting/Infrastructure | France"
+     ]
+    }
+   ],
+   "extract": "huggingface_privacy",
+   "importance": "headline",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "huggingface:privacy-policy",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-alphabet-inc",
+    "model-providers-on-amazon.com-inc",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "official_documentation",
+   "url": "https://huggingface.co/privacy"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:cohere-inc runs_on org:google-llc",
+     "passages": [
+      "Google Cloud",
+      "Infrastructure Service Provider"
+     ]
+    },
+    {
+     "claim": "org:cohere-inc runs_on org:vercel-inc",
+     "passages": [
+      "Vercel",
+      "Web Application Hosting"
+     ]
+    },
+    {
+     "claim": "org:new-relic-inc subprocessor_of org:cohere-inc",
+     "passages": [
+      "New Relic",
+      "Platform Monitoring"
+     ]
+    },
+    {
+     "claim": "org:sentry subprocessor_of org:cohere-inc",
+     "passages": [
+      "Sentry IO",
+      "Software Delivery Platform"
+     ]
+    },
+    {
+     "claim": "org:segment-io-inc subprocessor_of org:cohere-inc",
+     "passages": [
+      "Segment",
+      "Event and Error Handling"
+     ]
+    }
+   ],
+   "extract": "cohere_trustcenter",
+   "importance": "headline",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "cohere:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:14:03Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-alphabet-inc",
+    "reach-of-alphabet-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://trustcenter.cohere.com"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:alphabet-inc owns org:google-llc",
+     "passages": [
+      "\"Google LLC\"",
+      "\"a list of subsidiaries of Alphabet Inc.\"",
+      "\"as of December 31, 2025\""
+     ]
+    },
+    {
+     "claim": "org:google-llc domiciled_in jur:US",
+     "passages": [
+      "\"Google LLC\"",
+      "Delaware"
+     ]
+    }
+   ],
+   "extract": "alphabet_ex21",
+   "importance": "headline",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "alphabet:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-alphabet-inc",
+    "reach-of-alphabet-inc",
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/googexhibit2101q42025.htm"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:amazon.com-inc owns org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc.\"",
+      "\"LIST OF SIGNIFICANT SUBSIDIARIES.\""
+     ]
+    },
+    {
+     "claim": "org:amazon-web-services-inc domiciled_in jur:US",
+     "passages": [
+      "\"Delaware\"",
+      "\"Amazon Web Services, Inc.\""
+     ]
+    }
+   ],
+   "extract": "amazon_ex21",
+   "importance": "headline",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "amazon.com:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-amazon.com-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:x-ai runs_on org:amazon-web-services-inc",
+     "passages": [
+      "AWS | Cloud infrastructure | US"
+     ]
+    },
+    {
+     "claim": "org:cloudflare-inc subprocessor_of org:x-ai",
+     "passages": [
+      "Cloudflare | Content delivery | US"
+     ]
+    }
+   ],
+   "extract": "xai_subprocessors",
+   "importance": "headline",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "xai:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:13:39Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "model-pairs-sharing-a-parent",
+    "model-providers-on-amazon.com-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://x.ai/legal/subprocessor-list"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:upstash-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services | Seattle, WA, US | Cloud provider"
+     ]
+    },
+    {
+     "claim": "org:upstash-inc runs_on org:google-llc",
+     "passages": [
+      "Google | Mountain View, CA, US | G-Suite (email, calendar, office documents); web site analytics; cloud provider"
+     ]
+    },
+    {
+     "claim": "org:upstash-inc runs_on org:cloudflare-inc",
+     "passages": [
+      "Cloudflare, Inc. | San Francisco, CA, US | Generative AI services; cloud provider"
+     ]
+    },
+    {
+     "claim": "org:upstash-inc runs_on org:vercel-inc",
+     "passages": [
+      "Vercel, Inc | Covina, CA, US | Website hosting"
+     ]
+    },
+    {
+     "claim": "org:auth0-llc subprocessor_of org:upstash-inc",
+     "passages": [
+      "Auth0 | Bellevue, WA, US | Authentication/identity provider"
+     ]
+    },
+    {
+     "claim": "org:stripe subprocessor_of org:upstash-inc",
+     "passages": [
+      "Stripe | San Francisco (address garbled) | Credit card payment"
+     ]
+    },
+    {
+     "claim": "org:posthog-inc subprocessor_of org:upstash-inc",
+     "passages": [
+      "Posthog, Inc. | San Francisco, CA, US | Customer analytics"
+     ]
+    },
+    {
+     "claim": "org:clerk subprocessor_of org:upstash-inc",
+     "passages": [
+      "Clerk, Inc. | San Francisco, CA, US | Authentication/identity provider"
+     ]
+    },
+    {
+     "claim": "org:anthropic subprocessor_of org:upstash-inc",
+     "passages": [
+      "Anthropic | San Francisco, CA, US | Generative AI services"
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc subprocessor_of org:upstash-inc",
+     "passages": [
+      "OpenAI | San Francisco, CA, US (address truncated) | Generative AI services"
+     ]
+    }
+   ],
+   "extract": "upstash_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "upstash:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:13:39Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://upstash.com/trust/subprocessors.pdf"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:stripe runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc.\"",
+      "\"Cloud service provider\"",
+      "\"United States\""
+     ]
+    },
+    {
+     "claim": "org:stripe runs_on org:amazon-internet-services-private-limited",
+     "passages": [
+      "\"Amazon Internet Services Private Limited\"",
+      "\"India\""
+     ]
+    },
+    {
+     "claim": "org:stripe runs_on org:microsoft-corp",
+     "passages": [
+      "\"Microsoft Corporation (Microsoft Azure)\"",
+      "\"Cloud Service Provider\""
+     ]
+    },
+    {
+     "claim": "org:stripe runs_on org:snowflake-inc",
+     "passages": [
+      "\"Snowflake, Inc.\"",
+      "\"Cloud Service Provider\""
+     ]
+    },
+    {
+     "claim": "org:stripe runs_on org:databricks-inc",
+     "passages": [
+      "\"Databricks, Inc.\"",
+      "\"Cloud service provider for Stripe Data Pipeline\""
+     ]
+    },
+    {
+     "claim": "org:stripe runs_on org:google-llc",
+     "passages": [
+      "\"Google LLC\"",
+      "\"Cloud service provider for Stripe Data Pipeline\""
+     ]
+    }
+   ],
+   "extract": "stripe_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "stripe:sub-processor-list",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://stripe.com/en-be/legal/service-providers"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:zilliz runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services (AWS)",
+      "Cloud infrastructure, storage, and hosting",
+      "US, CA, EU, AP (SG, JP)"
+     ]
+    },
+    {
+     "claim": "org:zilliz runs_on org:google-llc",
+     "passages": [
+      "Google Cloud Service",
+      "Cloud infrastructure, storage, and hosting",
+      "US, EU, AP (SG)"
+     ]
+    },
+    {
+     "claim": "org:zilliz runs_on org:microsoft-corp",
+     "passages": [
+      "Microsoft Azure",
+      "Cloud infrastructure, storage, and hosting",
+      "US, EU, AP (IN)"
+     ]
+    },
+    {
+     "claim": "org:auth0-llc subprocessor_of org:zilliz",
+     "passages": [
+      "Auth0 | Email address, password | Login authentication | US"
+     ]
+    },
+    {
+     "claim": "org:snowflake-inc subprocessor_of org:zilliz",
+     "passages": [
+      "Snowflake & Tableau",
+      "User behavior analysis and revenue monitoring"
+     ]
+    },
+    {
+     "claim": "org:stripe subprocessor_of org:zilliz",
+     "passages": [
+      "Stripe | Email, billing address, invoices, tax ID | Billing and payment processing | US"
+     ]
+    }
+   ],
+   "extract": "zilliz_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "zilliz:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:11:18Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://zilliz.com/trust-center/subprocessors-list"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:new-relic-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services (AWS)",
+      "\"Multiple worldwide.\""
+     ]
+    },
+    {
+     "claim": "org:new-relic-inc runs_on org:microsoft-corp",
+     "passages": [
+      "Microsoft Azure",
+      "\"Multiple Worldwide.\""
+     ]
+    },
+    {
+     "claim": "org:new-relic-inc runs_on org:google-llc",
+     "passages": [
+      "Purpose is \"Infrastructure; Cloud service provider; including AI services for intelligence features.\""
+     ]
+    },
+    {
+     "claim": "org:new-relic-inc runs_on org:cloudflare-inc",
+     "passages": [
+      "CloudFlare (traffic routing and security)"
+     ]
+    },
+    {
+     "claim": "org:new-relic-inc runs_on org:fastly-inc",
+     "passages": [
+      "Fastly (traffic routing)"
+     ]
+    }
+   ],
+   "extract": "newrelic_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "newrelic:sub-processor-list",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://newrelic.com/sub-processors"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:vercel-inc domiciled_in jur:US",
+     "passages": [
+      "Vercel Inc., a Delaware corporation."
+     ]
+    },
+    {
+     "claim": "org:vercel-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services (AWS):** Operates the Services and hosts Customer Data and backups"
+     ]
+    },
+    {
+     "claim": "org:vercel-inc runs_on org:microsoft-corp",
+     "passages": [
+      "Microsoft Azure:** Hosts the Services and backups"
+     ]
+    },
+    {
+     "claim": "org:vercel-inc runs_on org:google-llc",
+     "passages": [
+      "Google Cloud Platform (GCP):** Hosts the Services and backups"
+     ]
+    }
+   ],
+   "extract": "vercel_dpa",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "vercel:dpa",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://vercel.com/legal/dpa"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:datadog-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc.\"",
+      "\"Infrastructure services\"",
+      "Australia",
+      "United Kingdom"
+     ]
+    },
+    {
+     "claim": "org:datadog-inc runs_on org:google-llc",
+     "passages": [
+      "\"Google LLC\"",
+      "\"Infrastructure services\"",
+      "Germany"
+     ]
+    },
+    {
+     "claim": "org:datadog-inc runs_on org:microsoft-corp",
+     "passages": [
+      "\"Microsoft Corporation (Azure)\"",
+      "\"Infrastructure services\""
+     ]
+    }
+   ],
+   "extract": "datadog_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "datadog:sub-processor-list",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://datadoghq.com/ja/legal/subprocessors"
+  },
+  {
+   "alternatives": [
+    "https://www.pinecone.io/subprocessors/"
+   ],
+   "claims": [
+    {
+     "claim": "org:pinecone-systems-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds\""
+     ]
+    },
+    {
+     "claim": "org:pinecone-systems-inc runs_on org:microsoft-corp",
+     "passages": [
+      "\"released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds\""
+     ]
+    },
+    {
+     "claim": "org:pinecone-systems-inc runs_on org:google-llc",
+     "passages": [
+      "\"released its proprietary cloud lock by adding support for the AWS, Azure and Google clouds\""
+     ]
+    }
+   ],
+   "extract": "pinecone_blocksandfiles",
+   "importance": "supporting",
+   "needs": "archived primary document, and a first-hand source in place of the third party summary",
+   "now": "summary returned by the fetch tool",
+   "origin": "blocksandfiles:pinecone-2026-09-24",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "independent_reporting",
+   "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:okta-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services, Inc.",
+      "hosting and cloud infrastructure",
+      "\"Standard Service \u2013 USA\""
+     ]
+    },
+    {
+     "claim": "org:okta-inc runs_on org:google-llc",
+     "passages": [
+      "Google, Inc.",
+      "Okta Identity Governance and Privileged Access"
+     ]
+    },
+    {
+     "claim": "org:okta-inc runs_on org:mongodb-inc",
+     "passages": [
+      "MongoDB, Inc.",
+      "Privileged Access"
+     ]
+    },
+    {
+     "claim": "org:auth0-llc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Public Cloud: USA, Canada, United Kingdom, European Union, Japan, Australia.\"",
+      "Auth0, LLC"
+     ]
+    },
+    {
+     "claim": "org:auth0-llc runs_on org:microsoft-corp",
+     "passages": [
+      "\"a regional failover component is hosted on Microsoft Azure\""
+     ]
+    },
+    {
+     "claim": "org:auth0-llc runs_on org:cloudflare-inc",
+     "passages": [
+      "Cloudflare, Inc.",
+      "\"Global.\"",
+      "not core hosting"
+     ]
+    }
+   ],
+   "extract": "okta_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "okta:sub-processor-list",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:supabase-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc Provision of hosting services\""
+     ]
+    },
+    {
+     "claim": "org:supabase-inc runs_on org:cloudflare-inc",
+     "passages": [
+      "\"Cloudflare, Inc Provision of hosting services\""
+     ]
+    },
+    {
+     "claim": "org:supabase-inc runs_on org:google-llc",
+     "passages": [
+      "\"Google, LLC Provision of hosting services\""
+     ]
+    },
+    {
+     "claim": "org:supabase-inc runs_on org:fly-io-inc",
+     "passages": [
+      "\"Fly.io, Inc Provision of hosting services\""
+     ]
+    },
+    {
+     "claim": "org:supabase-inc runs_on org:vercel-inc",
+     "passages": [
+      "\"Vercel, Inc Provision of hosting services\""
+     ]
+    },
+    {
+     "claim": "org:supabase-inc runs_on org:upstash-inc",
+     "passages": [
+      "\"Upstash, Inc Provision of serverless data hosting services\""
+     ]
+    }
+   ],
+   "extract": "supabase_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "supabase:sub-processor-list",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:chroma runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services (AWS) | Cloud Infrastructure | USA"
+     ]
+    },
+    {
+     "claim": "org:chroma runs_on org:google-llc",
+     "passages": [
+      "Google Cloud Platform (GCP) | Cloud Infrastructure | EU"
+     ]
+    },
+    {
+     "claim": "org:chroma runs_on org:vercel-inc",
+     "passages": [
+      "Vercel | Web Hosting"
+     ]
+    },
+    {
+     "claim": "org:stripe subprocessor_of org:chroma",
+     "passages": [
+      "Stripe | Payment Processing | USA"
+     ]
+    },
+    {
+     "claim": "org:posthog-inc subprocessor_of org:chroma",
+     "passages": [
+      "PostHog | Product Analytics | USA & EU"
+     ]
+    }
+   ],
+   "extract": "chroma_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "chroma:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:11:18Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://www.trychroma.com/subprocessors"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:sentry runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc.\"",
+      "\"Cloud infrastructure services.\"",
+      "\"European Union\" and \"United States.\""
+     ]
+    },
+    {
+     "claim": "org:sentry runs_on org:cloudflare-inc",
+     "passages": [
+      "\"Cloudflare, Inc.\"",
+      "\"Cloud infrastructure services.\""
+     ]
+    },
+    {
+     "claim": "org:sentry runs_on org:google-llc",
+     "passages": [
+      "\"Google LLC (Google Cloud Platform)\"",
+      "\"Cloud infrastructure services.\""
+     ]
+    }
+   ],
+   "extract": "sentry_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "sentry:sub-processor-list",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-alphabet-inc",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://sentry.io/legal/subprocessors"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:resend runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc. (USA): Third party hosting and sending provider\""
+     ]
+    },
+    {
+     "claim": "org:resend runs_on org:vercel-inc",
+     "passages": [
+      "\"Vercel Inc. (USA): Server hosting\""
+     ]
+    },
+    {
+     "claim": "org:resend runs_on org:planetscale-inc",
+     "passages": [
+      "\"PlanetScale, Inc. (USA): Database hosting\""
+     ]
+    },
+    {
+     "claim": "org:resend runs_on org:datadog-inc",
+     "passages": [
+      "\"Datadog, Inc. (USA): Infrastructure monitoring\""
+     ]
+    },
+    {
+     "claim": "org:resend runs_on org:cloudflare-inc",
+     "passages": [
+      "\"Cloudflare, Inc. (USA): Web application firewall\""
+     ]
+    }
+   ],
+   "extract": "resend_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "resend:sub-processor-list",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://resend.com/legal/subprocessors.md"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:plaid-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "store data in AWS regions located in the United States"
+     ]
+    }
+   ],
+   "extract": "plaid_eusa",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "plaid:legal-policy",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "official_documentation",
+   "url": "https://plaid.com/legal/end-user-services-agreement/"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:posthog-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "\"Amazon Web Services, Inc.\"",
+      "\"Cloud storage of PostHog Cloud data.\"",
+      "\"USA (PostHog US Cloud) or Germany (PostHog EU Cloud)\""
+     ]
+    }
+   ],
+   "extract": "posthog_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "posthog:sub-processor-list",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "reach-of-amazon.com-inc",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://posthog.com/subprocessors"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:databricks-inc runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Amazon Web Services, Inc. | Cloud hosting | United States | Customer selected (Geo-based)"
+     ]
+    },
+    {
+     "claim": "org:databricks-inc runs_on org:google-llc",
+     "passages": [
+      "Google LLC | Cloud hosting | United States | Customer selected (Geo-based)"
+     ]
+    },
+    {
+     "claim": "org:databricks-inc runs_on org:microsoft-corp",
+     "passages": [
+      "Microsoft Corporation | Cloud hosting | United States | Customer selected (Geo-based)"
+     ]
+    },
+    {
+     "claim": "org:databricks-inc runs_on org:oracle-corp",
+     "passages": [
+      "Oracle Corporation | Cloud hosting | United States | Customer selected (Geo-based)"
+     ]
+    },
+    {
+     "claim": "org:anthropic subprocessor_of org:databricks-inc",
+     "passages": [
+      "Anthropic, PBC | AI-backed services | United States | Customer selected"
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc subprocessor_of org:databricks-inc",
+     "passages": [
+      "OpenAI, L.L.C. | AI-backed services | United States | Customer selected"
+     ]
+    },
+    {
+     "claim": "org:twilio-inc subprocessor_of org:databricks-inc",
+     "passages": [
+      "Twilio Inc. | Customer messaging, including in-product and email | United States"
+     ]
+    }
+   ],
+   "extract": "databricks_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "databricks:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:13:39Z",
+   "statistics": [
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://www.databricks.com/subprocessors"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:grafana-labs runs_on org:alphabet-inc",
+     "passages": [
+      "Alphabet Inc., Google (GCP) | USA (Default)* | Infrastructure and cloud hosting"
+     ]
+    },
+    {
+     "claim": "org:grafana-labs runs_on org:amazon.com-inc",
+     "passages": [
+      "Amazon.com Inc. (AWS) | USA (Default)* | Infrastructure and cloud hosting"
+     ]
+    },
+    {
+     "claim": "org:grafana-labs runs_on org:microsoft-corp",
+     "passages": [
+      "Microsoft Corporation (Azure) | USA (Default)* | Infrastructure and cloud hosting"
+     ]
+    },
+    {
+     "claim": "org:anthropic subprocessor_of org:grafana-labs",
+     "passages": [
+      "Anthropic | USA (Default) | Optional AI feature"
+     ]
+    },
+    {
+     "claim": "org:openai-group-pbc subprocessor_of org:grafana-labs",
+     "passages": [
+      "OpenAI | USA (Default) | Optional AI feature"
+     ]
+    },
+    {
+     "claim": "org:twilio-inc subprocessor_of org:grafana-labs",
+     "passages": [
+      "Twilio Inc. (Sendgrid) | USA (Default) | Email and SaaS alerting"
+     ]
+    }
+   ],
+   "extract": "grafana_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "grafana:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:13:39Z",
+   "statistics": [
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://grafana.com/legal/list-of-subprocessors/"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:openai-foundation owns org:openai-group-pbc",
+     "passages": [
+      "\"the OpenAI Foundation holds a 26% equity stake in OpenAI Group.\"",
+      "\"The OpenAI Foundation continues to control the OpenAI Group.\"",
+      "\"announced on October 28, 2025.\""
+     ]
+    },
+    {
+     "claim": "org:openai-foundation governs org:openai-group-pbc",
+     "passages": [
+      "\"The OpenAI Foundation continues to control the OpenAI Group.\"",
+      "\"appoints all members of the board of directors of OpenAI Group.\"",
+      "\"announced on October 28, 2025.\""
+     ]
+    },
+    {
+     "claim": "org:microsoft-corp owns org:openai-group-pbc",
+     "passages": [
+      "\"Microsoft holds roughly 27% of OpenAI Group.\"",
+      "\"announced on October 28, 2025.\""
+     ]
+    }
+   ],
+   "extract": "openai_structure",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "openai:structure",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "reach-of-microsoft-corp",
+    "united-states-ties"
+   ],
+   "tier": "company_statement",
+   "url": "https://openai.com/our-structure"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Oracle"
+   ],
+   "claims": [
+    {
+     "claim": "org:oracle-corp domiciled_in jur:US",
+     "passages": [
+      "\"Oracle Corporation\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended May 31, 2026\""
+     ]
+    },
+    {
+     "claim": "org:oracle-corp owns org:oracle-cloud-infrastructure",
+     "passages": [
+      "\"Oracle cloud offerings include Oracle Cloud Applications (OCA) and Oracle Cloud Infrastructure (OCI,\""
+     ]
+    }
+   ],
+   "extract": "oracle_10k",
+   "importance": "supporting",
+   "needs": "archived primary document, from the filing itself rather than a mirror",
+   "now": "summary returned by the fetch tool",
+   "origin": "oracle:fy2026-annual-report",
+   "retrieved_at": "2026-12-01T07:09:48Z",
+   "statistics": [
+    "infrastructure-coverage",
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing_mirror",
+   "url": "https://fortune.com/company-assets/1744/quartr/annual-report-10-k-13b73e9da8dc7704ee6eb61cab54860c-2026-06-22-20-13-49.pdf"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:snowflake-inc subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Snowflake, Inc.\"",
+      "\"Data warehousing\""
+     ]
+    },
+    {
+     "claim": "org:taskus-llc subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"TaskUs, LLC\"",
+      "\"Customer support\"",
+      "\"Moderation of content\"",
+      "\"Philippines\""
+     ]
+    },
+    {
+     "claim": "org:salesforce subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Salesforce\"",
+      "\"Customer support\"",
+      "\"United Arab Emirates\""
+     ]
+    },
+    {
+     "claim": "org:pylon-labs subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Pylon Labs\"",
+      "\"Customer support\""
+     ]
+    },
+    {
+     "claim": "org:accenture-international-limited subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Accenture International Limited\"",
+      "\"Moderation of content\"",
+      "\"Philippines\""
+     ]
+    },
+    {
+     "claim": "org:fivetran-inc subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Fivetran, Inc.\"",
+      "\"ETL provider\""
+     ]
+    },
+    {
+     "claim": "org:cinder-technologies-inc subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Cinder Technologies, Inc.\"",
+      "\"Platform for content moderation\""
+     ]
+    },
+    {
+     "claim": "org:workos-inc subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"WorkOS, Inc.\"",
+      "\"Cross-domain identity management\""
+     ]
+    },
+    {
+     "claim": "org:merge-api-inc subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Merge API, Inc.\"",
+      "\"Infrastructure management\""
+     ]
+    },
+    {
+     "claim": "org:cloudflare-ltd subprocessor_of org:openai-group-pbc",
+     "passages": [
+      "\"Cloudflare, Ltd.\"",
+      "\"Content delivery network provider\"",
+      "\"Web Hosting\""
+     ]
+    }
+   ],
+   "extract": "openai_processors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "openai:sub-processor-list",
+   "retrieved_at": "2026-12-01T06:55:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://openai.com/policies/sub-processor-list/"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:weaviate-bv runs_on org:amazon-web-services-inc",
+     "passages": [
+      "Primary Hosting (customer-selected) | Amazon Web Services",
+      "Cloud infrastructure and hosting"
+     ]
+    },
+    {
+     "claim": "org:weaviate-bv runs_on org:microsoft-corp",
+     "passages": [
+      "Primary Hosting (customer-selected) | Microsoft Azure",
+      "Cloud infrastructure and hosting"
+     ]
+    },
+    {
+     "claim": "org:weaviate-bv runs_on org:google-llc",
+     "passages": [
+      "Primary Hosting (customer-selected) | Google Cloud Platform",
+      "Cloud infrastructure and hosting"
+     ]
+    },
+    {
+     "claim": "org:mongodb-inc subprocessor_of org:weaviate-bv",
+     "passages": [
+      "MongoDB | Storage of billing and provisioning data"
+     ]
+    },
+    {
+     "claim": "org:stripe subprocessor_of org:weaviate-bv",
+     "passages": [
+      "Stripe | Payment processing"
+     ]
+    },
+    {
+     "claim": "org:twilio-inc subprocessor_of org:weaviate-bv",
+     "passages": [
+      "Twilio | Email, alerts, and marketing communications"
+     ]
+    }
+   ],
+   "extract": "weaviate_subprocessors",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "weaviate:subprocessor-list",
+   "retrieved_at": "2026-12-01T07:11:18Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://weaviate.io/subprocessors"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:twilio-inc owns org:segment-io-inc",
+     "passages": [
+      "\"completed its previously announced acquisition of Segment.io, Inc.\"",
+      "On November 2, 2020, Twilio Inc."
+     ]
+    },
+    {
+     "claim": "org:twilio-inc domiciled_in jur:US",
+     "passages": [
+      "\"Delaware | 001-37806 | 26-2574840,\"",
+      "\"(State or other Jurisdiction of Incorporation).\""
+     ]
+    }
+   ],
+   "extract": "twilio_8k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "twilio:segment-acquisition-2020-11-02",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1447669/000119312520283451/d35452d8k.htm"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Alphabet"
+   ],
+   "claims": [
+    {
+     "claim": "org:alphabet-inc domiciled_in jur:US",
+     "passages": [
+      "\"Alphabet Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "alphabet_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "alphabet:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T06:43:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Amazon.com"
+   ],
+   "claims": [
+    {
+     "claim": "org:amazon.com-inc domiciled_in jur:US",
+     "passages": [
+      "\"AMAZON.COM, INC.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "amazon_10k",
+   "importance": "supporting",
+   "needs": "archived primary document, from the filing itself rather than a mirror",
+   "now": "summary returned by the fetch tool",
+   "origin": "amazon.com:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T06:43:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing_mirror",
+   "url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Block"
+   ],
+   "claims": [
+    {
+     "claim": "org:block-inc domiciled_in jur:US",
+     "passages": [
+      "\"BLOCK, INC.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "block_10k",
+   "importance": "supporting",
+   "needs": "archived primary document, from the filing itself rather than a mirror",
+   "now": "summary returned by the fetch tool",
+   "origin": "block:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T07:09:16Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing_mirror",
+   "url": "https://s29.q4cdn.com/628966176/files/doc_financials/2026/ar/Block-Inc-2025-ARS.pdf"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:cloudflare-inc domiciled_in jur:US",
+     "passages": [
+      "\"Cloudflare, Inc.\"",
+      "\"Delaware.\"",
+      "\"For the fiscal year ended December 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "cloudflare_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "cloudflare:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T06:43:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:coreweave-inc domiciled_in jur:US",
+     "passages": [
+      "\"CoreWeave, Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "coreweave_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "coreweave:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T07:14:53Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Datadog"
+   ],
+   "claims": [
+    {
+     "claim": "org:datadog-inc domiciled_in jur:US",
+     "passages": [
+      "\"Datadog, Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2020\""
+     ]
+    }
+   ],
+   "extract": "datadog_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "datadog:fy2020-annual-report",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156459021009770/ddog-10k_20201231.htm"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:meta-platforms-inc domiciled_in jur:US",
+     "passages": [
+      "\"Meta Platforms, Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "meta_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "meta:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T07:09:16Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Microsoft"
+   ],
+   "claims": [
+    {
+     "claim": "org:microsoft-corp domiciled_in jur:US",
+     "passages": [
+      "\"MICROSOFT CORPORATION\"",
+      "\"WASHINGTON\"",
+      "\"For the Fiscal Year Ended June 30, 2026\""
+     ]
+    }
+   ],
+   "extract": "microsoft_10k",
+   "importance": "supporting",
+   "needs": "archived primary document, from the filing itself rather than a mirror",
+   "now": "summary returned by the fetch tool",
+   "origin": "microsoft:fy2026-annual-report",
+   "retrieved_at": "2026-12-01T06:43:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing_mirror",
+   "url": "https://fortune.com/company-assets/1861/quartr/annual-report-10-k-83e73ff4ec29a490befb68812eb1b111-2026-07-29-20-09-47.pdf"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=MongoDB"
+   ],
+   "claims": [
+    {
+     "claim": "org:mongodb-inc domiciled_in jur:US",
+     "passages": [
+      "\"MONGODB, INC.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended January 31, 2026\""
+     ]
+    }
+   ],
+   "extract": "mongodb_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "mongodb:fy2026-annual-report",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Okta"
+   ],
+   "claims": [
+    {
+     "claim": "org:okta-inc domiciled_in jur:US",
+     "passages": [
+      "\"Okta, Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended January 31, 2021\""
+     ]
+    }
+   ],
+   "extract": "okta_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "okta:fy2021-annual-report",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013421000007/okta-20210131.htm"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:paypal-holdings-inc domiciled_in jur:US",
+     "passages": [
+      "\"PayPal Holdings, Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended December 31, 2025.\""
+     ]
+    }
+   ],
+   "extract": "paypal_10k",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "paypal:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T07:09:16Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm"
+  },
+  {
+   "alternatives": [
+    "https://www.pinecone.io/subprocessors/",
+    "https://trust.pinecone.io/"
+   ],
+   "claims": [
+    {
+     "claim": "org:pinecone-systems-inc domiciled_in jur:US",
+     "passages": [
+      "\"Pinecone Systems, Inc., a Delaware (USA) corporation\""
+     ]
+    }
+   ],
+   "extract": "pinecone_dpa",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "pinecone:dpa",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://pinecone.io/dpa"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:posthog-inc domiciled_in jur:US",
+     "passages": [
+      "\"the laws of the State of California, United States,\"",
+      "\"where PostHog is based.\""
+     ]
+    }
+   ],
+   "extract": "posthog_terms",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "posthog:terms",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "contractual_disclosure",
+   "url": "https://posthog.com/terms"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Snowflake"
+   ],
+   "claims": [
+    {
+     "claim": "org:snowflake-inc domiciled_in jur:US",
+     "passages": [
+      "\"SNOWFLAKE INC.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended January 31, 2025\""
+     ]
+    }
+   ],
+   "extract": "snowflake_10k",
+   "importance": "supporting",
+   "needs": "archived primary document, from the filing itself rather than a mirror",
+   "now": "summary returned by the fetch tool",
+   "origin": "snowflake:fy2025-annual-report",
+   "retrieved_at": "2026-12-01T07:00:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "regulatory_filing_mirror",
+   "url": "https://s26.q4cdn.com/463892824/files/doc_financials/2025/q4/663fb935-b123-4bbb-8827-905bcbb8953c.pdf"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:twilio-inc owns org:segment-io-inc",
+     "passages": [
+      "\"today announced the successful completion of its previously announced acquisition of Segment\"",
+      "\"November 02, 2020\""
+     ]
+    }
+   ],
+   "extract": "twilio_press",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "twilio:segment-acquisition-2020-11-02",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [
+    "united-states-ties"
+   ],
+   "tier": "company_statement",
+   "url": "https://www.twilio.com/en-us/press/releases/twilio-completes-acquisition-segment-market-leading-customer-data-platform"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:adyen-nv domiciled_in jur:NL",
+     "passages": [
+      "Issuing institution Adyen N.V.",
+      "Place of residence Amsterdam"
+     ]
+    },
+    {
+     "claim": "org:t-rowe-price-group-inc owns org:adyen-nv",
+     "passages": [
+      "Person obliged to notify T. Rowe Price Group, Inc.",
+      "Total holding4,81 %",
+      "Date of transaction 12 feb 2026"
+     ]
+    }
+   ],
+   "extract": "afm_adyen",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "afm:substantial-holdings-adyen",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [],
+   "tier": "corporate_registry",
+   "url": "https://www.afm.nl/en/sector/registers/meldingenregisters/substantiele-deelnemingen/details?id=188265"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:deepseek operates region:cn",
+     "passages": [
+      "The Services are provided and controlled by Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "we directly collect, process and store your Personal Data in People's Republic of China."
+     ]
+    },
+    {
+     "claim": "region:cn sits_in jur:CN",
+     "passages": [
+      "People's Republic of China"
+     ]
+    }
+   ],
+   "extract": "deepseek_privacy",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "deepseek:privacy-policy",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [],
+   "tier": "official_documentation",
+   "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:alibaba-group domiciled_in jur:KY",
+     "passages": [
+      "a company incorporated in the Cayman Islands with limited liability on June 28, 1999",
+      "Alibaba Group Holding Limited is a Cayman Islands holding company"
+     ]
+    }
+   ],
+   "extract": "alibaba_20f",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "alibaba:fy2026-annual-report",
+   "retrieved_at": "2026-12-01T07:14:53Z",
+   "statistics": [],
+   "tier": "regulatory_filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:microsoft-corp owns org:github",
+     "passages": [
+      "\"Microsoft has completed its acquisition of GitHub.\"",
+      "October 26, 2018"
+     ]
+    }
+   ],
+   "extract": "microsoft_github",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "microsoft:github-acquisition-2018",
+   "retrieved_at": "2026-12-01T06:40:00Z",
+   "statistics": [],
+   "tier": "company_statement",
+   "url": "https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:mistral-ai domiciled_in jur:FR",
+     "passages": [
+      "Mistral AI, a French limited joint-stock corporation, incorporated in Paris, under number 952 418 325"
+     ]
+    }
+   ],
+   "extract": "mistral_dpa",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "mistral:dpa",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [],
+   "tier": "contractual_disclosure",
+   "url": "https://legal.mistral.ai/terms/data-processing-addendum"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:qdrant-solutions domiciled_in jur:DE",
+     "passages": [
+      "Qdrant Solutions GmbH, Chausseestra\u00dfe 86, 10115 Berlin, Germany"
+     ]
+    }
+   ],
+   "extract": "qdrant_dpa",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "qdrant:dpa",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [],
+   "tier": "contractual_disclosure",
+   "url": "https://cloud.qdrant.io/dpa"
+  },
+  {
+   "alternatives": [
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=Salesforce"
+   ],
+   "claims": [
+    {
+     "claim": "org:salesforce-inc domiciled_in jur:US",
+     "passages": [
+      "\"Salesforce, Inc.\"",
+      "\"Delaware\"",
+      "\"For the fiscal year ended January 31, 2026\""
+     ]
+    }
+   ],
+   "extract": "salesforce_10k",
+   "importance": "supporting",
+   "needs": "archived primary document, from the filing itself rather than a mirror",
+   "now": "summary returned by the fetch tool",
+   "origin": "salesforce:fy2026-annual-report",
+   "retrieved_at": "2026-12-01T07:09:16Z",
+   "statistics": [],
+   "tier": "regulatory_filing_mirror",
+   "url": "https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf"
+  },
+  {
+   "alternatives": [],
+   "claims": [
+    {
+     "claim": "org:salesforce-inc owns org:slack-technologies-inc",
+     "passages": [
+      "\"today announced it has completed its acquisition of Slack Technologies, Inc.\"",
+      "\"SAN FRANCISCO, July 21, 2021\""
+     ]
+    }
+   ],
+   "extract": "salesforce_slack",
+   "importance": "supporting",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "salesforce:slack-acquisition-2021-07-21",
+   "retrieved_at": "2026-12-01T07:09:48Z",
+   "statistics": [],
+   "tier": "company_statement",
+   "url": "https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/"
+  },
+  {
+   "alternatives": [],
+   "claims": [],
+   "extract": "databricks_neon_announcement",
+   "importance": "background",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "databricks:neon-announcement-2025-05-14",
+   "retrieved_at": "2026-12-01T07:13:19Z",
+   "statistics": [],
+   "tier": "company_statement",
+   "url": "https://databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems"
+  },
+  {
+   "alternatives": [],
+   "claims": [],
+   "extract": "kimi_privacy",
+   "importance": "background",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "kimi:privacy-policy",
+   "retrieved_at": "2026-12-01T07:18:02Z",
+   "statistics": [],
+   "tier": "official_documentation",
+   "url": "https://platform.kimi.ai/docs/agreement/userprivacy"
+  },
+  {
+   "alternatives": [],
+   "claims": [],
+   "extract": "openai_form",
+   "importance": "background",
+   "needs": "archived primary document",
+   "now": "summary returned by the fetch tool",
+   "origin": "openai:structure",
+   "retrieved_at": "2026-12-01T06:55:00Z",
+   "statistics": [],
+   "tier": "company_statement",
+   "url": "https://openai.com/our-structure"
+  }
+ ],
+ "unread": [
+  {
+   "importance": "headline",
+   "source": "Anthropic sub-processor list",
+   "url": "https://trust.anthropic.com/subprocessors",
+   "would_change": "replaces the third party summary behind 3 hosting claims in the model provider finding"
+  },
+  {
+   "importance": "supporting",
+   "source": "Pinecone sub-processor list",
+   "url": "https://trust.pinecone.io/",
+   "would_change": "processing and infrastructure for a vector database"
+  },
+  {
+   "importance": "headline",
+   "source": "Mistral sub-processor list",
+   "url": "https://trust.mistral.ai/subprocessors",
+   "would_change": "would add a sixth model provider to the infrastructure finding"
+  },
+  {
+   "importance": "headline",
+   "source": "Groq sub-processor list",
+   "url": "https://trust.groq.com/subprocessors",
+   "would_change": "would add a seventh model provider"
+  },
+  {
+   "importance": "headline",
+   "source": "Meta Llama hosting terms",
+   "url": "",
+   "would_change": "Meta's own model service hosting is not documented"
+  },
+  {
+   "importance": "supporting",
+   "source": "Moonshot / Kimi operator relationship",
+   "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
+   "would_change": "how Novascent Private Limited relates to Moonshot AI"
+  },
+  {
+   "importance": "supporting",
+   "source": "Qdrant sub-processor list",
+   "url": "https://qdrant.to/trust-center",
+   "would_change": "vector database infrastructure"
+  },
+  {
+   "importance": "supporting",
+   "source": "Vercel sub-processor list",
+   "url": "https://security.vercel.com",
+   "would_change": "hosting for several providers rests on Vercel"
+  },
+  {
+   "importance": "background",
+   "source": "Clerk sub-processor list",
+   "url": "https://trust.clerk.com/",
+   "would_change": "identity provider processing"
+  },
+  {
+   "importance": "supporting",
+   "source": "Cohere full sub-processor list",
+   "url": "https://trustcenter.cohere.com/subprocessors",
+   "would_change": "the page read shows nine entries and links to a longer list"
+  },
+  {
+   "importance": "supporting",
+   "source": "Proxy statements for public providers",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K&company=",
+   "would_change": "ownership and governance cells for every public company are still gaps"
+  }
+ ]
+}
