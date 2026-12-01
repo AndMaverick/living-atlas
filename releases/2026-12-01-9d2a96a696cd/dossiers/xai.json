@@ -1,0 +1,24 @@
+{
+ "category": "model",
+ "org": "org:x-ai",
+ "provider": "xAI",
+ "relationships": {
+  "governance": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "jurisdiction": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "ownership": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "processing": {
+   "reason": "not yet documented",
+   "state": "gap"
+  }
+ },
+ "researched": "2026-12-01"
+}

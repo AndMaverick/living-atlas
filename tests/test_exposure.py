@@ -106,7 +106,7 @@ def test_history_shows_a_change_the_repo_did_not_make():
 
 def test_before_the_acquisition_nothing_is_claimed():
     exp = build(["Segment"], load_atlas(), "2020-10-01")
-    assert exp.vendors == () and exp.unknown == ("Segment",)
+    assert exp.vendors == () and exp.undocumented == ("Segment",) and exp.unknown == ()
 
 
 def test_hosting_location_versus_owner_domicile_is_a_crossing():

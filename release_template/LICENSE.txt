@@ -1,6 +1,6 @@
 sovereign.map Commercial Software Licence
 
-Copyright (c) AndMaverick LLC. All rights reserved.
+Copyright (c) 2026 AndMaverick LLC. All rights reserved.
 
 This licence is between AndMaverick LLC ("AndMaverick") and the person or organisation that obtained this package through an authorised distributor ("you"). By installing or using the package you accept it. If you do not accept it, do not install or use the package.
 

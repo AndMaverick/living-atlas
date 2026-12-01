@@ -127,6 +127,7 @@ class Exposure:
     own: tuple = ()            # the repo places this vendor's resources in one jurisdiction; its operator is domiciled in another
     lineage: tuple = ()        # plain sentences: who owns whom, since when, how sure
     convergence: tuple = ()    # (category, vendors, parents): look independent, rest on the same infrastructure
+    undocumented: tuple = ()   # vendors the Atlas knows, with no relationship documented to the evidence standard yet
     crossings: tuple = ()      # a host stores data where the repo places it, and sits under a parent domiciled elsewhere
 
 
@@ -202,7 +203,7 @@ def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, pla
     as_of = as_of or date.today().isoformat()
     placed = tuple(sorted(set(placed)))
     placed_by = placed_by or {}
-    vendors, unknown, lineage = [], [], []
+    vendors, unknown, lineage, undocumented = [], [], [], []
     for name in sorted(set(vendor_names)):
         org = VENDOR_ORG.get(name)
         if not org:
@@ -214,7 +215,7 @@ def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, pla
         orgs = _orgs_in(node)
         dom = tuple((c.subject, c.object.split(":", 1)[1], c.attr("state", ""), c.id) for c in _domicile_claims(atlas, orgs, as_of))
         if not anything:
-            unknown.append(name)
+            undocumented.append(name)
             continue
         procs = tuple(sorted((c.subject, c.attr("purpose", ""), c.id) for c in atlas.true_at(as_of, predicate="subprocessor_of", obj=org)))
         vendors.append(Vendor(name, org, True, tuple(ultimate_parents(node)), _owner_stakes(node), dom, hosts, procs))
@@ -287,7 +288,7 @@ def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, pla
         elsewhere = [d for d in v.domiciles if not any(_same(d[1], j) for j in here)]
         if elsewhere:
             own.append((v.name, tuple(here), tuple(elsewhere)))
-    return Exposure(as_of, tuple(vendors), tuple(unknown), tuple(groups), reach, outside, placed, tuple(own), tuple(lineage), _convergence(vendors, categories or {}), tuple(crossings))
+    return Exposure(as_of, tuple(vendors), tuple(unknown), tuple(groups), reach, outside, placed, tuple(own), tuple(lineage), _convergence(vendors, categories or {}), tuple(undocumented), tuple(crossings))
 
 
 def _convergence(vendors: list, categories: dict) -> tuple:
@@ -392,3 +393,13 @@ def _list(items) -> str:
     if len(items) <= 1:
         return "".join(items)
     return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def gaps_text(unknown: tuple, undocumented: tuple) -> str:
+    """One or two plain sentences about providers the repository uses that the snapshot cannot say anything about."""
+    out = []
+    if undocumented:
+        out.append(f"In the Atlas, with no ownership, hosting or processing relationship documented to its evidence standard yet: {unknown_text(undocumented)}.")
+    if unknown:
+        out.append(f"Seen in the repository, not linked to an Atlas record: {unknown_text(unknown)}.")
+    return " ".join(out)

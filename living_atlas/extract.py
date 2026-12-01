@@ -84,6 +84,10 @@ JS_CLIENT = re.compile(r"\bnew\s+(" + "|".join(sorted(CLIENTS, key=len, reverse=
 BOTO = re.compile(r"\bboto3\.(client|resource|Session)\(\s*(?:[\"']([\w-]+)[\"'])?")
 URL = re.compile(r"https?://(?:[^\s/@'\"]+@)?([A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,})")
 QUOTED_HOST = re.compile(r"""["']([A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,})["']""")
+# A region or location is written down, but not one this product can place (for example a Google Cloud region).
+UNPLACED_REGION = re.compile(
+    r"""(?i)\b(region|region_name|location|zone)\b["']?\s*[:=]\s*["']?"""
+    r"""((?:us|europe|asia|australia|southamerica|northamerica|me|africa|eu|ap|sa|ca)-[a-z]+\d{1,2}(?:-[a-f])?)(?![a-z0-9-])""")
 REPLICA = re.compile(r"(?i)(replica|replicat|backup|disaster|failover|(?<![a-z0-9])dr(?![a-z0-9])|cross[_-]region|standby|secondary)")
 INTERNAL_SUFFIXES = (".internal", ".svc", ".cluster.local", ".lan", ".local")
 # Services people use without ever writing a vendor name in their own code.
@@ -305,6 +309,10 @@ def scan_text(rel: str, text: str) -> list:
                 is_default = bool(DEFAULT_BEFORE.search(before)) or bool(EXAMPLE_FILE.search(rel))
                 out.append(_ev("region", rel, n, line, provider=info.provider, code=info.code, jur=info.jur or "",
                                replica=bool(hint), hint=hint.group(0).lower() if hint else "", default=is_default))
+        if not regions:
+            m = UNPLACED_REGION.search(line)
+            if m:
+                out.append(_ev("region_unplaced", rel, n, line, value=m.group(2).lower()))
         if "." in line and ("://" in line or "'" in line or '"' in line):
             hosts = [m.group(1).lower() for m in URL.finditer(line)] if "://" in line else []
             if "'" in line or '"' in line:

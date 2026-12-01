@@ -10,7 +10,7 @@ import os
 import time
 
 from . import snapshot
-from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, unknown_text, vendors_in
+from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, gaps_text, vendors_in
 from .extract import scan
 from .findings import analyze
 from .render import _behind, _fingerprint, render_html
@@ -42,7 +42,7 @@ def _map(args) -> int:
         atlas = load_atlas()
         fp_html = _fingerprint(compute_fingerprint(report, result.evidence, atlas, date.today().isoformat()))
         exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report), placed_by_vendor(report), _categories(result.evidence))
-        behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of)
+        behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of, exp.undocumented)
     except (OSError, ValueError):
         behind = ""
     page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html)
@@ -121,7 +121,7 @@ def _exposure(args) -> int:
     exp = build_exposure(names, atlas, args.as_of, placed, placed_by_vendor(report), _categories(result.evidence))
     if args.json:
         print(_dump({
-            "as_of": exp.as_of, "snapshot": snap.id, "placed": list(exp.placed), "unknown": list(exp.unknown),
+            "as_of": exp.as_of, "snapshot": snap.id, "placed": list(exp.placed), "unknown": list(exp.unknown), "undocumented": list(exp.undocumented),
             "lines": _ordered(exp),
             "vendors": [{"name": v.name, "behind": [org_label(p) for p in v.parents],
                          "hosts": [{"org": org_label(h.org), "data_locations": list(h.jurs), "coverage": h.coverage, "status": h.status, "claim": h.claim[:12]} for h in v.hosts]}
@@ -132,8 +132,8 @@ def _exposure(args) -> int:
     print(f"Who stands behind these providers, as of {exp.as_of}")
     for l in lines or ["Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction."]:
         print(f"  {l}")
-    if exp.unknown:
-        print(f"  Seen in the repository, not linked to an Atlas record: {unknown_text(exp.unknown)}.")
+    if exp.unknown or exp.undocumented:
+        print(f"  {gaps_text(exp.unknown, exp.undocumented)}")
     print("  This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires.")
     print(f"  {_credit()}")
     return 0

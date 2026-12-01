@@ -501,17 +501,26 @@ def make_findings(evidence: tuple, home: Optional[Place], places: tuple, seen: f
     # No geography at all.
     if not home and not any(p.kind == "region" for p in places) and vendors and all(p.fog for p in vendors):
         n = len(vendors)
-        head = "Your infrastructure has a geography. This repository doesn't know it."
-        detail = (f"This repo identifies {n} external provider{'s' if n != 1 else ''} without establishing where "
-                  f"{'it' if n == 1 else 'any of them'} process{'es' if n == 1 else ''} data.")
+        unplaced = tuple(e for e in evidence if e.kind == "region_unplaced")
+        if unplaced:
+            names = sorted({str(e.get("value")) for e in unplaced})
+            head = "A region is named in this repository, but this product cannot place it."
+            detail = (f"{_join(names)} {_verb(len(names), 'is', 'are')} written in the files read. "
+                      f"This product does not place that provider's regions, so it draws no location for {_verb(len(names), 'it', 'them')}.")
+        else:
+            head = "Your infrastructure has a geography. This repository doesn't know it."
+            detail = (f"This repo identifies {n} external provider{'s' if n != 1 else ''} without establishing where "
+                      f"{'it' if n == 1 else 'any of them'} process{'es' if n == 1 else ''} data.")
         sig = max((signals(p.evidence) for p in vendors), key=lambda s: _consequence(s, 0.7))
         dims = _dims(0.70 + min(0.20, 0.04 * n), _consequence(sig, 0.7), 1.0, 0.80, novelty("no_geography"))
-        ev = tuple(e for p in vendors for e in p.evidence if e.kind == "endpoint")[:4] or tuple(e for p in vendors for e in p.evidence)[:4]
+        ev = unplaced[:4] + (tuple(e for p in vendors for e in p.evidence if e.kind == "endpoint")[:4] or tuple(e for p in vendors for e in p.evidence)[:4])
         out.append(Finding("no_geography", head, detail,
-                           "Choose a home region and write it into the deployment configuration, then record where each provider runs.",
+                           "Choose a home region and write it into the deployment configuration, then record where each provider runs." if not unplaced
+                           else "Check where each provider runs against the region named, and record it in the deployment configuration.",
                            ev, dims, _score(dims),
                            facets=(("Established", f"{n} provider{'s are' if n != 1 else ' is'} named in the lines above. "
-                                                   "No cloud region that this product can place appears in the files read."),
+                                                   + ("A region is written in the files, but it is not one this product can place." if unplaced
+                                                    else "No cloud region that this product can place appears in the files read.")),
                                    ("Unresolved", "Where any of them processes data, and who controls them."))))
 
     out.sort(key=lambda f: (-f.score, f.kind, f.evidence[0].where if f.evidence else ""))

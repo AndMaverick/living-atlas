@@ -146,3 +146,23 @@ def test_a_bad_date_is_refused_without_a_traceback(capsys):
     with pytest.raises(SystemExit) as e:
         cli.main(["coverage", "--as-of", "2026-13-45"])
     assert e.value.code == 2 and "YYYY-MM-DD" in capsys.readouterr().err
+
+
+def test_a_region_that_cannot_be_placed_is_not_called_unknown(tmp_path):
+    from living_atlas.extract import scan
+    from living_atlas.findings import analyze
+    (tmp_path / "a.py").write_text('import requests\nrequests.post("https://api.mistral.ai/v1/chat/completions")\n'
+                                   'client = Thing(location="europe-west1")\n')
+    rep = analyze(scan(str(tmp_path)).evidence)
+    f = rep.findings[0]
+    assert f.kind == "no_geography"
+    assert f.headline == "A region is named in this repository, but this product cannot place it."
+    assert "europe-west1" in f.detail and "doesn't know" not in f.headline
+
+
+def test_gaps_wording_separates_known_from_unlinked():
+    from living_atlas.exposure import gaps_text
+    t = gaps_text(("Acme",), ("Anthropic",))
+    assert "In the Atlas, with no ownership, hosting or processing relationship documented to its evidence standard yet: Anthropic." in t
+    assert "not linked to an Atlas record: Acme." in t
+    assert gaps_text((), ()) == ""

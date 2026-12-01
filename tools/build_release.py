@@ -140,7 +140,7 @@ def audit(root: str, keys=None, allow_placeholders: bool = False) -> list:
     return problems
 
 
-def build(outdir: str, snapdir: str, version: str, keys=None) -> dict:
+def build(outdir: str, snapdir: str, version: str, keys=None, governing_law: str = "") -> dict:
     if os.path.exists(outdir):
         raise SystemExit(f"{outdir} exists; a release is built into a new folder")
     pkg = os.path.join(outdir, "living_atlas")
@@ -154,6 +154,11 @@ def build(outdir: str, snapdir: str, version: str, keys=None) -> dict:
     shutil.copytree(snapdir, os.path.join(pkg, "data", "snapshot"))
     for name in ("SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt"):
         shutil.copyfile(os.path.join(ROOT, "release_template", name), os.path.join(outdir, name))
+    if governing_law.strip():
+        lic = os.path.join(outdir, "LICENSE.txt")
+        text = open(lic, encoding="utf-8").read()
+        i, j = text.index("[GOVERNING LAW"), text.index("]", text.index("[GOVERNING LAW")) + 1
+        open(lic, "w", encoding="utf-8").write(text[:i] + governing_law.strip() + text[j:])
     problems = audit(outdir, keys, allow_placeholders="rc" in version)
     if problems:
         shutil.rmtree(outdir)
@@ -175,10 +180,15 @@ def build(outdir: str, snapdir: str, version: str, keys=None) -> dict:
 
 def main(argv=None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
+    law = ""
+    if "--governing-law-file" in a:
+        i = a.index("--governing-law-file")
+        law = open(a[i + 1], encoding="utf-8").read()
+        del a[i:i + 2]
     if len(a) != 3:
         print(__doc__)
         return 2
-    r = build(a[0], a[1], a[2])
+    r = build(a[0], a[1], a[2], governing_law=law)
     print(f"release {r['version']}: snapshot {r['snapshot']} signed by {r['key_id']}, {r['files']} files, sha256 {r['sha256']}")
     print(r["zip"])
     return 0

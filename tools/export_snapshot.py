@@ -35,6 +35,8 @@ from living_atlas.store import Atlas  # noqa: E402
 
 DATA = os.path.join(os.path.dirname(HERE), "living_atlas", "data", "atlas")
 KEEP_ATTRS = ("share", "precision", "control", "purpose", "scope", "state", "jurs", "coverage", "named_as", "selectable")
+SHIP_GRADES = ("A", "B", "S")  # primary source, two independent authoritative sources, definitional. C, D and U stay private.
+GRADES = os.path.join(os.path.dirname(HERE), "docs", "findings", "evidence-reassessment-2026-12-01.json")
 GAP_TEXT = "not yet documented"
 NOT_DISCLOSED_TEXT = "the provider does not disclose this"
 
@@ -67,12 +69,24 @@ def _write_json(path: str, obj, indent=None) -> None:
         f.write("\n")
 
 
-def export(outdir: str, data: str = DATA, key: str = "", key_id: str = "") -> dict:
+def shippable(believed: list, grades: str = GRADES) -> tuple:
+    """Split believed claims by the evidence reassessment. A claim with no recorded grade is not shipped and stops the export."""
+    rec = {(r["s"], r["p"], r["o"], r["vf"]): r["grade"] for r in json.load(open(grades, encoding="utf-8"))["claims"]}
+    keep, held = [], []
+    for c in believed:
+        g = rec.get((c.subject, c.predicate, c.object, c.valid_from))
+        if g is None:
+            raise SystemExit(f"no evidence grade is recorded for {c.subject} {c.predicate} {c.object}; reassess before exporting")
+        (keep if g in SHIP_GRADES else held).append(c)
+    return keep, held
+
+
+def export(outdir: str, data: str = DATA, key: str = "", key_id: str = "", grades: str = GRADES) -> dict:
     if os.path.exists(outdir) and os.listdir(outdir):
         raise SystemExit(f"{outdir} is not empty; a snapshot is written once")
     atlas = Atlas.load(os.path.join(data, "claims.jsonl"))
     private = atlas.snapshot()
-    believed = [c for c in atlas.believed() if c.status != "inferred"]
+    believed, _held = shippable([c for c in atlas.believed() if c.status != "inferred"], grades)
     trace = {}
     shipped_rows = []
     for c in believed:

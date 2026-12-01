@@ -7,6 +7,14 @@ description: Read a code repository locally and report which AI and infrastructu
 
 sovereign.map reads a repository as text and reports who stands behind the providers it uses: who owns each one, which cloud hosts it, who processes data for it, and where each is domiciled. It also scores the repository's Sovereignty Fingerprint and shows the arithmetic.
 
+## Quick start
+
+1. Install the one dependency, once: `pip install -r requirements.txt` (Python 3.11 or newer).
+2. From this folder, point it at any repository: `python3 -m living_atlas map /path/to/repo --out report.html`
+3. Open `report.html`. It leads with the single most consequential finding, then who stands behind each provider and the Sovereignty Fingerprint with its arithmetic.
+
+For a quick read in the terminal, use `python3 -m living_atlas exposure /path/to/repo`. Nothing is uploaded and nothing is written except the report you ask for.
+
 ## The promise
 
 It runs entirely on this machine. No account, no repository upload, no external processing, no usage tracking, and no network call during analysis. It is Python 3.11 or newer. One package must be installed first, `cryptography`, which checks the snapshot signature: `pip install -r requirements.txt`. Installing it is the only time anything needs a network.
@@ -41,10 +49,10 @@ Run the commands from this folder, or put this folder first on `PYTHONPATH`. `ex
 - It reads source, configuration and documentation files as text, by file type. It does not read notebooks, `.vue` or `.bicep` files, Makefiles, Gradle files, `go.mod`, or requirements files kept in a `requirements/` folder. It skips files larger than 1 MB, files with `.test.`, `.mock.` or `.min.` in the name, links, folders named `node_modules`, `dist`, `build`, `target`, `vendor`, `test`, `tests`, `coverage`, virtual environments and lock files, and says nothing when it does.
 - It treats a repository named exactly for a domain as using its own address. It does not read an address or key written as a connection string for a database.
 - It recognises specific SDK clients, provider addresses and manifest entries. A provider it does not know is named as not yet in the Atlas, not guessed. An address inside a comment or docstring can be read as a connection.
-- A cloud region it cannot place in a country is not counted as a location. Google Cloud regions are not yet placed, and some Azure regions name a geography group, not a country.
+- A cloud region it cannot place in a country is not counted as a location. Google Cloud regions are not yet placed, and some Azure regions name a geography group, not a country. When a repository names such a region, the report says it was named and could not be placed.
 - A provider's data location, domicile and host appear in the report only when the repository's own configuration or the snapshot's shared owners and hosts make them relevant. Use `dossier PROVIDER` for the full record of one provider.
 - Coverage counts reflect research done so far. Most cells are "not yet documented". The ownership transparency score is shown only when ownership has been researched for every provider read.
-- A provider the product sees but cannot link to an Atlas record is reported as "seen in the repository, not linked to an Atlas record". It can still have a dossier or a place in the coverage table.
+- A provider the Atlas knows, but for which no ownership, hosting or processing relationship meets its evidence standard yet, is reported as "in the Atlas, with no relationship documented to its evidence standard yet". A provider the product sees but has no Atlas record for is reported as "seen in the repository, not linked to an Atlas record". The snapshot ships only relationships that a primary source states or that two independent authoritative sources state; weaker ones stay in AndMaverick's research until they are firmed up.
 - It can misread a repository. A configuration that blocks a provider can look like a connection, a client that points at a different provider's address is reported as the SDK's own vendor, and text about where data stays is quoted as the repository's claim. Check the lines the report cites.
 - A secret it recognises is masked before a line is shown. The masking is pattern based. Read a report before sharing it.
 

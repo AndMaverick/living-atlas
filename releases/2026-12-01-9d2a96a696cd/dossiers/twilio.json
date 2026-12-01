@@ -1,0 +1,20 @@
+{
+ "category": "comms",
+ "org": "org:twilio-inc",
+ "provider": "Twilio",
+ "relationships": {
+  "governance": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "infrastructure": {
+   "reason": "not yet documented",
+   "state": "gap"
+  },
+  "processing": {
+   "reason": "not yet documented",
+   "state": "gap"
+  }
+ },
+ "researched": "2026-12-01"
+}

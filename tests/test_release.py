@@ -16,6 +16,7 @@ import export_snapshot as es  # noqa: E402
 import sign_snapshot as ss  # noqa: E402
 
 from living_atlas import snapshot  # noqa: E402
+from living_atlas.model import Claim
 from living_atlas.store import Atlas  # noqa: E402
 
 FIXTURES = os.path.join(HERE, "fixtures")
@@ -140,7 +141,9 @@ def test_the_snapshot_withholds_history_and_research_notes(signed):
     private = Atlas.load(PRIVATE_CLAIMS)
     believed = {c.id: c for c in private.believed()}
     shipped = [json.loads(x) for x in open(os.path.join(signed["dir"], "claims.jsonl"))]
-    assert len(shipped) == len(believed)
+    keep, held = es.shippable([c for c in private.believed() if c.status != "inferred"])
+    assert len(shipped) == len(keep) and len(held) == 11
+    assert all(c.status != "inferred" for c in keep)
     assert {r["recorded_at"] for r in shipped} == {private.snapshot().known_at}
     for r in shipped:
         assert set(r["attrs"]) <= {"basis", *es.KEEP_ATTRS}
@@ -156,7 +159,21 @@ def test_the_snapshot_withholds_history_and_research_notes(signed):
     meta = json.load(open(os.path.join(signed["dir"], "SNAPSHOT.json")))
     assert "source_snapshot" not in meta and "atlas_claim" not in open(os.path.join(signed["dir"], "claims.jsonl")).read()
     trace = json.load(open(signed["dir"] + ".trace.json"))               # beside the snapshot, never inside it
-    assert trace["private_snapshot"] == private.snapshot().id and set(trace["claims"].values()) == set(believed)
+    assert trace["private_snapshot"] == private.snapshot().id and set(trace["claims"].values()) == {c.id for c in keep}
+
+
+def _reference_without_withheld(tmp) -> str:
+    """The private Atlas minus the claims the shipping rule withholds: what the reduced snapshot should agree with."""
+    import shutil
+    src = os.path.dirname(PRIVATE_CLAIMS)
+    dst = str(tmp / "reference")
+    if not os.path.exists(dst):
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("sources"))
+        keep, held = es.shippable([c for c in Atlas.load(PRIVATE_CLAIMS).believed() if c.status != "inferred"])
+        gone = {c.id for c in held}
+        lines = [x for x in open(PRIVATE_CLAIMS, encoding="utf-8") if x.strip() and Claim.from_dict(json.loads(x)).id not in gone]
+        open(os.path.join(dst, "claims.jsonl"), "w", encoding="utf-8").writelines(lines)
+    return dst
 
 
 @pytest.mark.parametrize("fixture", ["ai_startup", "enterprise_app", "sovereign_app", "adversarial_app"])
@@ -165,10 +182,13 @@ def test_the_reduced_snapshot_gives_the_same_findings_as_the_full_atlas(signed, 
     monkeypatch.setattr(snapshot, "PUBLIC_KEYS", dict(snapshot.PUBLIC_KEYS, **signed["keys"]))
     repo = os.path.join(FIXTURES, fixture)
 
+    ref = _reference_without_withheld(signed["tmp"])
+
     def run(*cmd, use=None):
         snapshot._cache.clear()
-        import private_atlas
-        private_atlas.install()
+        snapshot._cache[(ref, True)] = snapshot.Data(ref, os.path.join(ref, "claims.jsonl"), os.path.join(ref, "dossiers"),
+                                                     os.path.join(ref, "targets.json"), "working", False, "")
+        snapshot._override = ref
         args = (["--snapshot", use] if use else []) + list(cmd)
         assert cli.main(args) == 0
         return capsys.readouterr().out
@@ -349,3 +369,14 @@ def test_a_linked_file_or_folder_in_a_snapshot_is_refused(signed, tmp_path):
 def test_an_empty_snapshot_argument_is_refused():
     with pytest.raises(snapshot.SnapshotError, match="empty"):
         snapshot.use("  ")
+
+
+def test_a_final_build_needs_the_governing_law_and_uses_it(signed, tmp_path):
+    out = str(tmp_path / "final")
+    with pytest.raises(SystemExit):
+        br.build(out, signed["dir"], "1.0.0", keys=signed["keys"])
+    r = br.build(str(tmp_path / "final2"), signed["dir"], "1.0.0", keys=signed["keys"],
+                 governing_law="These terms are governed by the law of the place counsel names.")
+    text = open(os.path.join(str(tmp_path / "final2"), "LICENSE.txt")).read()
+    assert "governed by the law of the place counsel names." in text and "[GOVERNING LAW" not in text
+    assert r["version"] == "1.0.0"
