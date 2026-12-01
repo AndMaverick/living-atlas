@@ -112,6 +112,49 @@ def main(argv=None) -> int:
     r = run(pkg, "dossier", "openai")
     check("C7 dossier runs offline", r.returncode == 0, (r.stderr or r.stdout)[-200:])
 
+    # C12 the original product: the rule engine, unchanged, reachable from the same entry point, and the journey that joins it to discovery
+    import hashlib as _h
+    pins = {"__init__.py": "e0ade94a0eac97ef", "__main__.py": "13a1a5b340cdcfc1", "cli.py": "1ab448334b115202", "diff.py": "a42411dd10592ae9",
+            "engine.py": "22459b3af0bbbd8c", "graph.py": "2ebf39bfbcf0e766", "labels.py": "d28cf0dcbdeb7bcd", "model.py": "dcc27f5c198a0ee5",
+            "policy.py": "1ffe4645021ddfd3", "render.py": "178773172c419af0", "synthetic.py": "a59def926941890f"}
+    same = all(os.path.exists(os.path.join(pkg, "sovereign_map", n)) and
+               _h.sha256(open(os.path.join(pkg, "sovereign_map", n), "rb").read()).hexdigest()[:16] == h for n, h in pins.items())
+    check("C12 the original rule engine ships unchanged from sovereign.map 0.2.0", same)
+    mit = os.path.join(pkg, "sovereign_map", "LICENSE")
+    check("C12 the engine keeps its MIT licence and the commercial licence says so",
+          os.path.exists(mit) and "MIT License" in open(mit).read() and "13. Open source engine" in open(os.path.join(pkg, "LICENSE.txt")).read())
+    arch, pol = os.path.join(pkg, "examples", "gulf_rag", "architecture.json"), os.path.join(pkg, "examples", "gulf_rag", "policy.json")
+    r = run(pkg, "govern", "check", arch, pol, "--lint")
+    check("C12 the reference architecture fails with its nine errors, through the product's own entry point",
+          r.returncode == 1 and "9 errors" in r.stdout and "fix:" in r.stdout, (r.stderr or r.stdout)[-200:])
+    direct = subprocess.run([sys.executable, "-m", "sovereign_map", "check", arch, pol, "--lint"], cwd=pkg, capture_output=True, text=True,
+                            env={"PATH": os.environ.get("PATH", ""), "PYTHONPATH": pkg})
+    check("C12 python -m sovereign_map gives the same answer byte for byte", direct.stdout == r.stdout and direct.returncode == 1)
+    r = run(pkg, "govern", "check", arch, pol, "--format", "sarif", "--fail-on", "never")
+    try:
+        sarif = json.loads(r.stdout)
+        ok = r.returncode == 0 and sarif.get("version") == "2.1.0" and len(sarif["runs"][0]["results"]) >= 9
+    except (ValueError, KeyError, IndexError):
+        ok = False
+    check("C12 SARIF output is valid and carries the findings", ok, (r.stderr or r.stdout)[-200:])
+    r = run(pkg, "govern", "graph", arch, pol, "--format", "mermaid")
+    check("C12 a Mermaid diagram is drawn", r.returncode == 0 and r.stdout.startswith("flowchart"), (r.stderr or r.stdout)[-200:])
+    grown = os.path.join(tmp, "grown.json")
+    spec = json.load(open(arch))
+    spec["flows"].append({"src": "mobile-app", "dst": "embeddings-api", "data_class": "customer-pii"})
+    json.dump(spec, open(grown, "w"))
+    r1 = run(pkg, "govern", "diff", arch, arch, pol, "--fail-on-new")
+    r2 = run(pkg, "govern", "diff", arch, grown, pol, "--fail-on-new")
+    check("C12 the pull request gate passes an unchanged architecture and fails one that adds a violation", r1.returncode == 0 and r2.returncode == 1, (r2.stderr or r2.stdout)[-200:])
+    drafts = [os.path.join(tmp, "draft1"), os.path.join(tmp, "draft2")]
+    rs = [run(pkg, "draft", os.path.join(pkg, "sample", "acme-support-copilot"), "--home", "US-East", "--out", d) for d in drafts]
+    same_bytes = all(os.path.exists(os.path.join(d, "architecture.json")) for d in drafts) and \
+        all(open(os.path.join(drafts[0], f), "rb").read() == open(os.path.join(drafts[1], f), "rb").read() for f in ("architecture.json", "policy.json"))
+    check("C12 a scan becomes a starting architecture and policy, the same every time", all(x.returncode == 0 for x in rs) and same_bytes, (rs[0].stderr or rs[0].stdout)[-200:])
+    r = run(pkg, "govern", "check", os.path.join(drafts[0], "architecture.json"), os.path.join(drafts[0], "policy.json"), "--lint")
+    check("C12 the draft is enforced by the rule engine and names its placeholder honestly",
+          r.returncode in (0, 1) and "application-data" in r.stdout and "unknown" in r.stdout, (r.stderr or r.stdout)[-200:])
+
     # C5 planted secrets
     leak = os.path.join(tmp, "leak")
     os.makedirs(leak)
@@ -125,7 +168,7 @@ def main(argv=None) -> int:
 
     # C4 leakage and C11 authorship
     bad_files, banned_hits = [], []
-    allowed_top = {"SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt", "living_atlas", "sample"}
+    allowed_top = {"SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt", "living_atlas", "sample", "sovereign_map", "examples"}
     for dp, dn, fn in os.walk(pkg):
         dn[:] = [d for d in dn if d != "__pycache__"]
         for f in fn:

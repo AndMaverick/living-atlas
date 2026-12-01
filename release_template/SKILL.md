@@ -1,11 +1,13 @@
 ---
 name: sovereign-map
-description: Read a code repository locally and report which AI and infrastructure providers it depends on, who owns and hosts them, where they are domiciled, and how concentrated that dependence is. Nothing leaves the machine.
+description: Discover which AI and infrastructure providers a repository depends on, see who owns and hosts them and where they are incorporated, then write sovereignty rules and enforce them in CI. Nothing leaves the machine.
 ---
 
 # sovereign.map
 
-sovereign.map reads a repository as text and reports who stands behind the providers it uses: who owns each one, which cloud hosts it, who processes data for it, and where each is domiciled. It also scores the repository's Sovereignty Fingerprint and shows the arithmetic.
+sovereign.map does two jobs and joins them. The Living Atlas side reads a repository as text and reports who stands behind the providers it uses: who owns each one, which cloud hosts it, who processes data for it, and where each is domiciled. It also scores the repository's Sovereignty Fingerprint and shows the arithmetic. The Sovereignty Engine side, the original open source sovereign.map, lets you write residency, control and transfer rules for your data and checks your architecture against them, with findings that name the fix, a pull request gate and SARIF output.
+
+One path runs through both: discover, understand, govern, enforce, monitor.
 
 ## Quick start
 
@@ -15,6 +17,18 @@ sovereign.map reads a repository as text and reports who stands behind the provi
 4. Point it at your own code: `python3 -m living_atlas map /path/to/your/repo --out report.html`
 
 The report is one self contained file with no outside requests, so it opens anywhere and can be handed to the people who work on that repository. It carries one fixed script that only highlights lines when you hover; the page reads fine without it. Nothing is uploaded and nothing is written except the file you ask for.
+
+## The five step journey
+
+1. Discover: `python3 -m living_atlas map sample/acme-support-copilot --out report.html` reads a repository and finds the providers it uses.
+2. Understand: open the report. Each provider is traced to the company behind it and the country that company is incorporated in.
+3. Govern: `python3 -m living_atlas draft sample/acme-support-copilot --home US-East --out draft` writes a starting `architecture.json` and `policy.json` from what the scan found. A scan cannot see what data flows, so every flow carries one placeholder data class and the starter rule keeps processing and control in your home country. Edit both files to say what is true and what your rules are.
+4. Enforce: `python3 -m living_atlas govern check draft/architecture.json draft/policy.json --lint` reports every flow that breaks a rule and says what would fix it. Use `--format sarif` for code scanning and `--fail-on error` as a build gate.
+5. Monitor: `python3 -m living_atlas govern diff before.json after.json draft/policy.json --fail-on-new` fails a pull request only when a change adds a violation. `python3 -m living_atlas exposure PATH --since YYYY-MM-DD` shows whether who stands behind your providers changed between two dates.
+
+The engine on its own, with its reference architecture, a retail bank assistant in the Gulf: `python3 -m living_atlas govern check examples/gulf_rag/architecture.json examples/gulf_rag/policy.json --lint`. It reports nine errors. `govern graph ARCH POLICY --format mermaid` draws it.
+
+The `govern` command runs the rule checker. It is also available directly as `python3 -m sovereign_map`. The rule checker takes the rules you write and enforces them. It does not know what any law requires and is not legal advice.
 
 ## Three ways to look at the same truth
 
@@ -45,6 +59,8 @@ python3 -m living_atlas fingerprint PATH               the Sovereignty Fingerpri
 python3 -m living_atlas sphere PATH OpenAI             what one organization touches across the repository (name it in plain words; if it is ambiguous the error says so)
 python3 -m living_atlas dossier PROVIDER               what is documented about one provider
 python3 -m living_atlas coverage                       how deeply each of the 50 providers is documented
+python3 -m living_atlas draft PATH --home AE --out DIR  a starting architecture and policy from a scan
+python3 -m living_atlas govern check ARCH POLICY       enforce your rules (also: diff, graph, exposure, egress, paths, fingerprint)
 ```
 
 Run the commands from this folder, or put this folder first on `PYTHONPATH`. `exposure`, `sphere`, `fingerprint`, `dossier` and `coverage` accept `--as-of YYYY-MM-DD` and `--json`. `map` accepts `--json` and `--out`; without `--out` it writes its page into the current folder.
@@ -77,4 +93,4 @@ The intelligence comes from a signed snapshot installed with the product. Each s
 
 ## Licence
 
-See LICENSE.txt and THIRD_PARTY.txt.
+See LICENSE.txt and THIRD_PARTY.txt. The rule checker in `sovereign_map` and the files in `examples` are AndMaverick's open source engine under the MIT licence, in `sovereign_map/LICENSE`. Everything else is under LICENSE.txt.

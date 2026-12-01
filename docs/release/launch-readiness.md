@@ -1,12 +1,12 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0 (final), sha256 `3617d73578432b4377505249831a8c9c94de9c93c526eb137d3d0c79cd23ab27`.
+Package: sovereign-map.zip, version 1.0.0 (final), sha256 `8ca821aa7cb79017f07a02f610aa0e82637477efc94d13a2af244fd062dd000c`.
 Snapshot: 2026-12-01-a590a3c4c1da, 140 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
 ## Verdict
 
-Ready to ship. The final 1.0.0 build passes all 38 acceptance checks. The licence's governing law clause is the text in `governing-law-clause.txt` (laws of the Emirate of Dubai, exclusive Dubai courts, carve out for mandatory consumer rights and for urgent relief to protect IP). It was drafted without counsel. To change it, edit that file and rerun `python3 tools/build_release.py OUTDIR releases/2026-12-01-a590a3c4c1da 1.0.0 --governing-law-file docs/release/governing-law-clause.txt`; the snapshot does not need re-signing. Limitations are listed below.
+Ready to ship. The final 1.0.0 build passes all 47 acceptance checks, including nine that test the original sovereign.map purpose. The licence's governing law clause is the text in `governing-law-clause.txt` (laws of the Emirate of Dubai, exclusive Dubai courts, carve out for mandatory consumer rights and for urgent relief to protect IP). It was drafted without counsel. To change it, edit that file and rerun `python3 tools/build_release.py OUTDIR releases/2026-12-01-a590a3c4c1da 1.0.0 --governing-law-file docs/release/governing-law-clause.txt`; the snapshot does not need re-signing. Limitations are listed below.
 
 ## Defects found and resolved in this assignment
 
@@ -76,3 +76,16 @@ Anthropic's own sub-processor list was read first hand, archived with its hash, 
 ## Platform verification (rc11)
 
 The full test suite, a build of the release package and a run of the shipped command line (map, card, portfolio on the bundled samples) passed on ubuntu, macOS and Windows runners, each on Python 3.11, 3.12 and 3.13 (nine of nine, GitHub hosted runners, workflow `platforms.yml`). The run found and fixed three real issues. The card module contained a line Python 3.11 cannot parse, so the card failed on 3.11 (Python 3.12 and later were unaffected). Finding locations used backslashes on Windows and now use forward slashes everywhere. A build tool wrote Windows line endings, which did not affect the product. Two test assumptions were also corrected (illegal folder characters on Windows, line ending conversion on checkout). This is verification on CI runners, not on a customer's machine: a corporate Windows image, a non English locale or an unusual Python install were not tested.
+
+## The original product is inside the commercial release (1.0.0)
+
+The public sovereign.map repository is a rule engine: you describe an architecture and write residency, control and transfer rules, and it checks one against the other. The commercial package built up to rc11 did not contain it, which was a defect in what was being sold under that name. It now ships unchanged from version 0.2.0 (every file pinned by hash in the acceptance suite) beside the Living Atlas intelligence, under its MIT licence, reachable from one entry point:
+
+- `python3 -m living_atlas govern ...` runs the engine (check, diff, graph, exposure, egress, paths, fingerprint). `python3 -m sovereign_map` runs it directly with identical output.
+- `python3 -m living_atlas draft PATH --home AE` turns a scan into a starting architecture and policy. It never guesses: a provider whose location the repository does not state is placed unknown, an operator is filled in only when the snapshot documents one owner in one country, and every flow carries a placeholder data class because a scan cannot see what data flows.
+- The journey is discover, understand, govern, enforce, monitor. It is recorded end to end in `customer-journey.md`.
+- The licence has a new clause 13 saying the engine and `examples` are MIT, which the commercial restrictions do not override. THIRD_PARTY.txt no longer says the package shares no code with the public repository.
+- The original 86 engine tests are in the private repository and run in CI on every platform.
+- New acceptance checks (C12) cover: engine unchanged, MIT licence kept, the reference architecture's nine errors through the product's entry point, byte identical output from `python -m sovereign_map`, valid SARIF, Mermaid output, the pull request gate passing an unchanged architecture and failing one that adds a violation, and a deterministic draft that the engine accepts. The earlier acceptance suite tested the intelligence product but not the original purpose, and that gap is closed.
+
+Limits of the bridge, stated in SKILL.md: the draft is a starting point. The engine checks a model you write, not the running system, and it does not know what any law requires.

@@ -1,3 +1,5 @@
+> Update 2026-12-01 for the listing owner: 1.0.0 now contains two engines under one entry point. The Sovereignty Engine (the original open source sovereign.map: residency, control and transfer rules, findings with fixes, a pull request gate, SARIF, Mermaid and DOT) and the Living Atlas intelligence (repository discovery, ownership and hosting chains, Sovereignty Cards, the estate view). The journey is discover, understand, govern, enforce, monitor. The text below was written before the engine was added and describes only the intelligence side. Facts to use: `docs/release/customer-journey.md`.
+
 # Agensi listing: sovereign.map
 
 Status: drafted for AndMaverick's edit. Nothing has been sent to Agensi. No samples of his own writing were available, so this is plain product copy to be put in his voice before it goes anywhere.

@@ -11,4 +11,4 @@ They list facts (codes and places). Their provenance is recorded in PROVENANCE.j
 
 living_atlas/data/landmask.json is a simplified world outline derived from Natural Earth (public domain) through the world-atlas data package (ISC licence). living_atlas/worldmap.py draws it with the Natural Earth projection formulas described by the d3-geo project (BSD 3-Clause), reimplemented here without its code.
 
-The public repository sovereign.map remains under its own licence. This package is a separate work and shares no code with it.
+The folder sovereign_map and the files in examples/gulf_rag are the open source sovereign.map rule engine, copyright AndMaverick LLC, published at https://github.com/AndMaverick/sovereign.map under the MIT licence. They are included here unchanged from version 0.2.0 and stay under that licence (sovereign_map/LICENSE), independent of LICENSE.txt. The living_atlas package is not part of the open source release.

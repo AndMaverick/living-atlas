@@ -216,6 +216,27 @@ def _exposure(args) -> int:
     return 0
 
 
+def _draft(args) -> int:
+    from . import govern
+    if not os.path.isdir(args.path):
+        print(f"living-atlas: not a directory: {args.path}", file=sys.stderr)
+        return 2
+    try:
+        arch, policy, notes = govern.draft(args.path, args.home, args.as_of)
+        a, p = govern.write(args.out, arch, policy)
+    except (OSError, ValueError) as e:
+        print(f"living-atlas: {e}", file=sys.stderr)
+        return 2
+    print(f"sovereign.map  draft for {os.path.basename(os.path.abspath(args.path))}")
+    print(f"  Wrote {a} and {p}: {len(arch['nodes']) - 1} provider{'s' if len(arch['nodes']) != 2 else ''}, placed where your repository says and otherwise unknown.")
+    print("  The data classes are a placeholder, because a scan cannot see what data flows. Edit both files, then enforce them:")
+    print(f"    python3 -m living_atlas govern check {shlex.quote(a)} {shlex.quote(p)} --lint")
+    for n in notes:
+        print(f"  Note: {n}")
+    print(f"  {_credit()}")
+    return 0
+
+
 def _end(text: str) -> str:
     return text if text.endswith(".") else text + "."
 
@@ -440,11 +461,21 @@ def _main(argv=None) -> int:
     cd.add_argument("path"); cd.add_argument("--out", help="where to write the SVG"); cd.add_argument("--as-of", type=_day, default=date.today().isoformat())
     pt = sub.add_parser("portfolio", help="read every repository in a folder and show which companies stand behind all of it")
     pt.add_argument("path"); pt.add_argument("--out", help="where to write the HTML page"); pt.add_argument("--as-of", type=_day, default=date.today().isoformat())
+    dr = sub.add_parser("draft", help="turn a scan into a starting architecture and policy for the rule checker")
+    dr.add_argument("path"); dr.add_argument("--home", required=True, help="where your own system runs, for example AE or US-East")
+    dr.add_argument("--out", default="sovereign-draft", help="folder to write architecture.json and policy.json into"); dr.add_argument("--as-of", type=_day, default=date.today().isoformat())
+    gv = sub.add_parser("govern", help="define sovereignty rules and enforce them: check, diff, graph, exposure, egress, paths, fingerprint")
+    gv.add_argument("rest", nargs=argparse.REMAINDER, help="arguments for the rule checker, for example: check architecture.json policy.json --lint")
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
     cv.add_argument("--as-of", type=_day, default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
     if args.snapshot is not None:
         snapshot.use(args.snapshot)
+    if args.cmd == "govern":
+        from sovereign_map.cli import main as govern_main
+        return govern_main(args.rest or ["--help"])
+    if args.cmd == "draft":
+        return _draft(args)
     if args.cmd == "sphere":
         return _sphere(args)
     if args.cmd == "fingerprint":
