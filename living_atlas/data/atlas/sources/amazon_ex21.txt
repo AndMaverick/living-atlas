@@ -1,0 +1,8 @@
+source: https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Using short exact quotes in quotation marks, give the row naming "Amazon Web Services, Inc." with its stated jurisdiction of organization, and the heading text that says the list is of subsidiaries of Amazon.com. Also give the filing's fiscal year line. Do not paraphrase inside quotation marks.
+---
+- **Row for Amazon Web Services, Inc.:** The jurisdiction is "Delaware" (the row reads "Amazon Web Services, Inc." with "Delaware" in the Jurisdiction column).
+- **Heading:** The heading reads "AMAZON.COM, INC." followed by "LIST OF SIGNIFICANT SUBSIDIARIES."
+- **Fiscal year line:** The content does not include a fiscal year line.

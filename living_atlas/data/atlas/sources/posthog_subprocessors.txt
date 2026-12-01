@@ -1,0 +1,10 @@
+source: https://posthog.com/subprocessors
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) for the infrastructure hosting provider(s) for PostHog Cloud US and EU and their locations, and any last updated date. Do not paraphrase inside quotation marks.
+---
+**Infrastructure hosting provider:** "Amazon Web Services, Inc." handles "Cloud storage of PostHog Cloud data." The page lists one hosting provider for both regions, so PostHog US Cloud and PostHog EU Cloud share it.
+
+**Locations:** "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)"
+
+**Last updated:** "Last updated: November 6, 2026"

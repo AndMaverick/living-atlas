@@ -1,0 +1,15 @@
+source: https://openai.com/policies/sub-processor-list/
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) naming cloud infrastructure providers (for example Microsoft, Google, Oracle, CoreWeave, Amazon) with their purpose and location, and the "last updated" date. Do not paraphrase inside quotation marks.
+---
+**Cloud infrastructure sub-processors (per the sub-processor table):**
+
+- **Microsoft Corporation:** "Microsoft Corporation" | Purpose: "Cloud infrastructure" | Locations include "Germany" and "United States"
+- **CoreWeave, Inc.:** "CoreWeave, Inc." | Purpose: "Cloud infrastructure" | Locations include "Norway" and "United Kingdom"
+- **Oracle Cloud Infrastructure:** "Oracle Cloud Infrastructure" | Purpose: "Cloud infrastructure" | Locations include "Brazil" and "Netherlands"
+- **Google Cloud Platform:** "Google Cloud Platform" | Purpose: "Cloud infrastructure" | Locations include "Finland" and "Singapore"
+- **Amazon Web Services, Inc.:** "Amazon Web Services, Inc." | Purpose: "Cloud infrastructure" | Location: "United States"
+- **Cerebras:** "Cerebras" | Purpose: "Cloud infrastructure" | Locations: "United States" and "Canada"
+
+**Last updated:** "October 14, 2026"

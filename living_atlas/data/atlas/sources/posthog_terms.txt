@@ -1,0 +1,10 @@
+source: https://posthog.com/terms
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Using short exact quotes in quotation marks (each under 120 characters), give the legal entity name that provides PostHog, its stated state or country of incorporation or address, and any effective date. Do not paraphrase inside quotation marks.
+---
+**Legal entity:** "PostHog Inc." The terms define PostHog as "PostHog Inc. or one of its Affiliates."
+
+**State or country of incorporation or address:** The terms don't state this. They say the agreement is governed by "the laws of the State of California, United States," and the plain-English summary says California is "where PostHog is based." The summary is stated to be non-binding.
+
+**Effective date:** The terms take effect on "the date of your first signup, account creation, use, download or other acceptance." The page also shows "Last Updated: June 29, 2026."

@@ -66,7 +66,11 @@ border-radius:8px;padding:7px 10px;overflow-x:auto;white-space:pre;color:#c9d6e4
 .sig{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12.5px;line-height:1.7}
 .sig code{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d6e4;word-break:break-all}
 .sig b{color:var(--text);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-@media (max-width:560px){.lede{font-size:16px}.card{padding:14px}}
+.behind{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.behind p{margin:0 0 9px;color:var(--text)}
+.behind p.lin{color:var(--dim);font-size:14px;margin:0 0 5px}
+.behind p.note{color:var(--dim);font-size:13px;margin:12px 0 0}
+@media (max-width:560px){.lede{font-size:16px}.card{padding:14px}.behind{padding:14px}}
 """
 
 
@@ -236,7 +240,20 @@ def _sources() -> str:
     return "<br>".join(rows)
 
 
-def render_html(report: Report, repo: str, files_scanned: int, seconds: float) -> str:
+def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: str) -> str:
+    if not (lines or lineage or unknown):
+        return ""
+    rows = "".join(f"<p>{_e(l)}</p>" for l in lines)
+    rows += "".join(f'<p class="lin">{_e(l)}</p>' for l in lineage)
+    if not rows:
+        rows = "<p>Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction.</p>"
+    miss = f" Not yet in the Atlas: {', '.join(unknown)}." if unknown else ""
+    return (f"<h2>Who stands behind these providers</h2><div class=\"behind\">{rows}"
+            f'<p class="note">As of {_e(as_of)}.{_e(miss)} This records ownership, domicile and hosting. It does not say what any law requires. '
+            f"AndMaverick Living Atlas, snapshot {_e(snapshot)}.</p></div>")
+
+
+def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "") -> str:
     if report.findings:
         top = report.findings[0]
         title, lede = top.headline, top.detail
@@ -253,7 +270,7 @@ def render_html(report: Report, repo: str, files_scanned: int, seconds: float) -
         f'<span><i style="border-color:var(--stay)"></i>stays in the home country</span>'
         f'<span><i class="dash" style="border-color:var(--fog)"></i>repo does not say where</span>'
         f'<span><i style="border-color:var(--stay);border-top-style:dotted"></i>internal service</span></div></div>'
-        f"<h2>Everything found, ranked</h2>{_cards(report)}"
+        f"{behind}<h2>Everything found, ranked</h2>{_cards(report)}"
         f'<div class="sig"><b>sovereign.map</b> by AndMaverick. Read only: the repository was read as text and nothing left this machine.<br>'
         f"Run fingerprint <code>{_e(report.fingerprint[:24])}</code><br>{_sources()}<br>"
         f"Map positions are the middle of a country, drawn for orientation. They are not data center locations.</div></div>"

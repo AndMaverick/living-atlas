@@ -1,0 +1,9 @@
+source: https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) stating that Microsoft completed the acquisition of GitHub, and the date. Do not paraphrase inside quotation marks.
+---
+The Official Microsoft Blog post, dated October 26, 2018, states:
+
+- "Microsoft has completed its acquisition of GitHub."
+- Headline: "Microsoft completes GitHub acquisition"

@@ -1,0 +1,8 @@
+source: https://fortune.com/company-assets/1861/quartr/annual-report-10-k-83e73ff4ec29a490befb68812eb1b111-2026-07-29-20-09-47.pdf
+retrieved_at: 2026-12-01T06:43:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (under 120 characters) from the cover page: the registrant's exact name, the state or other jurisdiction of incorporation value, and the fiscal year ended date. Do not paraphrase inside quotation marks.
+---
+- **Registrant's exact name:** "MICROSOFT CORPORATION"
+- **State of incorporation:** "WASHINGTON"
+- **Fiscal year ended:** "For the Fiscal Year Ended June 30, 2026"

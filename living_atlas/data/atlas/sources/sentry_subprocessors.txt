@@ -1,0 +1,16 @@
+source: https://sentry.io/legal/subprocessors
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) for the infrastructure provider that hosts Sentry data (for example Google Cloud Platform) with purpose and location, and any last updated date. Do not paraphrase inside quotation marks.
+---
+**Infrastructure providers hosting Sentry data** (listed under "Cloud infrastructure services"):
+
+- **Amazon Web Services, Inc.:** "Amazon Web Services, Inc." Purpose: "Cloud infrastructure services." Location: "European Union" and "United States."
+- **Cloudflare, Inc.:** "Cloudflare, Inc." Purpose: "Cloud infrastructure services." Location: "European Union" and "United States."
+- **Google LLC (Google Cloud Platform):** "Google LLC (Google Cloud Platform)" Purpose: "Cloud infrastructure services." Location: "European Union" and "United States."
+
+**Purpose definition:** "Cloud infrastructure services include hosting, email delivery, and AI/ML infrastructure services."
+
+**Data location note:** "your service data remains in your specified location as described in our"
+
+**Last updated date:** The page does not show one.

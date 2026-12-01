@@ -1,0 +1,8 @@
+source: https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm
+retrieved_at: 2026-12-01T06:43:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (under 120 characters) from the cover page: the registrant's exact name, the state or other jurisdiction of incorporation value, and the fiscal year ended date. Do not paraphrase inside quotation marks.
+---
+- **Registrant's exact name:** "Cloudflare, Inc."
+- **State of incorporation:** "Delaware." The cover page doesn't use the exact label "State or other jurisdiction of incorporation." The closest match is the tagged field "Entity Incorporation State Country Code," with the value "Delaware."
+- **Fiscal year ended:** "For the fiscal year ended December 31, 2025"

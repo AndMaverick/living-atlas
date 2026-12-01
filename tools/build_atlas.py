@@ -1,0 +1,161 @@
+"""Build the Living Atlas claims file from saved source extracts.
+
+Every claim below names the extract it rests on and the exact words it relies on.
+The build refuses to run if any quoted words are missing from the saved extract
+or if an extract's hash no longer matches PROVENANCE.json. A claim is "verified"
+only when two sources on different hosts both support the same statement.
+Otherwise it is "reported". Nothing here is inferred.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+from urllib.parse import urlparse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+
+from living_atlas.model import Claim, Source  # noqa: E402
+from living_atlas.store import Atlas  # noqa: E402
+
+SRC = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources")
+OUT = os.path.join(ROOT, "living_atlas", "data", "atlas", "claims.jsonl")
+RECORDED_AT = "2026-12-01T06:46:00Z"
+
+# Each entry: subject, predicate, object, valid_from, attrs, support=[(extract, [quotes])]
+# Quotes are copied from the saved extract text and checked against it.
+CLAIMS = [
+    # Ownership ---------------------------------------------------------
+    dict(s="org:amazon.com-inc", p="owns", o="org:amazon-web-services-inc", vf="2025-12-31",
+         attrs={"basis": "listed as a significant subsidiary; the start of ownership is not stated, date is the period of the annual report"},
+         support=[("amazon_ex21", ['"Amazon Web Services, Inc."', '"LIST OF SIGNIFICANT SUBSIDIARIES."'])]),
+    dict(s="org:alphabet-inc", p="owns", o="org:google-llc", vf="2025-12-31",
+         attrs={"basis": "listed as a subsidiary as of the date stated; the start of ownership is not stated"},
+         support=[("alphabet_ex21", ['"Google LLC"', '"a list of subsidiaries of Alphabet Inc."', '"as of December 31, 2025"'])]),
+    dict(s="org:twilio-inc", p="owns", o="org:segment-io-inc", vf="2020-11-02",
+         attrs={"basis": "acquisition completed"},
+         support=[("twilio_press", ['"today announced the successful completion of its previously announced acquisition of Segment"', '"November 02, 2020"']),
+                  ("twilio_8k", ['"completed its previously announced acquisition of Segment.io, Inc."', 'On November 2, 2020, Twilio Inc.'])]),
+    dict(s="org:microsoft-corp", p="owns", o="org:github", vf="2018-10-26",
+         attrs={"basis": "acquisition completed"},
+         support=[("microsoft_github", ['"Microsoft has completed its acquisition of GitHub."', 'October 26, 2018'])]),
+    dict(s="org:openai-foundation", p="owns", o="org:openai-group-pbc", vf="2025-10-28",
+         attrs={"share": 0.26, "control": "appoints all board members", "basis": "date is when the structure was announced"},
+         support=[("openai_structure", ['"the OpenAI Foundation holds a 26% equity stake in OpenAI Group."',
+                                         '"The OpenAI Foundation continues to control the OpenAI Group."',
+                                         '"announced on October 28, 2025."'])]),
+    dict(s="org:microsoft-corp", p="owns", o="org:openai-group-pbc", vf="2025-10-28",
+         attrs={"share": 0.27, "precision": "roughly", "basis": "date is when the structure was announced"},
+         support=[("openai_structure", ['"Microsoft holds roughly 27% of OpenAI Group."', '"announced on October 28, 2025."'])]),
+    # Domicile ----------------------------------------------------------
+    dict(s="org:amazon-web-services-inc", p="domiciled_in", o="jur:US", vf="2025-12-31",
+         attrs={"state": "Delaware", "basis": "jurisdiction column of the subsidiary list"},
+         support=[("amazon_ex21", ['"Delaware"', '"Amazon Web Services, Inc."'])]),
+    dict(s="org:google-llc", p="domiciled_in", o="jur:US", vf="2025-12-31",
+         attrs={"state": "Delaware", "basis": "jurisdiction column of the subsidiary list"},
+         support=[("alphabet_ex21", ['"Google LLC"', 'Delaware'])]),
+    dict(s="org:twilio-inc", p="domiciled_in", o="jur:US", vf="2020-11-02",
+         attrs={"state": "Delaware", "basis": "state of incorporation on the cover page of the filing"},
+         support=[("twilio_8k", ['"Delaware | 001-37806 | 26-2574840,"', '"(State or other Jurisdiction of Incorporation)."'])]),
+    dict(s="org:posthog-inc", p="domiciled_in", o="jur:US", vf="2026-06-29",
+         attrs={"state": "California", "basis": "based_in, from a non binding summary; incorporation is not stated"},
+         support=[("posthog_terms", ['"the laws of the State of California, United States,"', '"where PostHog is based."'])]),
+    dict(s="org:amazon.com-inc", p="domiciled_in", o="jur:US", vf="2025-12-31",
+         attrs={"state": "Delaware", "basis": "cover page of the annual report, read from a mirror of the filing on fortune.com"},
+         support=[("amazon_10k", ['"AMAZON.COM, INC."', '"Delaware"', '"For the fiscal year ended December 31, 2025"'])]),
+    dict(s="org:alphabet-inc", p="domiciled_in", o="jur:US", vf="2025-12-31",
+         attrs={"state": "Delaware", "basis": "cover page of the annual report"},
+         support=[("alphabet_10k", ['"Alphabet Inc."', '"Delaware"', '"For the fiscal year ended December 31, 2025"'])]),
+    dict(s="org:microsoft-corp", p="domiciled_in", o="jur:US", vf="2026-06-30",
+         attrs={"state": "Washington", "basis": "cover page of the annual report, read from a mirror of the filing on fortune.com"},
+         support=[("microsoft_10k", ['"MICROSOFT CORPORATION"', '"WASHINGTON"', '"For the Fiscal Year Ended June 30, 2026"'])]),
+    dict(s="org:cloudflare-inc", p="domiciled_in", o="jur:US", vf="2025-12-31",
+         attrs={"state": "Delaware", "basis": "cover page of the annual report"},
+         support=[("cloudflare_10k", ['"Cloudflare, Inc."', '"Delaware."', '"For the fiscal year ended December 31, 2025"'])]),
+    # Hosting dependence ------------------------------------------------
+    dict(s="org:posthog-inc", p="subprocessor_of", o="org:amazon-web-services-inc", vf="2026-11-06",
+         attrs={"role": "hosting", "jurs": "DE,US", "coverage": "stated", "locations": "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)"},
+         support=[("posthog_subprocessors", ['"Amazon Web Services, Inc."', '"Cloud storage of PostHog Cloud data."', '"USA (PostHog US Cloud) or Germany (PostHog EU Cloud)"'])]),
+    dict(s="org:sentry", p="subprocessor_of", o="org:amazon-web-services-inc", vf="2026-12-01",
+         attrs={"role": "hosting", "jurs": "EU,US", "coverage": "stated", "date_basis": "first observed, the page shows no date"},
+         support=[("sentry_subprocessors", ['"Amazon Web Services, Inc."', '"Cloud infrastructure services."', '"European Union" and "United States."'])]),
+    dict(s="org:sentry", p="subprocessor_of", o="org:cloudflare-inc", vf="2026-12-01",
+         attrs={"role": "hosting", "jurs": "EU,US", "coverage": "stated", "date_basis": "first observed, the page shows no date"},
+         support=[("sentry_subprocessors", ['"Cloudflare, Inc."', '"Cloud infrastructure services."'])]),
+    dict(s="org:sentry", p="subprocessor_of", o="org:google-llc", vf="2026-12-01",
+         attrs={"role": "hosting", "jurs": "EU,US", "coverage": "stated", "named_as": "Google LLC (Google Cloud Platform)", "date_basis": "first observed, the page shows no date"},
+         support=[("sentry_subprocessors", ['"Google LLC (Google Cloud Platform)"', '"Cloud infrastructure services."'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:microsoft-corp", vf="2026-10-14",
+         attrs={"role": "hosting", "jurs": "DE,US", "coverage": "partial", "named_as": "Microsoft Corporation", "entity_note": "the list is headed OpenAI; the operating entity is not named"},
+         support=[("openai_subprocessors", ['"Microsoft Corporation"', '"Cloud infrastructure"', '"Germany"', '"United States"'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:coreweave-inc", vf="2026-10-14",
+         attrs={"role": "hosting", "jurs": "NO,GB", "coverage": "partial", "named_as": "CoreWeave, Inc.", "entity_note": "the list is headed OpenAI; the operating entity is not named"},
+         support=[("openai_subprocessors", ['"CoreWeave, Inc."', '"Norway"', '"United Kingdom"'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:oracle-cloud-infrastructure", vf="2026-10-14",
+         attrs={"role": "hosting", "jurs": "BR,NL", "coverage": "partial", "named_as": "Oracle Cloud Infrastructure", "entity_note": "the list is headed OpenAI; the operating entity is not named"},
+         support=[("openai_subprocessors", ['"Oracle Cloud Infrastructure"', '"Brazil"', '"Netherlands"'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:google-llc", vf="2026-10-14",
+         attrs={"role": "hosting", "jurs": "FI,SG", "coverage": "partial", "named_as": "Google Cloud Platform",
+                "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors", "entity_note": "the list is headed OpenAI; the operating entity is not named"},
+         support=[("openai_subprocessors", ['"Google Cloud Platform"', '"Finland"', '"Singapore"'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:amazon-web-services-inc", vf="2026-10-14",
+         attrs={"role": "hosting", "jurs": "US", "coverage": "partial", "named_as": "Amazon Web Services, Inc.", "entity_note": "the list is headed OpenAI; the operating entity is not named"},
+         support=[("openai_subprocessors", ['"Amazon Web Services, Inc."', '"United States"'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:cerebras", vf="2026-10-14",
+         attrs={"role": "hosting", "jurs": "US,CA", "coverage": "partial", "named_as": "Cerebras", "entity_note": "the list is headed OpenAI; the operating entity is not named"},
+         support=[("openai_subprocessors", ['"Cerebras"', '"United States"', '"Canada"'])]),
+]
+
+
+def _norm(t: str) -> str:
+    for a, b in (("“", '"'), ("”", '"'), ("’", "'"), ("‘", "'")):
+        t = t.replace(a, b)
+    return " ".join(t.split())
+
+
+def load_sources() -> dict:
+    prov = json.load(open(os.path.join(SRC, "PROVENANCE.json"), encoding="utf-8"))
+    out = {}
+    for fname, meta in prov.items():
+        raw = open(os.path.join(SRC, fname), "rb").read()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != meta["sha256"]:
+            raise SystemExit(f"{fname}: saved extract no longer matches its recorded hash")
+        out[fname[:-4]] = (meta, _norm(raw.decode("utf-8")))
+    return out
+
+
+def host(url: str) -> str:
+    h = urlparse(url).hostname or ""
+    return h[4:] if h.startswith("www.") else h
+
+
+def build() -> Atlas:
+    sources = load_sources()
+    atlas = Atlas()
+    for c in CLAIMS:
+        srcs, hosts = [], set()
+        for name, quotes in c["support"]:
+            meta, text = sources[name]
+            for q in quotes:
+                if _norm(q) not in text:
+                    raise SystemExit(f"{c['s']} {c['p']} {c['o']}: quoted words not found in {name}: {q}")
+            srcs.append(Source(meta["url"], meta["retrieved_at"], meta["sha256"], meta["hash_of"]))
+            hosts.add(host(meta["url"]))
+        status = "verified" if len(hosts) >= 2 else "reported"
+        atlas.add(Claim(subject=c["s"], predicate=c["p"], object=c["o"], valid_from=c["vf"],
+                        recorded_at=RECORDED_AT, sources=tuple(srcs), status=status,
+                        attrs=tuple(c["attrs"].items())))
+    return atlas
+
+
+if __name__ == "__main__":
+    atlas = build()
+    atlas.save(OUT)
+    counts: dict = {}
+    for c in atlas.all_claims():
+        counts[c.status] = counts.get(c.status, 0) + 1
+    print(f"{len(atlas)} claims written to {os.path.relpath(OUT, ROOT)}", counts)

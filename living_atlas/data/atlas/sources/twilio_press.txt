@@ -1,0 +1,8 @@
+source: https://www.twilio.com/en-us/press/releases/twilio-completes-acquisition-segment-market-leading-customer-data-platform
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) stating: that Twilio completed the acquisition of Segment, the date, and the Twilio headquarters location in the dateline. Do not paraphrase inside quotation marks.
+---
+- **Completion of the acquisition:** "today announced the successful completion of its previously announced acquisition of Segment"
+- **Date:** "November 02, 2020"
+- **Headquarters location in the dateline:** "San Francisco"

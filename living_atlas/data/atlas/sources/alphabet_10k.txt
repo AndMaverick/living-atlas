@@ -1,0 +1,8 @@
+source: https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf
+retrieved_at: 2026-12-01T06:43:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (under 120 characters) from the cover page: the registrant's exact name, the state or other jurisdiction of incorporation value, and the fiscal year ended date. Do not paraphrase inside quotation marks.
+---
+- **Registrant's exact name:** "Alphabet Inc."
+- **State or other jurisdiction of incorporation:** "Delaware"
+- **Fiscal year ended:** "For the fiscal year ended December 31, 2025"

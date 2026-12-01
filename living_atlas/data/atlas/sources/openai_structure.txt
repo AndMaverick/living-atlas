@@ -1,0 +1,9 @@
+source: https://openai.com/our-structure
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) about: who controls OpenAI Group PBC, the OpenAI Foundation's stake, and Microsoft's stake (percent), plus any date. Do not paraphrase inside quotation marks.
+---
+- **Control:** "The OpenAI Foundation continues to control the OpenAI Group." It also "appoints all members of the board of directors of OpenAI Group."
+- **Foundation's stake:** "the OpenAI Foundation holds a 26% equity stake in OpenAI Group."
+- **Microsoft's stake:** "Microsoft holds roughly 27% of OpenAI Group."
+- **Date:** The restructuring was "announced on October 28, 2025."

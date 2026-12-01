@@ -1,0 +1,8 @@
+source: https://www.sec.gov/Archives/edgar/data/1447669/000119312520283451/d35452d8k.htm
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) stating that Twilio completed the acquisition of Segment, the date of completion, and the state of incorporation of the registrant. Do not paraphrase inside quotation marks.
+---
+- **Completion:** "completed its previously announced acquisition of Segment.io, Inc."
+- **Date of completion:** "On November 2, 2020, Twilio Inc. (“Twilio”) completed its previously announced acquisition"
+- **State of incorporation:** The cover page table lists "Delaware | 001-37806 | 26-2574840," with the row labeled "(State or other Jurisdiction of Incorporation)."

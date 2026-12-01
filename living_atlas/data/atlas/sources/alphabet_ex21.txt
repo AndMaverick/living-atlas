@@ -1,0 +1,8 @@
+source: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/googexhibit2101q42025.htm
+retrieved_at: 2026-12-01T06:40:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Using short exact quotes in quotation marks, give the row naming "Google LLC" with its stated jurisdiction, and the heading text that says the list is of subsidiaries of Alphabet Inc. Also give the fiscal year line. Do not paraphrase inside quotation marks.
+---
+- **Row:** "Google LLC" is listed with the jurisdiction "Delaware."
+- **Heading:** "SUBSIDIARIES OF THE REGISTRANT," followed by the statement "a list of subsidiaries of Alphabet Inc."
+- **Fiscal year line:** "as of December 31, 2025"
