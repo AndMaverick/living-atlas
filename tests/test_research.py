@@ -106,3 +106,16 @@ def test_review_check_reports_only_the_claims_whose_words_vanished():
     assert len(changed["broken"]) == 1 and "State of California" in changed["broken"][0][1][0]
     with pytest.raises(SystemExit):
         review.check("not_an_extract", text)
+
+
+def test_a_host_the_customer_picks_does_not_count_as_the_providers_dependency():
+    chosen = SimpleNamespace(parents=("org:amazon",), chosen=True)
+    fixed = SimpleNamespace(parents=("org:amazon",), chosen=False)
+    vs = [SimpleNamespace(name="A", hosts=(chosen,)), SimpleNamespace(name="B", hosts=(fixed,))]
+    assert _convergence(vs, {"A": "vector_db", "B": "vector_db"}) == ()
+
+
+def test_two_real_vector_databases_are_not_called_converged_when_one_leaves_hosting_to_the_customer():
+    exp = build(["Weaviate", "Zilliz"], load_atlas(), "2026-12-01", categories={"Weaviate": "vector_db", "Zilliz": "vector_db"})
+    assert exp.convergence == ()
+    assert any("a cloud its customers can choose" in l for l in describe(exp))

@@ -1,0 +1,24 @@
+{
+ "provider": "Weaviate",
+ "org": "org:weaviate-bv",
+ "category": "vector",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the list gives Weaviate B.V. in Amsterdam; incorporation is not stated on it"
+  }
+ },
+ "unresolved": [
+  "Which entity is the parent of Weaviate B.V.",
+  "Where the US contracting entity, if any, is incorporated."
+ ]
+}

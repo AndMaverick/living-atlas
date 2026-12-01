@@ -1,0 +1,23 @@
+{
+ "provider": "Chroma",
+ "org": "org:chroma",
+ "category": "vector",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the page does not state where the company is incorporated"
+  }
+ },
+ "unresolved": [
+  "Which legal entity operates Chroma Cloud."
+ ]
+}

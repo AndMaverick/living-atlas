@@ -1,0 +1,8 @@
+source: https://s29.q4cdn.com/628966176/files/doc_financials/2026/ar/Block-Inc-2025-ARS.pdf
+retrieved_at: 2026-12-01T07:09:16Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- **Registrant name:** "BLOCK, INC."
+- **State of incorporation:** "Delaware"
+- **Fiscal year line:** "For the fiscal year ended December 31, 2025"

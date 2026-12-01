@@ -1,0 +1,27 @@
+{
+ "provider": "Block (Square)",
+ "org": "org:block-inc",
+ "category": "payments",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "no hosting list has been read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "no sub-processor list has been read"
+  }
+ },
+ "unresolved": [
+  "Which cloud providers Block documents for Square and Cash App."
+ ]
+}

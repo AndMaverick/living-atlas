@@ -26,6 +26,7 @@ VENDOR_ORG = {
     "Cloudflare R2": "org:cloudflare-inc", "GitHub": "org:github", "Anthropic": "org:anthropic", "Pinecone": "org:pinecone-systems-inc",
     "Stripe": "org:stripe", "Datadog": "org:datadog-inc", "New Relic": "org:new-relic-inc", "Supabase": "org:supabase-inc",
     "Resend": "org:resend", "Okta": "org:okta-inc", "Auth0": "org:auth0-llc",
+    "Cohere": "org:cohere-inc", "Weaviate": "org:weaviate-bv", "Zilliz": "org:zilliz",
 }
 
 
@@ -47,7 +48,9 @@ NAMES = {
     "org:amazon-internet-services-private-limited": "Amazon Internet Services Private Limited", "org:databricks-inc": "Databricks, Inc.",
     "org:datadog-inc": "Datadog, Inc.", "org:okta-inc": "Okta, Inc.", "org:auth0-llc": "Auth0, LLC", "org:mongodb-inc": "MongoDB, Inc.",
     "org:supabase-inc": "Supabase, Inc.", "org:fly-io-inc": "Fly.io, Inc.", "org:vercel-inc": "Vercel, Inc.", "org:upstash-inc": "Upstash, Inc.",
-    "org:resend": "Resend", "org:planetscale-inc": "PlanetScale, Inc.", "org:new-relic-inc": "New Relic, Inc.", "org:fastly-inc": "Fastly",
+    "org:resend": "Resend", "org:cohere-inc": "Cohere", "org:weaviate-bv": "Weaviate B.V.", "org:zilliz": "Zilliz", "org:chroma": "Chroma",
+    "org:oracle-corp": "Oracle Corporation", "org:meta-platforms-inc": "Meta Platforms, Inc.", "org:paypal-holdings-inc": "PayPal Holdings, Inc.",
+    "org:block-inc": "Block, Inc.", "org:salesforce-inc": "Salesforce, Inc.", "org:slack-technologies-inc": "Slack Technologies, Inc.", "org:planetscale-inc": "PlanetScale, Inc.", "org:new-relic-inc": "New Relic, Inc.", "org:fastly-inc": "Fastly",
     "org:workos-inc": "WorkOS, Inc.", "org:merge-api-inc": "Merge API, Inc.", "org:cloudflare-ltd": "Cloudflare, Ltd.",
 }
 
@@ -73,6 +76,7 @@ class Host:
     claim: str                 # claim id
     status: str
     named_as: str = ""
+    chosen: bool = False       # the page says the customer picks this host
 
 
 @dataclass(frozen=True)
@@ -138,7 +142,7 @@ def _hosts(atlas: Atlas, org: str, as_of: str) -> tuple:
     for c in atlas.true_at(as_of, predicate="runs_on", subject=org):
         parents = tuple(ultimate_parents(atlas.chain(c.object, as_of)))
         jurs = tuple(x for x in (c.attr("jurs", "") or "").split(",") if x)
-        out.append(Host(c.object, parents, jurs, c.attr("coverage", "stated"), c.id, c.status, c.attr("named_as", "")))
+        out.append(Host(c.object, parents, jurs, c.attr("coverage", "stated"), c.id, c.status, c.attr("named_as", ""), c.attr("selectable", "") == "customer"))
     return tuple(sorted(out, key=lambda h: h.org))
 
 
@@ -282,7 +286,7 @@ def _convergence(vendors: list, categories: dict) -> tuple:
     by_cat: dict = {}
     for v in vendors:
         cat = categories.get(v.name)
-        parents = {p for h in v.hosts for p in h.parents}
+        parents = {p for h in v.hosts if not getattr(h, "chosen", False) for p in h.parents}
         if cat and parents:
             by_cat.setdefault(cat, []).append((v.name, frozenset(parents)))
     out = []
@@ -362,6 +366,9 @@ def describe(exp: Exposure) -> list:
                 parts.append(f"{n} (owned by it" + (f", {round(share * 100)}% stake" if share else "") + ")")
             else:
                 many = len(by_name[n].hosts) > 1
+                if any(h.chosen for h in by_name[n].hosts if g.parent in h.parents):
+                    parts.append(f"{n} (a cloud its customers can choose)")
+                    continue
                 parts.append(f"{n} (hosted there, one of {len(by_name[n].hosts)} hosts)" if many else f"{n} (hosted there)")
         lines.append(f"{len(names)} providers lead back to {org_label(g.parent)}: " + ", ".join(parts) + ".")
     for j in exp.outside:

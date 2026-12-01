@@ -1,0 +1,38 @@
+source: https://weaviate.io/subprocessors
+retrieved_at: 2026-12-01T07:11:18Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Page title:** "Weaviate List of Subprocessors | Weaviate"
+**Last updated:** "Last Updated: September 2026"
+
+The page lists no locations except for Weaviate B.V. The other tables give website links, and the primary hosting providers are located wherever the customer selects. Purposes below are paraphrased.
+
+| Section | Entity (as written) | Purpose | Location |
+|---|---|---|---|
+| Intra-Group | Weaviate B.V. | Runs the Weaviate Cloud platform and provides customer support for affiliate contracting entities | Amsterdam, The Netherlands |
+| Business Data: Primary Hosting (customer-selected) | Amazon Web Services | Cloud infrastructure and hosting | Not stated (customer-selected region) |
+| Business Data: Primary Hosting (customer-selected) | Microsoft Azure | Cloud infrastructure and hosting | Not stated (customer-selected region) |
+| Business Data: Primary Hosting (customer-selected) | Google Cloud Platform | Cloud infrastructure and hosting | Not stated (customer-selected region) |
+| Business Data: Supporting Infrastructure | Dash0 | Observability and system monitoring | Not stated |
+| Business Data: Supporting Infrastructure | MongoDB | Storage of billing and provisioning data | Not stated |
+| Business Data: Supporting Infrastructure | Temporal Cloud | Workflow orchestration | Not stated |
+| Optional Agent Services | Modal | GPU compute provider | Not stated |
+| Optional Agent Services | OpenAI | Connectivity for AI features | Not stated |
+| Optional Agent Services | Voyage AI | Connectivity for AI features | Not stated |
+| Weaviate Engram | Amazon Web Services | Cloud infrastructure and hosting | Not stated |
+| Weaviate Engram | Amazon Web Services (Amazon Bedrock) | LLM inference for memory extraction, reconciliation, and transformation | Not stated |
+| Weaviate Engram | Temporal Cloud | Workflow orchestration | Not stated |
+| Personal Data | Google Workspace | Productivity and communications tools | Not stated |
+| Personal Data | Twilio | Email, alerts, and marketing communications | Not stated |
+| Personal Data | HubSpot | Marketing CRM | Not stated |
+| Personal Data | Pylon | Customer support ticketing | Not stated |
+| Personal Data | Slack | Internal communications | Not stated |
+| Personal Data | Stripe | Payment processing | Not stated |
+| Personal Data | Sphere | Billing and tax automation | Not stated |
+| Personal Data | Omni | Billing analytics | Not stated |
+| Personal Data | Descope | Console user authentication and session management | Not stated |
+| Personal Data | Orb | Usage metering and billing invoices | Not stated |
+| Personal Data | Fivetran | Data pipeline for billing and product analytics | Not stated |
+
+**Completeness:** The list does not appear to be cut off. It ends with Fivetran, followed by the closing statement that the list may be updated over time.

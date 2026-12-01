@@ -244,5 +244,92 @@
   "sha256": "2d97da117063a82c06484887c43b02b4410e5346a728349abde2481f1a1ba269",
   "tier": "regulatory_filing",
   "origin": "okta:fy2021-annual-report"
+ },
+ "meta_10k.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+  "retrieved_at": "2026-12-01T07:09:16Z",
+  "hash_of": "extract",
+  "sha256": "091ecff5b41bace223838d22651a2beed6f883cc459a1dc17d05aadb3b1d6f8e",
+  "tier": "regulatory_filing",
+  "origin": "meta:fy2025-annual-report",
+  "published": "2026-01-29"
+ },
+ "paypal_10k.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+  "retrieved_at": "2026-12-01T07:09:16Z",
+  "hash_of": "extract",
+  "sha256": "42f6952e06fcfac2b4bdf767a4d71c9b239d43c522345ebe8483ffce05622bed",
+  "tier": "regulatory_filing",
+  "origin": "paypal:fy2025-annual-report",
+  "published": "2026-02-03"
+ },
+ "oracle_10k.txt": {
+  "url": "https://fortune.com/company-assets/1744/quartr/annual-report-10-k-13b73e9da8dc7704ee6eb61cab54860c-2026-06-22-20-13-49.pdf",
+  "retrieved_at": "2026-12-01T07:09:48Z",
+  "hash_of": "extract",
+  "sha256": "bea8a929f02df5dcc04f7737e04c261fb232caa0dc59058213292fd1fa555ad6",
+  "tier": "regulatory_filing_mirror",
+  "origin": "oracle:fy2026-annual-report",
+  "published": "2026-06-22"
+ },
+ "salesforce_10k.txt": {
+  "url": "https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf",
+  "retrieved_at": "2026-12-01T07:09:16Z",
+  "hash_of": "extract",
+  "sha256": "e2b6f9aeb4f32a7aa9ce2ef5e9a8b5587ad054ea089adfdb37ec7e3d2e3623dc",
+  "tier": "regulatory_filing_mirror",
+  "origin": "salesforce:fy2026-annual-report",
+  "published": "2026-03-02"
+ },
+ "block_10k.txt": {
+  "url": "https://s29.q4cdn.com/628966176/files/doc_financials/2026/ar/Block-Inc-2025-ARS.pdf",
+  "retrieved_at": "2026-12-01T07:09:16Z",
+  "hash_of": "extract",
+  "sha256": "0e7ee1d6633c06c711ed0ab17bd3cbbde52f5bff5c3222f3d2bd471f12de184f",
+  "tier": "regulatory_filing_mirror",
+  "origin": "block:fy2025-annual-report",
+  "published": "2026-02-27"
+ },
+ "salesforce_slack.txt": {
+  "url": "https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/",
+  "retrieved_at": "2026-12-01T07:09:48Z",
+  "hash_of": "extract",
+  "sha256": "589a4ceee552b9ac008b57a75aa78ac2be972a00d20853eda5b9e80a6cfc169d",
+  "tier": "company_statement",
+  "origin": "salesforce:slack-acquisition-2021-07-21",
+  "published": "2021-07-21"
+ },
+ "weaviate_subprocessors.txt": {
+  "url": "https://weaviate.io/subprocessors",
+  "retrieved_at": "2026-12-01T07:11:18Z",
+  "hash_of": "extract",
+  "sha256": "154f4019154b9c039ab0e74069cd5efcabf2c9d3adcfd798cb47c56906140fc9",
+  "tier": "contractual_disclosure",
+  "origin": "weaviate:subprocessor-list"
+ },
+ "zilliz_subprocessors.txt": {
+  "url": "https://zilliz.com/trust-center/subprocessors-list",
+  "retrieved_at": "2026-12-01T07:11:18Z",
+  "hash_of": "extract",
+  "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+  "tier": "contractual_disclosure",
+  "origin": "zilliz:subprocessor-list"
+ },
+ "chroma_subprocessors.txt": {
+  "url": "https://www.trychroma.com/subprocessors",
+  "retrieved_at": "2026-12-01T07:11:18Z",
+  "hash_of": "extract",
+  "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+  "tier": "contractual_disclosure",
+  "origin": "chroma:subprocessor-list",
+  "published": "2026-03-20"
+ },
+ "cohere_trustcenter.txt": {
+  "url": "https://trustcenter.cohere.com",
+  "retrieved_at": "2026-12-01T07:11:18Z",
+  "hash_of": "extract",
+  "sha256": "b8ece0530f76a28c8a89b68e1eb65da6f3613dbd5c5deec60c2361998fb506a9",
+  "tier": "contractual_disclosure",
+  "origin": "cohere:subprocessor-list"
  }
 }

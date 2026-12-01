@@ -84,7 +84,8 @@
   {
    "name": "Oracle Cloud",
    "category": "cloud",
-   "org": "org:oracle-cloud-infrastructure"
+   "org": "org:oracle-corp",
+   "product_of_org": true
   },
   {
    "name": "CoreWeave",

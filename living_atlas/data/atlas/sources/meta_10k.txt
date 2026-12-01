@@ -1,0 +1,8 @@
+source: https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+retrieved_at: 2026-12-01T07:09:16Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- **Registrant name:** "Meta Platforms, Inc."
+- **State of incorporation:** "Delaware"
+- **Fiscal year ended:** "For the fiscal year ended December 31, 2025"

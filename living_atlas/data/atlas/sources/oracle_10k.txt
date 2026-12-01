@@ -1,0 +1,13 @@
+source: https://fortune.com/company-assets/1744/quartr/annual-report-10-k-13b73e9da8dc7704ee6eb61cab54860c-2026-06-22-20-13-49.pdf
+retrieved_at: 2026-12-01T07:09:48Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+From the cover page:
+- **Registrant name:** "Oracle Corporation"
+- **State or other jurisdiction of incorporation:** "Delaware"
+- **Fiscal year ended:** "For the fiscal year ended May 31, 2026"
+
+Second question, Item 1 (Business) describes OCI as one of Oracle's own cloud offerings:
+- "Oracle cloud offerings include Oracle Cloud Applications (OCA) and Oracle Cloud Infrastructure (OCI,"
+- "OCI offerings are designed to deliver our infrastructure technologies"

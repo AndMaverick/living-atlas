@@ -1,0 +1,8 @@
+source: https://fortune.com/company-assets/1836/quartr/annual-report-10-k-366c9-2026-03-02-09-23-26.pdf
+retrieved_at: 2026-12-01T07:09:16Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+- Registrant name: "Salesforce, Inc."
+- State of incorporation: "Delaware"
+- Fiscal year line: "For the fiscal year ended January 31, 2026"

@@ -1,0 +1,20 @@
+source: https://trustcenter.cohere.com
+retrieved_at: 2026-12-01T07:11:18Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+The sub-processor list is in the **Subprocessors** section. It shows **9 entries**, all with location "USA":
+
+| # | Entity name (as written) | Purpose (as listed) | Location | Date shown |
+|---|---|---|---|---|
+| 1 | Google Cloud | "Infrastructure Service Provider" | USA | None |
+| 2 | Fullstory | "Software Delivery Platform" | USA | None |
+| 3 | LaunchDarkly | "Feature Flagging" | USA | None |
+| 4 | New Relic | "Platform Monitoring" | USA | None |
+| 5 | Retool | "Software Delivery Platform" | USA | None |
+| 6 | Sentry IO | "Software Delivery Platform" | USA | None |
+| 7 | Segment | "Event and Error Handling" | USA | None |
+| 8 | Sendgrid | "Email Communications" | USA | None |
+| 9 | Vercel | "Web Application Hosting" | USA | None |
+
+**Status: possibly incomplete.** The section ends with a "View all" link to trustcenter.cohere.com/subprocessors, which is not included in the content provided. The full list may contain more entries. No list date appears in the content.

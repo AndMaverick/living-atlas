@@ -1,0 +1,28 @@
+{
+ "provider": "Meta (Llama)",
+ "org": "org:meta-platforms-inc",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "the company's own hosting arrangements for its model services have not been read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "no sub-processor list for its model services has been read"
+  }
+ },
+ "unresolved": [
+  "Whether Meta hosts its own model API or relies on cloud partners for it.",
+  "Founder voting control and its effect on governance."
+ ]
+}

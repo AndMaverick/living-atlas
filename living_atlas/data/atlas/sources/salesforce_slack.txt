@@ -1,0 +1,10 @@
+source: https://www.salesforce.com/news/press-releases/2021/07/21/salesforce-slack-deal-close/
+retrieved_at: 2026-12-01T07:09:48Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Announcement sentence:** Salesforce "today announced it has completed its acquisition of Slack Technologies, Inc."
+
+**Dateline and date:** "SAN FRANCISCO, July 21, 2021"
+
+**Acquired Slack entity:** Slack Technologies, Inc.

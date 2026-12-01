@@ -1,0 +1,27 @@
+{
+ "provider": "Oracle Cloud",
+ "org": "org:oracle-corp",
+ "category": "cloud",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "Oracle operates its own data centers; whether it documents any third party infrastructure has not been read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "no sub-processor list has been read"
+  }
+ },
+ "unresolved": [
+  "Which regions and which entities operate OCI regions outside the United States."
+ ]
+}

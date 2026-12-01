@@ -25,7 +25,7 @@ from living_atlas.store import Atlas  # noqa: E402
 
 SRC = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources")
 OUT = os.path.join(ROOT, "living_atlas", "data", "atlas", "claims.jsonl")
-RECORDED_AT = "2026-12-01T07:03:00Z"
+RECORDED_AT = "2026-12-01T07:11:58Z"
 TODAY = date(2026, 12, 1)  # the date freshness is measured from, fixed so the build is repeatable
 
 # Each entry: subject, predicate, object, valid_from, attrs, support=[(extract, [quotes])]
@@ -248,6 +248,91 @@ CLAIMS += [
                "a model generated summary on a third party page; the company's own list was not read")
       for host, q in [(AWS, '"Amazon Web Services cloud infrastructure worldwide"'), (GOOG, '"Google Cloud Platform cloud infrastructure worldwide"'),
                       (MSFT, '"Microsoft Azure cloud infrastructure worldwide"')]],
+]
+
+
+CLAIMS += [
+    _domicile("org:meta-platforms-inc", "meta_10k", ['"Meta Platforms, Inc."', '"Delaware"', '"For the fiscal year ended December 31, 2025"'], "2025-12-31"),
+    _domicile("org:paypal-holdings-inc", "paypal_10k", ['"PayPal Holdings, Inc."', '"Delaware"', '"For the fiscal year ended December 31, 2025."'], "2025-12-31"),
+    _domicile("org:oracle-corp", "oracle_10k", ['"Oracle Corporation"', '"Delaware"', '"For the fiscal year ended May 31, 2026"'], "2026-05-31",
+              basis="cover page of the annual report, read from a mirror of the filing on fortune.com"),
+    _domicile("org:salesforce-inc", "salesforce_10k", ['"Salesforce, Inc."', '"Delaware"', '"For the fiscal year ended January 31, 2026"'], "2026-01-31",
+              basis="cover page of the annual report, read from a mirror of the filing on fortune.com"),
+    _domicile("org:block-inc", "block_10k", ['"BLOCK, INC."', '"Delaware"', '"For the fiscal year ended December 31, 2025"'], "2025-12-31",
+              basis="cover page of the annual report, read from the company's copy of the filing"),
+    dict(s="org:oracle-corp", p="owns", o="org:oracle-cloud-infrastructure", vf="2026-05-31",
+         attrs={"basis": "the annual report lists Oracle Cloud Infrastructure among Oracle's own cloud offerings; it is a service, not a separate legal entity",
+                "specificity": 0.85, "spec_note": "a product line, not a registered subsidiary"},
+         support=[("oracle_10k", ['"Oracle cloud offerings include Oracle Cloud Applications (OCA) and Oracle Cloud Infrastructure (OCI,"'])]),
+    dict(s="org:salesforce-inc", p="owns", o="org:slack-technologies-inc", vf="2021-07-21",
+         attrs={"basis": "completion of the acquisition announced by the acquirer"},
+         support=[("salesforce_slack", ['"today announced it has completed its acquisition of Slack Technologies, Inc."', '"SAN FRANCISCO, July 21, 2021"'])]),
+]
+
+
+PARTIAL = "page shows a partial list or a summary of the table"
+CLAIMS += [
+    # Weaviate
+    _runs_on("org:weaviate-bv", AWS, "weaviate_subprocessors", ['Primary Hosting (customer-selected) | Amazon Web Services', 'Cloud infrastructure and hosting'], "2026-09-01", "", 0.9,
+             "the fetch summary may be partial; hosting region is chosen by the customer", named_as="Amazon Web Services", locations="customer-selected region", selectable="customer"),
+    _runs_on("org:weaviate-bv", MSFT, "weaviate_subprocessors", ['Primary Hosting (customer-selected) | Microsoft Azure', 'Cloud infrastructure and hosting'], "2026-09-01", "", 0.9,
+             "the fetch summary may be partial; hosting region is chosen by the customer", named_as="Microsoft Azure", locations="customer-selected region", selectable="customer"),
+    _runs_on("org:weaviate-bv", GOOG, "weaviate_subprocessors", ['Primary Hosting (customer-selected) | Google Cloud Platform', 'Cloud infrastructure and hosting'], "2026-09-01", "", 0.9,
+             "the fetch summary may be partial; hosting region is chosen by the customer", named_as="Google Cloud Platform",
+             alias_basis="Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors", locations="customer-selected region", selectable="customer"),
+    dict(s="org:mongodb-inc", p="subprocessor_of", o="org:weaviate-bv", vf="2026-09-01",
+         attrs={"specificity": 0.9, "spec_note": "the fetch summary may be partial", "purpose": "Storage of billing and provisioning data", "named_as": "MongoDB"},
+         support=[("weaviate_subprocessors", ['MongoDB | Storage of billing and provisioning data'])]),
+    dict(s="org:stripe", p="subprocessor_of", o="org:weaviate-bv", vf="2026-09-01",
+         attrs={"specificity": 0.9, "spec_note": "the fetch summary may be partial", "purpose": "Payment processing", "named_as": "Stripe"},
+         support=[("weaviate_subprocessors", ['Stripe | Payment processing'])]),
+    dict(s="org:twilio-inc", p="subprocessor_of", o="org:weaviate-bv", vf="2026-09-01",
+         attrs={"specificity": 0.9, "spec_note": "the fetch summary may be partial", "purpose": "Email, alerts, and marketing communications", "named_as": "Twilio"},
+         support=[("weaviate_subprocessors", ['Twilio | Email, alerts, and marketing communications'])]),
+    # Zilliz
+    _runs_on("org:zilliz", AWS, "zilliz_subprocessors", ['Amazon Web Services (AWS)', 'Cloud infrastructure, storage, and hosting', 'US, CA, EU, AP (SG, JP)'], "2026-12-01", "US,CA,SG,JP", 0.9,
+             "regions are given as groups such as EU and AP, and the fetch summary may be partial", named_as="Amazon Web Services (AWS)", coverage="partial"),
+    _runs_on("org:zilliz", GOOG, "zilliz_subprocessors", ['Google Cloud Service', 'Cloud infrastructure, storage, and hosting', 'US, EU, AP (SG)'], "2026-12-01", "US,SG", 0.9,
+             "regions are given as groups such as EU and AP, and the fetch summary may be partial", named_as="Google Cloud Service", coverage="partial",
+             alias_basis="Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors"),
+    _runs_on("org:zilliz", MSFT, "zilliz_subprocessors", ['Microsoft Azure', 'Cloud infrastructure, storage, and hosting', 'US, EU, AP (IN)'], "2026-12-01", "US,IN", 0.9,
+             "regions are given as groups such as EU and AP, and the fetch summary may be partial", named_as="Microsoft Azure", coverage="partial"),
+    dict(s="org:auth0-llc", p="subprocessor_of", o="org:zilliz", vf="2026-12-01",
+         attrs={"specificity": 0.9, "spec_note": "the fetch summary may be partial", "purpose": "Login authentication", "jurs": "US", "named_as": "Auth0"},
+         support=[("zilliz_subprocessors", ['Auth0 | Email address, password | Login authentication | US'])]),
+    dict(s="org:snowflake-inc", p="subprocessor_of", o="org:zilliz", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "listed as Snowflake & Tableau, so the entity is a pair of products", "purpose": "User behavior analysis and revenue monitoring", "jurs": "US", "named_as": "Snowflake & Tableau"},
+         support=[("zilliz_subprocessors", ['Snowflake & Tableau', 'User behavior analysis and revenue monitoring'])]),
+    dict(s="org:stripe", p="subprocessor_of", o="org:zilliz", vf="2026-12-01",
+         attrs={"specificity": 0.9, "spec_note": "the fetch summary may be partial", "purpose": "Billing and payment processing", "jurs": "US", "named_as": "Stripe"},
+         support=[("zilliz_subprocessors", ['Stripe | Email, billing address, invoices, tax ID | Billing and payment processing | US'])]),
+    # Chroma
+    _runs_on("org:chroma", AWS, "chroma_subprocessors", ['Amazon Web Services (AWS) | Cloud Infrastructure | USA'], "2026-03-20", "US", 0.95,
+             "the fetch summary may be partial", named_as="Amazon Web Services (AWS)"),
+    _runs_on("org:chroma", GOOG, "chroma_subprocessors", ['Google Cloud Platform (GCP) | Cloud Infrastructure | EU'], "2026-03-20", "", 0.95,
+             "the fetch summary may be partial; the location is given as EU", named_as="Google Cloud Platform (GCP)", coverage="partial",
+             alias_basis="Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors"),
+    _runs_on("org:chroma", "org:vercel-inc", "chroma_subprocessors", ['Vercel | Web Hosting'], "2026-03-20", "", 0.95,
+             "the fetch summary may be partial; location is the data center closest to the end user", named_as="Vercel", coverage="partial"),
+    dict(s="org:stripe", p="subprocessor_of", o="org:chroma", vf="2026-03-20",
+         attrs={"specificity": 0.95, "spec_note": "the fetch summary may be partial", "purpose": "Payment Processing", "jurs": "US", "named_as": "Stripe"},
+         support=[("chroma_subprocessors", ['Stripe | Payment Processing | USA'])]),
+    dict(s="org:posthog-inc", p="subprocessor_of", o="org:chroma", vf="2026-03-20",
+         attrs={"specificity": 0.95, "spec_note": "the fetch summary may be partial", "purpose": "Product Analytics", "jurs": "US,DE", "named_as": "PostHog"},
+         support=[("chroma_subprocessors", ['PostHog | Product Analytics | USA & EU'])]),
+    # Cohere
+    _runs_on("org:cohere-inc", GOOG, "cohere_trustcenter", ['Google Cloud', 'Infrastructure Service Provider'], "2026-12-01", "US", 0.85,
+             PARTIAL, named_as="Google Cloud", alias_basis="Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors"),
+    _runs_on("org:cohere-inc", "org:vercel-inc", "cohere_trustcenter", ['Vercel', 'Web Application Hosting'], "2026-12-01", "US", 0.85, PARTIAL, named_as="Vercel"),
+    dict(s="org:new-relic-inc", p="subprocessor_of", o="org:cohere-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": PARTIAL, "purpose": "Platform Monitoring", "jurs": "US", "named_as": "New Relic"},
+         support=[("cohere_trustcenter", ['New Relic', 'Platform Monitoring'])]),
+    dict(s="org:sentry", p="subprocessor_of", o="org:cohere-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": PARTIAL, "purpose": "Software Delivery Platform", "jurs": "US", "named_as": "Sentry IO"},
+         support=[("cohere_trustcenter", ['Sentry IO', 'Software Delivery Platform'])]),
+    dict(s="org:segment-io-inc", p="subprocessor_of", o="org:cohere-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": PARTIAL, "purpose": "Event and Error Handling", "jurs": "US", "named_as": "Segment"},
+         support=[("cohere_trustcenter", ['Segment', 'Event and Error Handling'])]),
 ]
 
 

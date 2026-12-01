@@ -1,0 +1,31 @@
+source: https://www.trychroma.com/subprocessors
+retrieved_at: 2026-12-01T07:11:18Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Page title:** "Subprocessors | Chroma"
+**Last updated:** "March 20, 2026"
+**Cut off?** No. The table closes properly, and the Notes, Data Processing Details, and Contact sections follow it.
+
+The page doesn't describe purposes beyond category labels, so I've used those labels as the purpose.
+
+| Entity (as written) | Purpose (category) | Location of Processing |
+|---|---|---|
+| Amazon Web Services (AWS) | Cloud Infrastructure | USA |
+| Google Cloud Platform (GCP) | Cloud Infrastructure | EU |
+| Vercel | Web Hosting | Data center closest to the end user (regions linked on page) |
+| WorkOS | Authentication | USA |
+| OpenAI | AI Services | USA |
+| Google Gemini | AI Services | USA |
+| MorphLLM | AI Services | USA |
+| VoyageAI | AI Services | USA |
+| Stripe | Payment Processing | USA |
+| Orb | Payment Analytics | USA |
+| PostHog | Product Analytics | USA & EU |
+| Slack | Customer Communication | USA |
+| Loops | Email Marketing | USA |
+| Postmark | Email Processing | USA |
+| Modal | Compute Services | USA |
+| Datalab | Document Processing | USA |
+
+The page notes that Google Gemini, VoyageAI, and MorphLLM are used only when customers run semantic queries in the UI and choose to send data to them.

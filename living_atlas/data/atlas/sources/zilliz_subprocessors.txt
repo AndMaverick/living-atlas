@@ -1,0 +1,22 @@
+source: https://zilliz.com/trust-center/subprocessors-list
+retrieved_at: 2026-12-01T07:11:18Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Page title:** "Subprocessors List-Zilliz"
+
+**Last updated date:** None appears on the page. The only date is the copyright line, "© Zilliz 2026."
+
+**Cut off?** No. The table has nine rows and is followed by the company's address and footer, so it appears complete.
+
+| Subprocessor | Personal Data Provided | Purpose (paraphrased) | Location |
+|---|---|---|---|
+| Amazon Web Services (AWS) | Technical and system-related data | Cloud infrastructure, storage, and hosting | US, CA, EU, AP (SG, JP), and customer-selected cloud regions |
+| Google Cloud Service | Technical and system-related data | Cloud infrastructure, storage, and hosting | US, EU, AP (SG), and customer-selected cloud regions |
+| Microsoft Azure | Technical and system-related data | Cloud infrastructure, storage, and hosting | US, EU, AP (IN), and customer-selected cloud regions |
+| Auth0 | Email address, password | Login authentication | US |
+| Snowflake & Tableau | Name, email, country, company, billing address | User behavior analysis and revenue monitoring | US |
+| Stripe | Email, billing address, invoices, tax ID | Billing and payment processing | US |
+| Zendesk | Name, email address | Support for troubleshooting product issues | US |
+| HubSpot | Company name, website, phone number, contact name, email | Profile updates, prospect qualification, and sales lead validation | US |
+| Vanta | Security and compliance-related data | Compliance monitoring and risk assessment | US |

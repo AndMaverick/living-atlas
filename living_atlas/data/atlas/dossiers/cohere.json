@@ -1,0 +1,28 @@
+{
+ "provider": "Cohere",
+ "org": "org:cohere-inc",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "incorporation not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "the Trust Center shows nine entries and links to a longer list that was not read"
+  }
+ },
+ "unresolved": [
+  "The full sub-processor list behind the View all link.",
+  "Whether Cohere hosts any model service on infrastructure other than Google Cloud."
+ ]
+}
