@@ -403,3 +403,23 @@ def gaps_text(unknown: tuple, undocumented: tuple) -> str:
     if unknown:
         out.append(f"Seen in the repository, not linked to an Atlas record: {unknown_text(unknown)}.")
     return " ".join(out)
+
+
+def go_deeper(exp: Exposure, path: str = "PATH") -> tuple:
+    """Up to three commands worth running next, chosen from what this repository turned up. Each is a sentence the buyer can run as written."""
+    out = []
+    q = lambda t: '"' + t.replace('"', "") + '"'  # noqa: E731
+    if exp.groups:
+        g = max(exp.groups, key=lambda g: (len(g.members), g.parent))
+        out.append(f"{len(g.members)} providers here lead back to {org_label(g.parent).rstrip('.')}. See everything it touches: python3 -m living_atlas sphere {path} {q(org_label(g.parent))}")
+    rich = [v for v in exp.vendors if v.hosts or v.processors]
+    if rich:
+        v = max(rich, key=lambda v: (len(v.hosts) + len(v.processors), v.name))
+        parts = []
+        if v.hosts:
+            parts.append(f"{len(v.hosts)} documented host{'s' if len(v.hosts) != 1 else ''}")
+        if v.processors:
+            parts.append(f"{len(v.processors)} documented processor{'s' if len(v.processors) != 1 else ''}")
+        out.append(f"{v.name} has {' and '.join(parts)}. Read its full record: python3 -m living_atlas dossier {q(v.name)}")
+    out.append(f"Put the numbers behind the score: python3 -m living_atlas fingerprint {path}")
+    return tuple(out[:3])

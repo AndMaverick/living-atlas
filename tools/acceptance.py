@@ -90,6 +90,23 @@ def main(argv=None) -> int:
             else:
                 ok = r.returncode == 0 and "signature verified" in r.stdout + (open(out).read() if cmd[0] == "map" and os.path.exists(out) else "")
             check(f"C3/C7 {fx}: {cmd[0]}{' --json' if '--json' in cmd else ''} runs offline", ok, (r.stderr or r.stdout)[-200:])
+    for name in ("acme-support-copilot", "harbor-portal"):
+        sample = os.path.join(pkg, "sample", name)
+        out = os.path.join(tmp, f"{name}.html")
+        r = run(pkg, "map", sample, "--out", out)
+        page = open(out).read() if os.path.exists(out) else ""
+        check(f"C7 bundled sample {name}: a full report, with the chain view, on first run",
+              r.returncode == 0 and "signature verified" in page and "What your stack stands on" in page, (r.stderr or r.stdout)[-200:])
+        check(f"C3 the report for {name} makes no outside request",
+              not any(t in page for t in ('src="http', "src='http", 'href="http', "url(http", "@import", "<link", "<iframe", "<img", "<object"))
+              and page.count("<script") == 1 and "<script>(function(){var s=document.getElementById('chain')" in page)
+    cardfile = os.path.join(tmp, "card.svg")
+    r = run(pkg, "card", os.path.join(pkg, "sample", "harbor-portal"), "--out", cardfile)
+    svg = open(cardfile).read() if os.path.exists(cardfile) else ""
+    check("C7 the Sovereignty Card is written and names its snapshot", r.returncode == 0 and "signature verified" in svg and "<script" not in svg, (r.stderr or r.stdout)[-200:])
+    est = os.path.join(tmp, "estate.html")
+    r = run(pkg, "portfolio", os.path.join(pkg, "sample"), "--out", est)
+    check("C7 the estate view reads the bundled samples together", r.returncode == 0 and os.path.exists(est) and "Companies behind your estate" in open(est).read(), (r.stderr or r.stdout)[-200:])
     r = run(pkg, "sphere", os.path.join(FIXTURES, "ai_startup"), "OpenAI")
     check("C7 sphere runs offline", r.returncode == 0, (r.stderr or r.stdout)[-200:])
     r = run(pkg, "dossier", "openai")
@@ -108,7 +125,7 @@ def main(argv=None) -> int:
 
     # C4 leakage and C11 authorship
     bad_files, banned_hits = [], []
-    allowed_top = {"SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt", "living_atlas"}
+    allowed_top = {"SKILL.md", "LICENSE.txt", "THIRD_PARTY.txt", "requirements.txt", "living_atlas", "sample"}
     for dp, dn, fn in os.walk(pkg):
         dn[:] = [d for d in dn if d != "__pycache__"]
         for f in fn:

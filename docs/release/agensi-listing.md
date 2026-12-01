@@ -16,22 +16,27 @@ Tags: ai infrastructure, vendor risk, data residency, supply chain, sovereignty,
 
 ## Description
 
-Your repository calls OpenAI, stores data in a cloud region, and sends events to an analytics service. Do you know who owns each of them, which cloud each one runs on, who processes data for them, and where they are incorporated?
+Your repository calls OpenAI, keeps a replica in another country, and sends events to an analytics service. Who is actually behind all of that?
 
-sovereign.map reads a repository as text and answers that. In one command it produces a report that leads with the most consequential finding, draws where your data goes, shows who stands behind each provider, and scores the repository's Sovereignty Fingerprint with the arithmetic beside every score.
+sovereign.map reads your code locally and shows you. In one command it produces a report you will want to open: it leads with the single most consequential thing it found, draws where your data goes, and then shows what your stack stands on.
 
-What you get:
+**What your stack stands on.** A diagram that follows each provider to the company behind it and on to the jurisdiction that company answers to. Hover a name and its thread lights up. This is where it gets interesting: the sample app in the box has four providers that look unrelated, and three of them lead back to one company.
 
-- A report page for any repository, from one command, with no service to wait on.
-- Who owns, governs, hosts and processes for each provider it recognises, each relationship with a status and the source it rests on.
-- Concentration you would not see from the manifest: providers that look independent but share an owner or a host.
+**One image to show someone.** `card` writes a single shareable picture of a repository's Sovereignty Fingerprint across five dimensions, with the snapshot it was drawn from printed on it.
+
+**Your whole estate in one view.** Point `portfolio` at a folder of repositories. It reads each one and joins them: which companies stand behind all of it, which providers you lean on most, where the estate answers. Concentration you cannot see from any single repository.
+
+**Evidence you can defend.** Every relationship in the snapshot carries its status and the source it rests on. The snapshot ships only relationships that a primary document states. Where nothing is documented it says so, and draws the gap, rather than guessing.
+
+You also get:
+
 - Findings tied to the exact lines of your code, such as a replica region in another country, a service called but not declared, or a provider with no stated location.
-- A Sovereignty Fingerprint across five dimensions, with every calculation shown, and a research coverage view that never inflates the scores.
-- A snapshot of 137 sourced relationships, covering 50 recognised providers, signed by AndMaverick, checked every time you run it.
+- A Sovereignty Fingerprint with every calculation shown beside the score, and a research coverage view that never inflates it.
+- `dossier` for any of 50 providers: owners, governance, hosts, and the processors that handle its data, with where each applies.
+- A signed snapshot of 137 sourced relationships, checked on every run. An altered snapshot is refused.
+- Two sample repositories in the box, so your first report appears before you touch your own code.
 
-Private by design. It runs on your machine. No account, no upload, no usage tracking, no network call during analysis. Secrets it recognises in your code are masked before any line is shown.
-
-Honest by design. It ships only relationships that a primary document states. Where the research has not found something, it says "not documented", never a guess. Every report names its snapshot. Where it cannot see something, it says so.
+Private by design. It runs on your machine. No account, no upload, no usage tracking, no network call during analysis. The report is one self contained file with no outside requests. Secrets it recognises in your code are masked before any line is shown.
 
 ## What it is not
 
@@ -44,8 +49,9 @@ Python 3.11 or newer and one package, `cryptography`, installed once with `pip i
 ## Install and first run
 
 1. Unzip. Run `pip install -r requirements.txt` once.
-2. In the folder: `python3 -m living_atlas map /path/to/repo --out report.html`
-3. Open `report.html`.
+2. See it at once on a sample: `python3 -m living_atlas map sample/harbor-portal --out report.html`, then open `report.html`.
+3. Try your own code: `python3 -m living_atlas map /path/to/repo --out report.html`
+4. Try your whole estate: `python3 -m living_atlas portfolio /path/to/your/repos --out estate.html`
 
 ## Licence
 
@@ -58,3 +64,13 @@ Questions to research@andmaverick.com. New signed snapshots are published by And
 ## Delivery file
 
 sovereign-map.zip, with SHA256 in sovereign-map.SHA256SUMS.
+
+## Listing images (supplied with the package)
+
+1. The discovery: the opening finding and the map of where the data goes.
+2. What your stack stands on: providers, the companies behind them, where they answer.
+3. Pull the thread: one company selected, everything behind it lit.
+4. The Sovereignty Card.
+5. The estate view.
+
+All five are made from the two sample repositories in the box, which are invented. They are not real companies.

@@ -10,10 +10,25 @@ sovereign.map reads a repository as text and reports who stands behind the provi
 ## Quick start
 
 1. Install the one dependency, once: `pip install -r requirements.txt` (Python 3.11 or newer).
-2. From this folder, point it at any repository: `python3 -m living_atlas map /path/to/repo --out report.html`
-3. Open `report.html`. It leads with the single most consequential finding, then who stands behind each provider and the Sovereignty Fingerprint with its arithmetic.
+2. See a full report straight away, on a sample that ships in this folder: `python3 -m living_atlas map sample/harbor-portal --out report.html`
+3. Open `report.html`. It opens with the most consequential finding and a map of where the data goes. Scroll to "What your stack stands on" and hover a company to follow its thread through your providers to the place it answers to.
+4. Point it at your own code: `python3 -m living_atlas map /path/to/your/repo --out report.html`
 
-For a quick read in the terminal, use `python3 -m living_atlas exposure /path/to/repo`. Nothing is uploaded and nothing is written except the report you ask for.
+The report is one self contained file with no outside requests, so it opens anywhere and can be handed to the people who work on that repository. It carries one fixed script that only highlights lines when you hover; the page reads fine without it. Nothing is uploaded and nothing is written except the file you ask for.
+
+## Three ways to look at the same truth
+
+- `map` is the full report for one repository: the opening discovery, the map, the chain of companies behind your providers, the fingerprint and every finding with its lines.
+- `card PATH --out card.svg` writes one image of a repository's Sovereignty Fingerprint, to share. It carries the snapshot it was drawn from and says the signature was verified. Keep that line when you share it.
+- `portfolio FOLDER --out estate.html` reads every repository inside a folder and joins them: which companies stand behind the whole estate, which providers you lean on most, and where the estate answers. Try it on the samples: `python3 -m living_atlas portfolio sample --out estate.html`
+
+## Worth trying next
+
+- `sphere PATH "Amazon.com, Inc."` shows everything one organization touches across your repository, split into ownership and infrastructure.
+- `dossier OpenAI` prints what is documented about one provider: owners, governance, hosts, and the processors that handle its data, each with a status and where it applies.
+- `exposure PATH --as-of YYYY-MM-DD` asks who stood behind the providers on a given date. Relationships carry the date their source gives, so a change shows up on the date it took effect.
+- `coverage` shows how deeply each of the 50 providers is researched, including the gaps.
+- Every result ends with a "Go deeper" line chosen from what your repository turned up.
 
 ## The promise
 

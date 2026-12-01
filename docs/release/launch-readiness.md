@@ -1,6 +1,6 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc5, sha256 `de4dcbb1f1b6c35a4095dbe8105ecc28f0a597b2635d28c7f6adb1b3c85f5a2b`.
+Package: sovereign-map.zip, version 1.0.0-rc6, sha256 `c181d4245a7933269bb9646b2ce9c9e7532a300a1d43ad991701e8a9d0ef4390`.
 Snapshot: 2026-12-01-9d2a96a696cd, 137 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
@@ -23,9 +23,19 @@ Ready to ship once one external input is supplied: the governing law clause from
 | C9 | Open, by design | Copyright year added. Governing law is a build input. The gate check C9 fails on this release candidate until it is supplied. |
 | C10 | Met with limits | See Limitations. |
 | C11 | Met | Package scanned for attribution and session text. Every commit by AndMaverick. Pre push scan run. |
-| C12 | Met | 319 passed, 1 skipped. |
+| C12 | Met | 328 passed, 1 skipped. |
 
-`python3 tools/acceptance.py sovereign-map.zip` result on the delivered zip: 31 of 32 checks pass. The one open check is the governing law.
+`python3 tools/acceptance.py sovereign-map.zip` result on the delivered zip: 37 of 38 checks pass. The one open check is the governing law.
+
+## The customer experience, as built
+
+- First run before the buyer's own code: two invented sample repositories ship in the box. `map sample/harbor-portal` produces a full report at once.
+- The report opens with one discovery and a map, then "What your stack stands on": each provider traced to the company behind it and the jurisdiction that company answers to. Hovering a company lights its whole thread. In the harbor-portal sample, one company stands behind three of four providers; in the acme sample, one stands behind four of six. Every line is a sourced claim and gaps are drawn as gaps.
+- `card` writes one shareable image of a repository's fingerprint, with the snapshot and signature line on it. An unscorable axis is an open mark, never a zero.
+- `portfolio` reads a folder of repositories and joins them, showing which companies stand behind the whole estate.
+- Every result ends with a "Go deeper" line chosen from what that repository turned up.
+- The listing is rewritten around these, with five images made from the samples.
+- Nothing here is an engagement mechanic. There are no streaks, scores to chase, notifications or accounts.
 
 ## Defects found and resolved in this assignment
 
@@ -47,7 +57,7 @@ Of 148 claims reviewed: A 136, C 6, D 5, S 1, B 0. Shipped: 136 A and 1 S. The 1
 3. 218 of 268 saved quotations do not match the archived page text word for word, because the earlier extracts were summaries from a fetch tool. The grades were set from the archived pages, not the quotations. The quotations are not shipped. They have not been rebuilt.
 4. Fourteen claims carry reviewer flags: Stripe (scope, now checked), Upstash on Vercel (listed for the website), Datadog and Okta domicile (filings from fiscal 2020 and 2021), and six annual reports read from a third party mirror, not sec.gov.
 5. Research coverage is partial and reported as such: 49 of 200 relationship cells across 40 providers documented.
-6. Tested on Linux only. Python 3.11+ is enforced. macOS and Windows are untested.
+6. The estate view reads each immediate subfolder as one repository and counts a provider per repository, not volume of data. Tested on Linux only. Python 3.11+ is enforced. macOS and Windows are untested.
 7. The scanner reads source, configuration and documentation by file type and does not read notebooks, `.vue`, `.bicep`, Makefiles, Gradle files or `go.mod`. It can misread a blocklist or text as a connection. Documented in SKILL.md.
 8. Google Cloud regions are not placed.
 

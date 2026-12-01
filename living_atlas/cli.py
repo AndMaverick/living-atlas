@@ -7,12 +7,14 @@ import json
 import sys
 
 import os
+import shlex
 import time
 
 from . import snapshot
-from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, gaps_text, vendors_in
+from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, gaps_text, go_deeper, vendors_in
 from .extract import scan
 from .findings import analyze
+from . import card as cardmod, chain as chainmod, portfolio as pf
 from .render import _behind, _fingerprint, render_html
 from .sovereignty import compute as compute_fingerprint
 from .store import Atlas, Node
@@ -34,25 +36,94 @@ def _map(args) -> int:
                           "evidence": [{"where": e.where, "text": e.text} for e in f.evidence]} for f in report.findings],
         }, indent=2, sort_keys=True))
         return 0
-    print(report.findings[0].headline if report.findings else "No gaps found in what this repo says about where things run.")
-    print(f"  {result.files_scanned} files read, first discovery in {first:.2f}s")
+    head = report.findings[0].headline if report.findings else "No gaps found in what this repo says about where things run."
     out = args.out or f"{repo}.sovereign-map.html"
-    behind = fp_html = ""
+    behind = fp_html = chain_html = card_html = ""
+    lead = ""
+    names = vendors_in(result.evidence)
     try:
         atlas = load_atlas()
-        fp_html = _fingerprint(compute_fingerprint(report, result.evidence, atlas, date.today().isoformat()))
-        exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report), placed_by_vendor(report), _categories(result.evidence))
-        behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of, exp.undocumented)
+        today = date.today().isoformat()
+        fpr = compute_fingerprint(report, result.evidence, atlas, today)
+        fp_html = _fingerprint(fpr)
+        exp = build_exposure(names, atlas, today, placed_jurisdictions(report), placed_by_vendor(report), _categories(result.evidence))
+        behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of, exp.undocumented, go_deeper(exp, shlex.quote(args.path)))
+        ch = chainmod.build(exp, atlas, today)
+        chain_html = chainmod.section(ch)
+        lead = (ch.lead + " " + ch.reach).strip()
+        card_svg = cardmod.render(repo, head, fpr, _credit(), ch.lead)
+        card_html = ('<h2>Your Sovereignty Card</h2><div class="map" style="padding:10px">' + card_svg +
+                     '</div><p class="chain-note">One image of this repository, made to be shared. Save it with: '
+                     f'<code>python3 -m living_atlas card {_e_html(shlex.quote(args.path))} --out card.svg</code></p>')
     except (OSError, ValueError):
         behind = ""
-    page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html)
+    page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html, chain_html, card_html)
     try:
         with open(out, "w", encoding="utf-8") as f:
             f.write(page)
     except OSError as e:
         print(f"living-atlas: cannot write {out}: {e.strerror or e}", file=sys.stderr)
         return 2
-    print(f"  map written to {out}")
+    print(f"sovereign.map  {repo}")
+    print(f"  Read {result.files_scanned} file{'s' if result.files_scanned != 1 else ''}, recognised {len(names)} provider{'s' if len(names) != 1 else ''}, "
+          f"and followed who owns and hosts them in the signed snapshot, in {first:.2f}s.")
+    print()
+    print(f"  {head}")
+    if lead:
+        print(f"  {lead}")
+    print()
+    print(f"  Open {out}, then hover a company to follow its thread.")
+    print(f"  Share a one image summary: python3 -m living_atlas card {shlex.quote(args.path)} --out card.svg")
+    print(f"  {_credit()}")
+    return 0
+
+
+def _e_html(x: str) -> str:
+    import html as _h
+    return _h.escape(x, quote=True)
+
+
+def _card(args) -> int:
+    if not os.path.isdir(args.path):
+        print(f"living-atlas: not a directory: {args.path}", file=sys.stderr)
+        return 2
+    atlas = load_atlas()
+    r = pf.read_repo(args.path, atlas, args.as_of)
+    svg = cardmod.render(r.name, r.headline, r.fp, _credit(), r.chain.lead)
+    out = args.out or f"{r.name}.sovereignty-card.svg"
+    try:
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(svg)
+    except OSError as e:
+        print(f"living-atlas: cannot write {out}: {e.strerror or e}", file=sys.stderr)
+        return 2
+    print(f"card written to {out}. It names the snapshot it was drawn from; keep that line if you share it.")
+    return 0
+
+
+def _portfolio(args) -> int:
+    if not os.path.isdir(args.path):
+        print(f"living-atlas: not a directory: {args.path}", file=sys.stderr)
+        return 2
+    atlas = load_atlas()
+    repos = pf.read_all(args.path, atlas, args.as_of)
+    if not repos:
+        print("living-atlas: no folder inside it points at a provider this product recognises. Point it at a folder that holds repositories.", file=sys.stderr)
+        return 2
+    page = pf.render(repos, args.path, _credit(), args.as_of)
+    out = args.out or "estate.sovereign-map.html"
+    try:
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(page)
+    except OSError as e:
+        print(f"living-atlas: cannot write {out}: {e.strerror or e}", file=sys.stderr)
+        return 2
+    est = pf.estate(repos)
+    print(f"sovereign.map  estate of {len(repos)} repositories")
+    if est["companies"]:
+        top, v = est["companies"][0]
+        print(f"  Across {len(v['repos'])} of {len(repos)} repositories, {len(v['providers'])} providers lead back to {org_label(top)}")
+    print(f"  Open {out}.")
     print(f"  {_credit()}")
     return 0
 
@@ -135,6 +206,11 @@ def _exposure(args) -> int:
     if exp.unknown or exp.undocumented:
         print(f"  {gaps_text(exp.unknown, exp.undocumented)}")
     print("  This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires.")
+    steps = go_deeper(exp, shlex.quote(args.path))
+    if steps:
+        print("  Go deeper:")
+        for t in steps:
+            print(f"    {t}")
     print(f"  {_credit()}")
     return 0
 
@@ -359,6 +435,10 @@ def _main(argv=None) -> int:
     fpc.add_argument("path"); fpc.add_argument("--as-of", type=_day, default=date.today().isoformat()); fpc.add_argument("--json", action="store_true")
     dsr = sub.add_parser("dossier", help="the standard research dossier for one provider")
     dsr.add_argument("provider"); dsr.add_argument("--as-of", type=_day, default=date.today().isoformat()); dsr.add_argument("--json", action="store_true")
+    cd = sub.add_parser("card", help="one shareable image of a repository's Sovereignty Fingerprint")
+    cd.add_argument("path"); cd.add_argument("--out", help="where to write the SVG"); cd.add_argument("--as-of", type=_day, default=date.today().isoformat())
+    pt = sub.add_parser("portfolio", help="read every repository in a folder and show which companies stand behind all of it")
+    pt.add_argument("path"); pt.add_argument("--out", help="where to write the HTML page"); pt.add_argument("--as-of", type=_day, default=date.today().isoformat())
     cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
     cv.add_argument("--as-of", type=_day, default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
@@ -374,6 +454,10 @@ def _main(argv=None) -> int:
         return _dossier(args)
     if args.cmd == "map":
         return _map(args)
+    if args.cmd == "card":
+        return _card(args)
+    if args.cmd == "portfolio":
+        return _portfolio(args)
     return _exposure(args)
     return 0
 

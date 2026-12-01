@@ -1,6 +1,6 @@
 """One self contained HTML page: the map, the opening discovery, and the evidence behind it.
 
-No scripts, no fonts, no network. Every string that came from a repository is escaped.
+One fixed inline script that lights connected lines on hover; no fonts, no network. Every string that came from a repository is escaped.
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from .catalog import catalog
 from .exposure import gaps_text
 from .findings import Report
 from .worldmap import arc_paths, mask, project
+from .chain import CSS as CHAIN_CSS
 
 GROUND = "#0a0e13"
 CSS = """
@@ -271,7 +272,7 @@ def _fingerprint(fp) -> str:
     return f'<h2>Sovereignty fingerprint</h2>{counts}<div class="fp">{"".join(cells)}</div>{note}{covrow}'
 
 
-def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: str, undocumented: tuple = ()) -> str:
+def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: str, undocumented: tuple = (), steps: tuple = ()) -> str:
     if not (lines or lineage or unknown or undocumented):
         return (f'<div class="behind"><p class="note">AndMaverick Living Atlas, snapshot {_e(snapshot)}, signature verified.</p></div>')
     rows = "".join(f"<p>{_e(l)}</p>" for l in lines)
@@ -279,12 +280,14 @@ def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: 
     if not rows:
         rows = "<p>Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction.</p>"
     miss = f" {gaps_text(unknown, undocumented)}" if (unknown or undocumented) else ""
+    if steps:
+        rows += '<p class="note">Go deeper</p>' + "".join(f'<p class="lin">{_e(t)}</p>' for t in steps)
     return (f"<h2>Who stands behind these providers</h2><div class=\"behind\">{rows}"
             f'<p class="note">As of {_e(as_of)}.{_e(miss)} This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires. '
             f"AndMaverick Living Atlas, snapshot {_e(snapshot)}, signature verified.</p></div>")
 
 
-def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "", fingerprint: str = "") -> str:
+def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "", fingerprint: str = "", chain: str = "", card: str = "") -> str:
     if report.findings:
         top = report.findings[0]
         title, lede = top.headline, top.detail
@@ -301,10 +304,10 @@ def render_html(report: Report, repo: str, files_scanned: int, seconds: float, b
         f'<span><i style="border-color:var(--stay)"></i>stays in the home country</span>'
         f'<span><i class="dash" style="border-color:var(--fog)"></i>repo does not say where</span>'
         f'<span><i style="border-color:var(--stay);border-top-style:dotted"></i>internal service</span></div></div>'
-        f"{fingerprint}{behind}<h2>Everything found, ranked</h2>{_cards(report)}"
+        f"{chain}{fingerprint}{behind}{card}<h2>Everything found, ranked</h2>{_cards(report)}"
         f'<div class="sig"><b>sovereign.map</b> by AndMaverick. Read only: the repository was read as text and nothing left this machine.<br>'
         f"Run fingerprint <code>{_e(report.fingerprint[:24])}</code><br>{_sources()}<br>"
         f"Map positions are the middle of a country, drawn for orientation. They are not data center locations.</div></div>"
     )
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f"<title>sovereign.map, {_e(repo)}</title><style>{CSS}</style></head><body>{body}</body></html>")
+            f"<title>sovereign.map, {_e(repo)}</title><style>{CSS}{CHAIN_CSS}</style></head><body>{body}</body></html>")
