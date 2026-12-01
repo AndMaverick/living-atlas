@@ -40,7 +40,7 @@ def test_sovereign_app_still_yields_a_consequential_finding():
     _, _, rep = run("sovereign_app")
     top = rep.findings[0]
     assert top.kind == "unplaced_telemetry"
-    assert top.headline.startswith("Everything this repo places is in the UAE.")
+    assert top.headline.startswith("Every location this repo states is in the UAE.")
     assert "Sentry" in top.headline
     assert [e.where for e in top.evidence] == ["service/config.py:10"]
     kinds = [f.kind for f in rep.findings]
@@ -264,7 +264,7 @@ def test_a_fallback_region_is_the_opening_finding_and_is_not_called_home(tmp_pat
     assert rep.findings[0].kind == "region_default"
     assert "fallback" in rep.findings[0].headline and "United States" in rep.findings[0].headline
     assert rep.home_is_default and rep.home.label.endswith("by default")
-    assert not any(f.headline.startswith("Everything this repo places") for f in rep.findings)
+    assert not any(f.headline.startswith("Every location this repo states") for f in rep.findings)
 
 
 def test_an_example_environment_file_is_not_a_finding_of_its_own(tmp_path):

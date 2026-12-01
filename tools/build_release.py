@@ -35,7 +35,7 @@ PRIVATE = os.path.join(ROOT, "living_atlas", "data", "atlas")
 # A small invented repository so a buyer can see a full report before pointing the product at their own code.
 SAMPLES = {
     "acme-support-copilot": ("ai_startup", ("README.md", "app/llm.py", "app/web.py", "app/observability.py", "infra/main.tf")),
-    "harbor-portal": ("enterprise_app", ("src/analytics.js", "src/auth.js", "terraform/main.tf")),
+    "harbor-portal": ("enterprise_app", ("README.md", "src/analytics.js", "src/auth.js", "terraform/main.tf")),
 }
 # Fourteen more invented apps, so `portfolio sample` shows an estate and not a pair.
 for _name in ("atlas-onboarding", "cobalt-ledger", "ember-support", "foxglove-chat", "harlow-mobile", "juniper-docs", "kestrel-analytics",

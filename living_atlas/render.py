@@ -85,6 +85,8 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rul
 .fp u i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#fff3d9)}
 .fp em{display:block;font-style:normal;font-size:12px;color:var(--dim);line-height:1.45}
 .fp .ns b{color:var(--violet)}.fp .ns b small{color:var(--violet);font-size:15px;font-family:var(--serif);font-style:italic}
+.fp i.kind{display:block;font-style:normal;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.fp .conc i.kind{color:var(--violet)}.fp .conc u i{background:linear-gradient(90deg,var(--violet),var(--crimson))}
 .fpc{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .fpc span{border:1px solid var(--rule);border-radius:999px;padding:3px 14px;font-size:12.5px;color:var(--dim)}
 .fpc b{color:var(--gold);font-weight:600}
@@ -170,7 +172,7 @@ def _map_svg(report: Report) -> str:
         f'<radialGradient id="mg-sea" gradientUnits="userSpaceOnUse" cx="{hx:.0f}" cy="{min(hy, h * .6):.0f}" r="{w * .62:.0f}">'
         '<stop offset="0" stop-color="#241548"/><stop offset=".45" stop-color="#120c25"/><stop offset="1" stop-color="#06050a"/></radialGradient>',
         f'<linearGradient id="mg-land" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{w}" y2="{h}">'
-        '<stop offset="0" stop-color="#6a5a96"/><stop offset=".5" stop-color="#8a7358"/><stop offset="1" stop-color="#4a3d70"/></linearGradient>',
+        '<stop offset="0" stop-color="#a38fe0"/><stop offset=".5" stop-color="#d9bd8a"/><stop offset="1" stop-color="#8571c4"/></linearGradient>',
         '<radialGradient id="mg-gc"><stop offset="0" stop-color="#ff3b66" stop-opacity=".42"/><stop offset="1" stop-color="#ff3b66" stop-opacity="0"/></radialGradient>',
         '<radialGradient id="mg-gg"><stop offset="0" stop-color="#e8c987" stop-opacity=".42"/><stop offset="1" stop-color="#e8c987" stop-opacity="0"/></radialGradient>',
         '<radialGradient id="mg-gv"><stop offset="0" stop-color="#9b7bff" stop-opacity=".4"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></radialGradient>',
@@ -181,7 +183,8 @@ def _map_svg(report: Report) -> str:
     out.append("<defs>" + "".join(defs) + "</defs>")
     out.append(f'<rect width="{w}" height="{h}" fill="url(#mg-sea)"/>')
     out.append(_graticule(w, h))
-    out.append(f'<path d="{_land_path(m)}" stroke="url(#mg-land)" stroke-width="3.2" stroke-linecap="round" fill="none"/>')
+    out.append(f'<path d="{_land_path(m)}" stroke="#b9a2ff" stroke-width="5.5" stroke-linecap="round" fill="none" opacity=".2" filter="url(#mg-blur)"/>')
+    out.append(f'<path d="{_land_path(m)}" stroke="url(#mg-land)" stroke-width="3.5" stroke-linecap="round" fill="none"/>')
     out.append(f'<rect x="0" y="{lane_y - 42}" width="{w}" height="{h - lane_y + 42}" fill="url(#mg-fog)"/>')
 
     glows, arcs, nodes, labels = [], [], [], []
@@ -330,13 +333,20 @@ def _sources() -> str:
     return "<br>".join(rows)
 
 
+CONC = ("infrastructure", "jurisdictions")
+
+
+def kind(d) -> str:
+    return "Concentration" if d.key in CONC else "Evidence"
+
+
 def _fingerprint(fp) -> str:
     cells = []
     for d in fp.dimensions:
         if d.score is None:
-            cells.append(f'<div class="ns"><b><small>not scorable</small></b><span>{_e(d.label)}</span><u></u><em>{_e(d.why)}</em></div>')
+            cells.append(f'<div class="ns"><b><small>not scorable</small></b><span>{_e(d.label)}</span><i class="kind">{kind(d)}</i><u></u><em>{_e(d.why)}</em></div>')
         else:
-            cells.append(f'<div><b>{d.score}<small>/100</small></b><span>{_e(d.label)}</span>'
+            cells.append(f'<div class="{"conc" if d.key in CONC else ""}"><b>{d.score}<small>/100</small></b><span>{_e(d.label)}</span><i class="kind">{kind(d)}</i>'
                          f'<u><i style="width:{d.score}%"></i></u><em>{_e(d.why)}</em></div>')
     counts = (f'<div class="fpc"><span><b>{fp.providers}</b> providers</span><span><b>{fp.ultimate_parents}</b> ultimate parents</span>'
               f'<span><b>{fp.jurisdictions}</b> jurisdictions</span></div>')
@@ -365,7 +375,7 @@ def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: 
             f"AndMaverick Living Atlas, snapshot {_e(snapshot)}, signature verified.</p></div>")
 
 
-def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "", fingerprint: str = "", chain: str = "", card: str = "") -> str:
+def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "", fingerprint: str = "", chain: str = "", card: str = "", sample: bool = False) -> str:
     if report.findings:
         top = report.findings[0]
         title, lede = top.headline, top.detail
@@ -376,7 +386,7 @@ def render_html(report: Report, repo: str, files_scanned: int, seconds: float, b
     body = (
         f'<div class="wrap"><div class="bar"><span><b>sovereign.map</b> &nbsp; {_e(repo)}</span>'
         f'<span>{files_scanned} files read in {seconds:.2f}s</span></div>'
-        f'<div class="kicker">Private briefing</div>'
+        f'<div class="kicker">Private briefing{" &middot; invented sample app, not a real company" if sample else ""}</div>'
         f"<h1>{_e(title)}</h1><p class=\"lede\">{_e(lede)}</p>{_counts(report)}"
         f'<div class="map">{_map_svg(report)}<div class="legend">'
         f'<span><i style="border-color:var(--cross)"></i>crosses a border</span>'

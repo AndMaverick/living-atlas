@@ -389,7 +389,7 @@ def make_findings(evidence: tuple, home: Optional[Place], places: tuple, seen: f
             extra.insert(0, (f"The most consequential is {top.label}: it carries {sig.sens_label}." if n > 1
                              else f"It carries {sig.sens_label}."))
         if sovereign:
-            head = f"Everything this repo places is in {home_name}. {_few(names)} {_verb(n, 'is', 'are')} never placed."
+            head = f"Every location this repo states is in {home_name}. {_few(names)} {_verb(n, 'does', 'do')} not say where {_verb(n, 'it runs', 'they run')}."
             extra.insert(0, base)
         else:
             head = base

@@ -49,15 +49,16 @@ def _map(args) -> int:
         exp = build_exposure(names, atlas, today, placed_jurisdictions(report), placed_by_vendor(report), _categories(result.evidence))
         behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of, exp.undocumented, go_deeper(exp, shlex.quote(args.path)))
         ch = chainmod.build(exp, atlas, today)
-        chain_html = chainmod.section(ch)
+        chain_html = chainmod.section(ch) + ('<p class="chain-note">Invented sample app, not a real company.</p>' if pf.is_sample(args.path) else '')
         lead = (ch.lead + " " + ch.reach).strip()
-        card_svg = cardmod.render(repo, head, fpr, _credit(), ch.lead, ch)
+        sample = pf.is_sample(args.path)
+        card_svg = cardmod.render(repo, head, fpr, _credit(), ch.lead, ch, sample)
         card_html = ('<h2>Your Sovereignty Card</h2><div class="map" style="padding:10px">' + card_svg +
                      '</div><p class="chain-note">One image of this repository, made to be shared. Save it with: '
                      f'<code>python3 -m living_atlas card {_e_html(shlex.quote(args.path))} --out card.svg</code></p>')
     except (OSError, ValueError):
         behind = ""
-    page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html, chain_html, card_html)
+    page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html, chain_html, card_html, pf.is_sample(args.path))
     try:
         with open(out, "w", encoding="utf-8") as f:
             f.write(page)
@@ -89,7 +90,7 @@ def _card(args) -> int:
         return 2
     atlas = load_atlas()
     r = pf.read_repo(args.path, atlas, args.as_of)
-    svg = cardmod.render(r.name, r.headline, r.fp, _credit(), r.chain.lead, r.chain)
+    svg = cardmod.render(r.name, r.headline, r.fp, _credit(), r.chain.lead, r.chain, r.sample)
     out = args.out or f"{r.name}.sovereignty-card.svg"
     try:
         with open(out, "w", encoding="utf-8") as f:

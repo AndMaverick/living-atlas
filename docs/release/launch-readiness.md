@@ -1,6 +1,6 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc7, sha256 `c90688d396994a736bc81c2d4a1e18237429ab07a30f140992b5bc1d65518f35`.
+Package: sovereign-map.zip, version 1.0.0-rc8, sha256 `48b078711f0e04c9a43dc419d6923b37e567fe3abe0a531e93b5224f064520ae`.
 Snapshot: 2026-12-01-9d2a96a696cd, 137 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
@@ -91,3 +91,7 @@ A visual pass across all five experiences, with no new functionality. Identity: 
 - Sixteen invented sample apps ship in the box so `portfolio sample` is a real estate on first run.
 
 Gate result for rc7: tests 329 passed, acceptance 37 of 38, the one open check being the governing law clause. Listing images regenerated from the rc7 package.
+
+## Finishing touches (rc8)
+
+Brighter landmasses with a glow beneath them. The opening headline for a repo with one home country now reads "Every location this repo states is in the United States. Anthropic and OpenAI do not say where they run." Meters are labelled Evidence or Concentration on the card and in the report, and concentration meters use a violet to crimson bar. Invented sample apps say so in the report, the card and the estate view. Listing images are rendered with larger labels. Gate result: tests 329 passed, acceptance 37 of 38, the open check being the governing law clause.

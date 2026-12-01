@@ -124,7 +124,10 @@ def _orbit(cx: float, cy: float, R: float, ch, fp) -> str:
     return "".join(out)
 
 
-def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=None) -> str:
+CONC = ("infrastructure", "jurisdictions")
+
+
+def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=None, sample: bool = False) -> str:
     dims = list(fp.dimensions)
     shared = ch is not None and bool(ch.nature) and bool(ch.parents)
     if shared:
@@ -145,15 +148,18 @@ def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=
     for i, d in enumerate(dims):
         x = 64 + colw * i
         bw = colw - 34
-        label = f'<text x="{x:.0f}" y="486" font-family="{SANS}" font-size="10.5" font-weight="600" letter-spacing="3" fill="{GOLD}">{_e(SHORT.get(d.key, d.label).upper())}</text>'
+        conc = d.key in CONC
+        grad = "kc-conc" if conc else "kc-gold"
+        label = (f'<text x="{x:.0f}" y="482" font-family="{SANS}" font-size="10.5" font-weight="600" letter-spacing="3" fill="{GOLD}">{_e(SHORT.get(d.key, d.label).upper())}</text>'
+                 f'<text x="{x:.0f}" y="495" font-family="{SANS}" font-size="8.5" letter-spacing="2.4" fill="{VIOLET if conc else DIM}">{"CONCENTRATION" if conc else "EVIDENCE"}</text>')
         if d.score is None:
             cells.append(label + f'<text x="{x:.0f}" y="516" font-family="{SERIF}" font-size="22" font-style="italic" fill="{VIOLET}">not scorable</text>'
                          f'<rect x="{x:.0f}" y="526" width="{bw:.0f}" height="4" rx="2" fill="none" stroke="{VIOLET}" stroke-width="1" stroke-dasharray="3 3"/>'
                          f'<text x="{x:.0f}" y="550" font-family="{SANS}" font-size="12.5" fill="{DIM}">too little to compute</text>')
         else:
-            cells.append(label + f'<text x="{x:.0f}" y="518" font-family="{SERIF}" font-size="32" fill="{TEXT}">{d.score}</text>'
-                         f'<rect x="{x + 52:.0f}" y="508" width="{bw - 52:.0f}" height="4" rx="2" fill="{LINE}"/>'
-                         f'<rect x="{x + 52:.0f}" y="508" width="{max(2, (bw - 52) * d.score / 100):.0f}" height="4" rx="2" fill="url(#kc-gold)"/>'
+            cells.append(label + f'<text x="{x:.0f}" y="522" font-family="{SERIF}" font-size="32" fill="{TEXT}">{d.score}</text>'
+                         f'<rect x="{x + 52:.0f}" y="512" width="{bw - 52:.0f}" height="4" rx="2" fill="{LINE}"/>'
+                         f'<rect x="{x + 52:.0f}" y="512" width="{max(2, (bw - 52) * d.score / 100):.0f}" height="4" rx="2" fill="url(#{grad})"/>'
                          f'<text x="{x:.0f}" y="548" font-family="{SANS}" font-size="12.5" fill="{DIM}">{_e(_trim(phrase(d), 30))}</text>')
     pl = lambda n, one, many: f"{n} {one if n == 1 else many}"  # noqa: E731
     stats = f"{pl(fp.providers, 'provider', 'providers')}  ·  {pl(fp.ultimate_parents, 'ultimate parent', 'ultimate parents')}  ·  {pl(fp.jurisdictions, 'jurisdiction', 'jurisdictions')}"
@@ -167,6 +173,7 @@ def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=
             f'<radialGradient id="kc-halo"><stop offset=".4" stop-color="{GOLD}" stop-opacity=".38"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="kc-v" cx=".78" cy=".1" r=".7"><stop offset="0" stop-color="#2a1a55"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="kc-c" cx=".05" cy=".95" r=".6"><stop offset="0" stop-color="#4a0f27"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="kc-conc" x1="0" x2="1"><stop offset="0" stop-color="{VIOLET}"/><stop offset="1" stop-color="{CRIMSON}"/></linearGradient>'
             f'<linearGradient id="kc-gold" x1="0" x2="1"><stop offset="0" stop-color="#b8975a"/><stop offset="1" stop-color="{PALE}"/></linearGradient>'
             f'<linearGradient id="kc-rule" x1="0" x2="1"><stop offset="0" stop-color="{GOLD}"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient></defs>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" '
@@ -176,7 +183,7 @@ def render(repo: str, headline: str, fp, snapshot_line: str, lead: str = "", ch=
             f'<rect x="28" y="28" width="1144" height="574" rx="12" fill="none" stroke="{GOLD}" stroke-opacity=".12"/>'
             f'<g transform="translate(70 70) rotate(45)"><rect x="-5" y="-5" width="10" height="10" fill="{GOLD}"/></g>'
             f'<text x="92" y="76" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="6.5" fill="{GOLD}">SOVEREIGN.MAP</text>'
-            f'<text x="1136" y="76" text-anchor="end" font-family="{SANS}" font-size="11" letter-spacing="4" fill="{DIM}">PRIVATE BRIEFING  ·  {_e(fp.as_of)}</text>'
+            f'<text x="1136" y="76" text-anchor="end" font-family="{SANS}" font-size="11" letter-spacing="4" fill="{DIM}">{'INVENTED SAMPLE, NOT A REAL COMPANY' if sample else 'PRIVATE BRIEFING'}  ·  {_e(fp.as_of)}</text>'
             f'<text x="64" y="118" font-family="{MONO}" font-size="16" fill="{DIM}">{_e(_trim(repo, 40))}</text>'
             f'{head}<rect x="64" y="{rule_y}" width="260" height="2" fill="url(#kc-rule)"/>{find}'
             f'<text x="915" y="112" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="600" letter-spacing="5" fill="{GOLD}">{_e(owner)}</text>'

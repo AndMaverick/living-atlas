@@ -16,6 +16,18 @@ from .extract import scan
 from .findings import analyze
 from .sovereignty import compute as compute_fingerprint, category_of
 
+SAMPLE_MARK = "Invented for the sovereign.map samples"
+
+
+def is_sample(path: str) -> bool:
+    """True for the invented apps that ship in the box, which say so in their README."""
+    try:
+        with open(os.path.join(path, "README.md"), encoding="utf-8") as f:
+            return SAMPLE_MARK in f.read(2000)
+    except OSError:
+        return False
+
+
 SKIP = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", "target", "vendor"}
 
 
@@ -29,6 +41,7 @@ class Repo:
     exp: object
     chain: object
     providers: tuple
+    sample: bool = False
 
 
 def read_repo(path: str, atlas, as_of: str) -> Repo:
@@ -40,7 +53,7 @@ def read_repo(path: str, atlas, as_of: str) -> Repo:
     fp = compute_fingerprint(report, result.evidence, atlas, as_of)
     ch = chainmod.build(exp, atlas, as_of)
     head = report.findings[0].headline if report.findings else "Nothing in this repository points outside it."
-    return Repo(os.path.basename(os.path.abspath(path)), path, result.files_scanned, head, fp, exp, ch, tuple(names))
+    return Repo(os.path.basename(os.path.abspath(path)), path, result.files_scanned, head, fp, exp, ch, tuple(names), is_sample(path))
 
 
 def find_repos(root: str) -> list:
@@ -261,7 +274,7 @@ def render(repos: list, root: str, snapshot_line: str, as_of: str) -> str:
     shown = flow(repos, est, big)
     body = (f'<div class="wrap"><div class="bar"><span><b>sovereign.map</b> &nbsp; estate view, {_e(os.path.basename(os.path.abspath(root)))}</span>'
             f'<span>{total} repositories, as of {_e(as_of)}</span></div>'
-            f'<div class="kicker">Estate briefing</div><h1>{_e(title)}</h1><p class="lede">{_e(lede)}</p>'
+            f'<div class="kicker">Estate briefing{" &middot; invented sample apps, not real companies" if any(r.sample for r in repos) else ""}</div><h1>{_e(title)}</h1><p class="lede">{_e(lede)}</p>'
             + (f'<div class="flowbox">{shown}</div><p class="chain-note">A ribbon is wider the more of a repository\'s providers lead back to that company. Hover a repository or a company to follow its ribbons. '
                f'Ribbons join repositories to companies, not to data volume.</p>' if shown else "")
             + f'<h2>Companies behind your estate</h2>{comp}'
