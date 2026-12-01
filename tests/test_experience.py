@@ -17,9 +17,18 @@ def _chain(names):
 
 def test_the_chain_names_the_company_that_stands_behind_several_providers():
     ch, _ = _chain(["OpenAI", "PostHog", "Sentry", "AWS"])
-    assert ch.lead == "Amazon.com, Inc. stands behind 4 of your 4 providers."
+    assert ch.short == "Amazon reaches into 4 of your 4 providers"
+    assert ch.lead.startswith(ch.short + ": it owns AWS;") and "documented hosts of" in ch.lead
     assert ch.parents[0] == "org:amazon.com-inc"
-    assert "United States" in ch.reach
+    assert "United States" in ch.reach and "not where your data is processed" in ch.reach
+
+
+def test_a_minority_stake_is_not_called_ownership():
+    ch, _ = _chain(["OpenAI", "GitHub", "Anthropic"])
+    kinds = {(n, p): k for n, p, k, _ in ch.to_parent}
+    assert "stake" in kinds[("OpenAI", "org:microsoft-corp")] and "owned" not in kinds[("OpenAI", "org:microsoft-corp")]
+    assert "owned" in kinds[("GitHub", "org:microsoft-corp")]
+    assert "it holds about" in ch.lead and "it owns GitHub" in ch.lead and "owns OpenAI" not in ch.lead
 
 
 def test_a_provider_the_snapshot_cannot_back_is_drawn_hollow_not_guessed():
@@ -28,7 +37,7 @@ def test_a_provider_the_snapshot_cannot_back_is_drawn_hollow_not_guessed():
     ch = chainmod.build(build(["OpenAI"], atlas, AS_OF), atlas, AS_OF)
     assert ch.undocumented == ("OpenAI",)
     out = chainmod.svg(ch)
-    assert "nothing documented yet" in out and 'class="node gap"' in out
+    assert "nothing documented" in out and 'class="node gap"' in out
 
 
 def test_hovering_a_company_lights_its_providers_and_its_jurisdiction():
@@ -54,15 +63,15 @@ def test_a_hostile_repository_name_cannot_inject_markup(tmp_path):
     r = pf.read_repo(str(evil), atlas, AS_OF)
     page = pf.render([r], str(tmp_path), "credit", AS_OF)
     assert "<script>alert(1)</script>" not in page
-    svg = cardmod.render(r.name, r.headline, r.fp, "credit", r.chain.lead)
+    svg = cardmod.render(r.name, r.headline, r.fp, "credit", r.chain.lead, r.chain)
     assert "<script" not in svg and "alert(1)</script>" not in svg
 
 
 def test_the_card_draws_an_unscorable_axis_open_and_never_as_zero(tmp_path):
     atlas = load_atlas()
     r = pf.read_repo(os.path.join(FIX, "ai_startup"), atlas, AS_OF)
-    svg = cardmod.render(r.name, r.headline, r.fp, "AndMaverick Living Atlas, snapshot x, signature verified (k).", r.chain.lead)
-    assert "not scorable" in svg and svg.count('fill="#0a0e13" stroke="#9d8cf0"') >= 1
+    svg = cardmod.render(r.name, r.headline, r.fp, "AndMaverick Living Atlas, snapshot x, signature verified (k).", r.chain.lead, r.chain)
+    assert "not scorable" in svg and 'stroke-dasharray="3 3"' in svg
     assert svg.startswith("<svg") and "<script" not in svg and "http" not in svg.replace("http://www.w3.org/2000/svg", "")
 
 

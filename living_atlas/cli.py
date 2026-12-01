@@ -51,7 +51,7 @@ def _map(args) -> int:
         ch = chainmod.build(exp, atlas, today)
         chain_html = chainmod.section(ch)
         lead = (ch.lead + " " + ch.reach).strip()
-        card_svg = cardmod.render(repo, head, fpr, _credit(), ch.lead)
+        card_svg = cardmod.render(repo, head, fpr, _credit(), ch.lead, ch)
         card_html = ('<h2>Your Sovereignty Card</h2><div class="map" style="padding:10px">' + card_svg +
                      '</div><p class="chain-note">One image of this repository, made to be shared. Save it with: '
                      f'<code>python3 -m living_atlas card {_e_html(shlex.quote(args.path))} --out card.svg</code></p>')
@@ -89,7 +89,7 @@ def _card(args) -> int:
         return 2
     atlas = load_atlas()
     r = pf.read_repo(args.path, atlas, args.as_of)
-    svg = cardmod.render(r.name, r.headline, r.fp, _credit(), r.chain.lead)
+    svg = cardmod.render(r.name, r.headline, r.fp, _credit(), r.chain.lead, r.chain)
     out = args.out or f"{r.name}.sovereignty-card.svg"
     try:
         with open(out, "w", encoding="utf-8") as f:
@@ -122,7 +122,7 @@ def _portfolio(args) -> int:
     print(f"sovereign.map  estate of {len(repos)} repositories")
     if est["companies"]:
         top, v = est["companies"][0]
-        print(f"  Across {len(v['repos'])} of {len(repos)} repositories, {len(v['providers'])} providers lead back to {org_label(top)}")
+        print(f"  Across {len(v['repos'])} of {len(repos)} repositories, {len(v['providers'])} providers lead back to {chainmod.co(top)}")
     print(f"  Open {out}.")
     print(f"  {_credit()}")
     return 0

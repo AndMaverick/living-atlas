@@ -1,6 +1,6 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc6, sha256 `c181d4245a7933269bb9646b2ce9c9e7532a300a1d43ad991701e8a9d0ef4390`.
+Package: sovereign-map.zip, version 1.0.0-rc7, sha256 `396043287dbee897976be6e4675158e0b4df92c794f283933d5876675db8bdd6`.
 Snapshot: 2026-12-01-9d2a96a696cd, 137 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
@@ -78,3 +78,16 @@ Of 148 claims reviewed: A 136, C 6, D 5, S 1, B 0. Shipped: 136 A and 1 S. The 1
 3. Listing copy: put it in your voice. I had no samples of your writing. Confirm research@andmaverick.com as the support address.
 4. Approval to contact Agensi and submit. Nothing has been sent.
 5. Save the new key backup passphrase from your MacBook to your password manager and delete the file, if not already done.
+
+## Art direction pass (rc7)
+
+A visual pass across all five experiences, with no new functionality. Identity: obsidian ground, champagne gold, electric violet for "not documented", crimson for border crossings and hosting, serif headlines, no external fonts.
+
+- Map: graticule with degree marks, illuminated routes with a light that travels along each solid route, territory glows, beacon home marker. Light motion is hidden under reduced motion.
+- What your stack stands on: companies drawn as suns sized by how many providers lead back to them. Ownership, a minority stake and hosting are now different lines. Microsoft's roughly 27% of OpenAI is drawn and worded as a stake, not ownership.
+- Wording corrected: "stands behind" became "reaches into", with what the company is to each provider spelled out. "Where it answers" became "Incorporated in", with the statement that incorporation says where a company is based, not where data is processed or which law applies. Data processors are stated as not drawn.
+- Sovereignty Card: redrawn as an intelligence brief. The discovery is the headline, the company sits at the centre with its providers in orbit, and each of five meters shows the evidence behind it ("2 of 6 say where they run"). Zero is explained on the card and in the report: three scores measure evidence, two measure concentration, none is a verdict on the design. Open dashed meters mean not scorable.
+- Estate view: every repository flows into the few companies they converge on. The headline is computed from the data. Counts repositories and provider links, not data volume.
+- Sixteen invented sample apps ship in the box so `portfolio sample` is a real estate on first run.
+
+Gate result for rc7: tests 329 passed, acceptance 37 of 38, the one open check being the governing law clause. Listing images regenerated from the rc7 package.

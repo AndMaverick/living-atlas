@@ -37,6 +37,10 @@ SAMPLES = {
     "acme-support-copilot": ("ai_startup", ("README.md", "app/llm.py", "app/web.py", "app/observability.py", "infra/main.tf")),
     "harbor-portal": ("enterprise_app", ("src/analytics.js", "src/auth.js", "terraform/main.tf")),
 }
+# Fourteen more invented apps, so `portfolio sample` shows an estate and not a pair.
+for _name in ("atlas-onboarding", "cobalt-ledger", "ember-support", "foxglove-chat", "harlow-mobile", "juniper-docs", "kestrel-analytics",
+              "lantern-search", "meridian-hr", "northwind-ops", "orbit-billing", "quill-notes", "saffron-checkout", "tidewater-claims"):
+    SAMPLES[_name] = (f"../estate/{_name}", ("README.md", "requirements.txt", "app/main.py"))
 
 
 def _allowed(rel: str) -> bool:

@@ -20,11 +20,11 @@ Your repository calls OpenAI, keeps a replica in another country, and sends even
 
 sovereign.map reads your code locally and shows you. In one command it produces a report you will want to open: it leads with the single most consequential thing it found, draws where your data goes, and then shows what your stack stands on.
 
-**What your stack stands on.** A diagram that follows each provider to the company behind it and on to the jurisdiction that company answers to. Hover a name and its thread lights up. This is where it gets interesting: the sample app in the box has four providers that look unrelated, and three of them lead back to one company.
+**What your stack stands on.** A diagram that follows each provider to the company it leads back to and on to where that company is incorporated. Ownership, a minority stake and hosting are drawn as different things. Hover a name and its thread lights up. This is where it gets interesting: the sample app in the box has four providers that look unrelated, and three of them lead back to one company.
 
-**One image to show someone.** `card` writes a single shareable picture of a repository's Sovereignty Fingerprint across five dimensions, with the snapshot it was drawn from printed on it.
+**One image to show someone.** `card` writes a single shareable image drawn as an intelligence brief: the company that reaches into the most of your providers at the centre, five evidence meters beneath, and the snapshot it was drawn from printed on it.
 
-**Your whole estate in one view.** Point `portfolio` at a folder of repositories. It reads each one and joins them: which companies stand behind all of it, which providers you lean on most, where the estate answers. Concentration you cannot see from any single repository.
+**Your whole estate in one view.** Point `portfolio` at a folder of repositories. It reads each one and joins them: which companies stand behind all of it, which providers you lean on most, where those companies are incorporated. Every repository flows into the few companies they converge on: concentration you cannot see from any single repository.
 
 **Evidence you can defend.** Every relationship in the snapshot carries its status and the source it rests on. The snapshot ships only relationships that a primary document states. Where nothing is documented it says so, and draws the gap, rather than guessing.
 
@@ -34,7 +34,7 @@ You also get:
 - A Sovereignty Fingerprint with every calculation shown beside the score, and a research coverage view that never inflates it.
 - `dossier` for any of 50 providers: owners, governance, hosts, and the processors that handle its data, with where each applies.
 - A signed snapshot of 137 sourced relationships, checked on every run. An altered snapshot is refused.
-- Two sample repositories in the box, so your first report appears before you touch your own code.
+- Sixteen invented sample apps in the box, so your first report and a full estate view appear before you touch your own code.
 
 Private by design. It runs on your machine. No account, no upload, no usage tracking, no network call during analysis. The report is one self contained file with no outside requests. Secrets it recognises in your code are masked before any line is shown.
 
@@ -68,9 +68,9 @@ sovereign-map.zip, with SHA256 in sovereign-map.SHA256SUMS.
 ## Listing images (supplied with the package)
 
 1. The discovery: the opening finding and the map of where the data goes.
-2. What your stack stands on: providers, the companies behind them, where they answer.
+2. What your stack stands on: providers, the companies they lead back to, where those companies are incorporated.
 3. Pull the thread: one company selected, everything behind it lit.
 4. The Sovereignty Card.
 5. The estate view.
 
-All five are made from the two sample repositories in the box, which are invented. They are not real companies.
+All five are made from the sample apps in the box, which are invented. They are not real companies.

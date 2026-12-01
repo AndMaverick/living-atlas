@@ -1,0 +1,4 @@
+ddtrace
+openai
+pinecone
+requests

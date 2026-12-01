@@ -11,7 +11,7 @@ sovereign.map reads a repository as text and reports who stands behind the provi
 
 1. Install the one dependency, once: `pip install -r requirements.txt` (Python 3.11 or newer).
 2. See a full report straight away, on a sample that ships in this folder: `python3 -m living_atlas map sample/harbor-portal --out report.html`
-3. Open `report.html`. It opens with the most consequential finding and a map of where the data goes. Scroll to "What your stack stands on" and hover a company to follow its thread through your providers to the place it answers to.
+3. Open `report.html`. It opens with the most consequential finding and a map of where the data goes. Scroll to "What your stack stands on" and hover a company to follow its thread from your providers to where that company is incorporated. Gold lines are ownership, crimson lines are hosting, dotted lines are a minority stake or part of a service, violet means not documented.
 4. Point it at your own code: `python3 -m living_atlas map /path/to/your/repo --out report.html`
 
 The report is one self contained file with no outside requests, so it opens anywhere and can be handed to the people who work on that repository. It carries one fixed script that only highlights lines when you hover; the page reads fine without it. Nothing is uploaded and nothing is written except the file you ask for.
@@ -19,8 +19,8 @@ The report is one self contained file with no outside requests, so it opens anyw
 ## Three ways to look at the same truth
 
 - `map` is the full report for one repository: the opening discovery, the map, the chain of companies behind your providers, the fingerprint and every finding with its lines.
-- `card PATH --out card.svg` writes one image of a repository's Sovereignty Fingerprint, to share. It carries the snapshot it was drawn from and says the signature was verified. Keep that line when you share it.
-- `portfolio FOLDER --out estate.html` reads every repository inside a folder and joins them: which companies stand behind the whole estate, which providers you lean on most, and where the estate answers. Try it on the samples: `python3 -m living_atlas portfolio sample --out estate.html`
+- `card PATH --out card.svg` writes one image, drawn as an intelligence brief: the company that reaches into the most of your providers at the centre, five evidence meters beneath. It is made to share. It carries the snapshot it was drawn from and says the signature was verified. Keep that line when you share it.
+- `portfolio FOLDER --out estate.html` reads every repository inside a folder and joins them: which companies stand behind the whole estate, which providers you lean on most, and where those companies are incorporated. The estate view draws every repository flowing into the few companies they converge on. Try it on the sixteen invented apps in `sample`: `python3 -m living_atlas portfolio sample --out estate.html`
 
 ## Worth trying next
 
