@@ -1,0 +1,3235 @@
+{
+ "alternate_denominator": 36,
+ "as_of": "2026-12-01",
+ "claims": [
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "DE,US",
+    "named_as": "Microsoft Corporation",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "0496c4703a135ef267475d55e5fa8f7c5d64dc0eda9475755c450e2b6f4b4061",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "named as OpenAI, L.L.C.; the Atlas treats it as the OpenAI group on the strength of the name",
+    "jurs": "US",
+    "named_as": "OpenAI, L.L.C.",
+    "purpose": "AI-backed services"
+   },
+   "id": "05ef0d5a87f14bb06d0f7c8c1e6f279443f7d3854024cf3336719b102eeb23b2",
+   "object": "org:databricks-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "databricks:subprocessor-list",
+     "published": "2026-06-09",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "1d100ec2d98f7954f78e0326f14580ca185aebceeea5f7266d2d24bfae41c763",
+     "tier": "contractual_disclosure",
+     "url": "https://www.databricks.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-06-09",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "from a privacy policy effective March 2023",
+    "specificity": 0.85
+   },
+   "id": "0c78943500acf4e4d95aedf10ab10d580df0e4b3c99b3eb3105d59871034fa2b",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Fivetran, Inc.",
+    "purpose": "ETL provider",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "163998fedbfbff574d9eb061d8af4bf131cdcfe5d27820a1b6d7912af23ba5ee",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:fivetran-inc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US,AU,IT,JP,GB",
+    "spec_note": "the list names no single contracting entity",
+    "specificity": 0.9
+   },
+   "id": "1961fe2f24440e20715e049bca6e5fb716bb6fcfda9ddcfc69ceaabf129ce6b3",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "datadog:sub-processor-list",
+     "published": "2026-11-20",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "559f90d745df22f5864f2a6dadab467547ec2df8b63a156b5eb11a82be41cfd0",
+     "tier": "contractual_disclosure",
+     "url": "https://datadoghq.com/ja/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:datadog-inc",
+   "valid_from": "2026-11-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "1c9f9c91f972878b995a12deba9daa7113f6d13da4bdfe16e6c487d9edf42f07",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services",
+    "spec_note": "stated in a privacy policy, not a sub-processor list",
+    "specificity": 0.9
+   },
+   "id": "1ca2c30a5d03dd0951b3fb35020092e5fb19ed62b9cdd785b0f4370497d99c4e",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "plaid:legal-policy",
+     "published": "2025-12-08",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "b989ba4047188adaf072a2c2ba83aad55089f50a5bff9c1211d52f49c15f64b9",
+     "tier": "official_documentation",
+     "url": "https://plaid.com/legal/end-user-services-agreement/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:plaid-inc",
+   "valid_from": "2025-12-08",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "independent reporting of support for the clouds, not a statement of where the service runs",
+    "specificity": 0.85
+   },
+   "id": "1e146f224364ffde567819b7724abfc73f4a9d5dc7128267f51835d20ddece60",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "blocksandfiles:pinecone-2026-09-24",
+     "published": "2026-09-24",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffa5dab542f325ddb0e3fb6ad52db7207a95e3981ccea94aacc0d98ff1ca4d74",
+     "tier": "independent_reporting",
+     "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pinecone-systems-inc",
+   "valid_from": "2026-09-24",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report, read from a mirror of the filing on fortune.com",
+    "state": "Washington"
+   },
+   "id": "21685ceb4e99a1a22be182585ca3c948c31a01ed87af55c4086caf20acfe916d",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "microsoft:fy2026-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:43:00Z",
+     "sha256": "893d7674abfebe3d42c4f4a034a7e53ba8fc95377f298f93151ae6d50de57a58",
+     "tier": "regulatory_filing_mirror",
+     "url": "https://fortune.com/company-assets/1861/quartr/annual-report-10-k-83e73ff4ec29a490befb68812eb1b111-2026-07-29-20-09-47.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:microsoft-corp",
+   "valid_from": "2026-06-30",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "named_as": "Posthog, Inc.",
+    "purpose": "Customer analytics",
+    "spec_note": "the page names no Upstash entity and no date",
+    "specificity": 0.85
+   },
+   "id": "29a1a4557fb255f2c97039d96c010d2df7ca66f2866bcf6395c04b724a1ee276",
+   "object": "org:upstash-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:posthog-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Sentry IO",
+    "purpose": "Software Delivery Platform",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "2f396ca3e48a96c0345a47a8bc476154fc05dce006cf473a3f278e29de4ca84b",
+   "object": "org:cohere-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:sentry",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "the data processing addendum names Vercel Inc. as a Delaware corporation",
+    "state": "Delaware"
+   },
+   "id": "2f7e87bea864f1a36cb0537b9e3a4f2e87f7ecb231d66e81b80c0c6965a56a87",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "vercel:dpa",
+     "published": "2026-03-17",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+     "tier": "contractual_disclosure",
+     "url": "https://vercel.com/legal/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:vercel-inc",
+   "valid_from": "2026-03-17",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Snowflake, Inc.",
+    "purpose": "Data warehousing",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "2fafa2077243dbae1e62e6a14f1b7f3c778a1edc5ac16d3a7b9f9a40d9e75415",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:snowflake-inc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US,DE",
+    "spec_note": "the list names no single contracting entity",
+    "specificity": 0.9
+   },
+   "id": "35d8f1c8c262b7248436769f9ce924543af3b23951c537fca28be34d65acaeff",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "datadog:sub-processor-list",
+     "published": "2026-11-20",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "559f90d745df22f5864f2a6dadab467547ec2df8b63a156b5eb11a82be41cfd0",
+     "tier": "contractual_disclosure",
+     "url": "https://datadoghq.com/ja/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:datadog-inc",
+   "valid_from": "2026-11-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report, read from a mirror of the filing on fortune.com",
+    "state": "Delaware"
+   },
+   "id": "35fa7d2e760c84e58ce63d7c0a604d26f5c2ded7487a8af3c8d2cc4f28d6ea71",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "amazon.com:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:43:00Z",
+     "sha256": "02d1043ed4b97e653c883d0d20137d7762f6d4664f42b75265cc4291244f0a88",
+     "tier": "regulatory_filing_mirror",
+     "url": "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:amazon.com-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Snowflake & Tableau",
+    "purpose": "User behavior analysis and revenue monitoring",
+    "spec_note": "listed as Snowflake & Tableau, so the entity is a pair of products",
+    "specificity": 0.85
+   },
+   "id": "362fed377e1df60129072edd74db11bcbe9cf384ca62e5b382d0d2b843755019",
+   "object": "org:zilliz",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:snowflake-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Google",
+    "spec_note": "listed only as Google, among several purposes; no date and no Upstash entity named",
+    "specificity": 0.75
+   },
+   "id": "3ad1f1101e0bc7002b61814bbe2d38721aee12aad9d4c0bbecd04b73046585d0",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:upstash-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "AU,CA,FR,IN,IE,JP,SG,KR,SE,GB,US",
+    "named_as": "Merge API, Inc.",
+    "purpose": "Infrastructure management",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "3c43aadcc905c59b9a120c1ab031fd54294c231f9edc6b3d6881e01e8b081789",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:merge-api-inc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a newer list dated 2026-10-12 exists on the company's site and was not read; this list shows no locations",
+    "specificity": 0.9
+   },
+   "id": "3c688dbd88264b47fa25791a0b2de090d814d7772769d8b7bc0154362ac630cd",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "supabase:sub-processor-list",
+     "published": "2026-06-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "0a9cfd8d6a7788887e8aa0715d292816e59b9aa4eeac01314f6a48b196eb413f",
+     "tier": "contractual_disclosure",
+     "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:supabase-inc",
+   "valid_from": "2026-06-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "BR,NL",
+    "named_as": "Oracle Cloud Infrastructure",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "3c952e5fd7edba99087513ecb96734c75c9b4adeeec4bd2140293cf9e4b19746",
+   "object": "org:oracle-cloud-infrastructure",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a significant subsidiary; the start of ownership is not stated, date is the period of the annual report",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "3fdc0bc80f26c9c360e8a6b42c0b7b16632e47842766c17fc341b99cca6ddbbe",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "amazon.com:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "8118ff1542275ea9b830189f90e4be7bc3ba83abe54a007545c92307e4607615",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:amazon.com-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Vercel, Inc",
+    "spec_note": "listed for website hosting; the page names no Upstash entity and no date",
+    "specificity": 0.85
+   },
+   "id": "4192b3b0d606c1a91a430778429bef671da94f3b5bad709479f0758f76401764",
+   "object": "org:vercel-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:upstash-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "named by short name or product; the entity appears only in the copyright line; the page shows no date",
+    "specificity": 0.9
+   },
+   "id": "426f85638eb9df64f13252036b9a544b397b473b32fe2c3845c87a6c53be0bfd",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "newrelic:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+     "tier": "contractual_disclosure",
+     "url": "https://newrelic.com/sub-processors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US",
+    "named_as": "Alphabet Inc., Google (GCP)",
+    "selectable": "customer",
+    "spec_note": "default region is the United States and the customer may choose others; the fetch summary counts nine entries and shows eight",
+    "specificity": 0.85
+   },
+   "id": "45bf155597ab227f5f80ce2e60a2c252a89b30f58b33f13e246923e7358af986",
+   "object": "org:alphabet-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:grafana-labs",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Vercel",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "47c7d85f19394e4d755351662d74855aeca0536539b9515c85e7b512ccef322a",
+   "object": "org:vercel-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cohere-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "jurs": "EU,US"
+   },
+   "id": "4a2f46667dfacf0c71b1837f42a83473be3f1c6d5b60e920feacc313c0e26bae",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "sentry:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "015d0076ed5cff287cfe314f02d5d11d0e42ce120d7a087bd424077253a56476",
+     "tier": "contractual_disclosure",
+     "url": "https://sentry.io/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:sentry",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "named_as": "CloudFlare",
+    "spec_note": "named by short name or product; the entity appears only in the copyright line; the page shows no date",
+    "specificity": 0.9
+   },
+   "id": "4bb6f300b83cd53c0138e4310f642e234d00a860f2b4a6bdc75d2c188b23ca6d",
+   "object": "org:cloudflare-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "newrelic:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+     "tier": "contractual_disclosure",
+     "url": "https://newrelic.com/sub-processors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Cinder Technologies, Inc.",
+    "purpose": "Content moderation platform",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "4bb7093eec509077643c916a81948a9c80bc73f43621088374c8c8a6465aa95f",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cinder-technologies-inc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "jurs": "EU,US"
+   },
+   "id": "4c8814f3d78ce67a59439fdea20410ff5fa921f33f6b932b1eabf6e339782707",
+   "object": "org:cloudflare-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "sentry:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "015d0076ed5cff287cfe314f02d5d11d0e42ce120d7a087bd424077253a56476",
+     "tier": "contractual_disclosure",
+     "url": "https://sentry.io/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:sentry",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US,DE",
+    "named_as": "PostHog",
+    "purpose": "Product Analytics",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.95
+   },
+   "id": "4e3da55f8233ac6daacfe410118cff7f9ecbd026e029a0fca9e638e4ea1a49d7",
+   "object": "org:chroma",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "chroma:subprocessor-list",
+     "published": "2026-03-20",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+     "tier": "contractual_disclosure",
+     "url": "https://www.trychroma.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:posthog-inc",
+   "valid_from": "2026-03-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "AWS",
+    "spec_note": "the page names no publishing entity and carries no date",
+    "specificity": 0.9
+   },
+   "id": "509195a61fa62cdeae12a45cb38b7154af6fcd3d3cc6b550225ea4468b3079d4",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "xai:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "3fbf77a1dfeb41f522b200e7e163cfe344cc88eea5344976de2ed4e983434fd0",
+     "tier": "contractual_disclosure",
+     "url": "https://x.ai/legal/subprocessor-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:x-ai",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "NO,GB",
+    "named_as": "CoreWeave, Inc.",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "51b5203d628f73e41f8b45fe3d77199de8d6da80655f77668c7be075a8421956",
+   "object": "org:coreweave-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "52ad31c77eba7ed21d2b8eb342cd2231975a71a691a9e14e61600ad2e25bc7ea",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "meta:fy2025-annual-report",
+     "published": "2026-01-29",
+     "retrieved_at": "2026-12-01T07:09:16Z",
+     "sha256": "091ecff5b41bace223838d22651a2beed6f883cc459a1dc17d05aadb3b1d6f8e",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:meta-platforms-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "52d8c74aa4d4aa1fade6b06dfd4c66cfd44621f39af3626cc5b49992574a0b2a",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "paypal:fy2025-annual-report",
+     "published": "2026-02-03",
+     "retrieved_at": "2026-12-01T07:09:16Z",
+     "sha256": "42f6952e06fcfac2b4bdf767a4d71c9b239d43c522345ebe8483ffce05622bed",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:paypal-holdings-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "acquisition completed"
+   },
+   "id": "53f8a6d94f044ce388b5282e2ce39d0ef3d02f73acbb71f7fe4e230578214086",
+   "object": "org:segment-io-inc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "twilio:segment-acquisition-2020-11-02",
+     "published": "2020-11-02",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0b363d619d75732ee86a95026227dc853e62aafe174812919d10d117fde892b1",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1447669/000119312520283451/d35452d8k.htm"
+    },
+    {
+     "hash_of": "extract",
+     "origin": "twilio:segment-acquisition-2020-11-02",
+     "published": "2020-11-02",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "354fa6b52eddaa399d6eb8cb8f5fbd1c2e118c27d47c2da88842066d727049c0",
+     "tier": "company_statement",
+     "url": "https://www.twilio.com/en-us/press/releases/twilio-completes-acquisition-segment-market-leading-customer-data-platform"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:twilio-inc",
+   "valid_from": "2020-11-02",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations",
+    "specificity": 0.85
+   },
+   "id": "557bb23e48e688e72ab91b4e1189e00714b7f6f8e24a00192376c8fd98a41f20",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "vercel:dpa",
+     "published": "2026-03-17",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+     "tier": "contractual_disclosure",
+     "url": "https://vercel.com/legal/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:vercel-inc",
+   "valid_from": "2026-03-17",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Twilio Inc.",
+    "purpose": "Customer messaging, including in-product and email"
+   },
+   "id": "58946e9b02a42d4fd9959b0761f1ff665c1c49931086160d437c74b30ea7fd96",
+   "object": "org:databricks-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "databricks:subprocessor-list",
+     "published": "2026-06-09",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "1d100ec2d98f7954f78e0326f14580ca185aebceeea5f7266d2d24bfae41c763",
+     "tier": "contractual_disclosure",
+     "url": "https://www.databricks.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:twilio-inc",
+   "valid_from": "2026-06-09",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "5b149bc545aab84bc567dc35cf28b4c9c0f3f0b35893edebe7aef5eb2b03e77d",
+   "object": "org:snowflake-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "5c8e66ea0fd54abd1d8fbf458f0d425ff686e4b66d3bd696d89246df5de4f0da",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "based_in, from a non binding summary; incorporation is not stated",
+    "spec_note": "based in, not incorporated in",
+    "specificity": 0.85,
+    "state": "California"
+   },
+   "id": "5d3c5e1658b55fc1dc2fff758a837e263ac30c54785dc37942ac37cbaaf8c524",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "posthog:terms",
+     "published": "2026-06-29",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6ebca2bf0ff696abcbb6841dfcd5247258c0908f37c8df932369d0c7f4608afb",
+     "tier": "contractual_disclosure",
+     "url": "https://posthog.com/terms"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:posthog-inc",
+   "valid_from": "2026-06-29",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US",
+    "named_as": "Amazon.com Inc. (AWS)",
+    "selectable": "customer",
+    "spec_note": "default region is the United States and the customer may choose others; the fetch summary counts nine entries and shows eight",
+    "specificity": 0.85
+   },
+   "id": "5eab3557b443f061efd59bca9a8275f2d396b41399823fafb333bd1a413be098",
+   "object": "org:amazon.com-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:grafana-labs",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "scope": "Stripe Data Pipeline only",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "6345e72f4f95a30988eeed64190b5db0749a1d1bc04ca1855e7fb221a415ddb6",
+   "object": "org:databricks-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "date is when the structure was announced",
+    "share": 0.26
+   },
+   "id": "6527ddb7e5b1f29aaa69cb4ee263fe13d3acc55098430117fc81c5cdcfa82476",
+   "object": "org:openai-group-pbc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:structure",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6fe5e009385634f4e6f492574f26c33703c1295bcb9551ea879b9e08f060876d",
+     "tier": "company_statement",
+     "url": "https://openai.com/our-structure"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-foundation",
+   "valid_from": "2025-10-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "714db84e21e5d26dbdd31ef0851570d4ee3f25b91e2026dae5c62a66c81aa9dc",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "alphabet:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:43:00Z",
+     "sha256": "2f088b83d90a422d1350938328dbd8bec9e316e3f1174702445e7769456117e6",
+     "tier": "regulatory_filing",
+     "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:alphabet-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Google Cloud",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "71958fb68d6b70761cfb81372a850d298689ef889d32ed6786bc7f1cc49cc597",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cohere-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.95
+   },
+   "id": "74ed1a2f73192f8a6f32c16693844968c6ae2e0913cae0a1664e41263051a327",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "chroma:subprocessor-list",
+     "published": "2026-03-20",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+     "tier": "contractual_disclosure",
+     "url": "https://www.trychroma.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:chroma",
+   "valid_from": "2026-03-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Stripe",
+    "purpose": "Payment Processing",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.95
+   },
+   "id": "77c1233c1119aea40d142f42ccfefeff7cabe05cffe6c7c544280ce506dfcebf",
+   "object": "org:chroma",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "chroma:subprocessor-list",
+     "published": "2026-03-20",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+     "tier": "contractual_disclosure",
+     "url": "https://www.trychroma.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-03-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "78b9a6387d537fb564e4341bc9edc70b9c9d75c7fb25c6c434c1cd744a74c63d",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "mongodb:fy2026-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "002e7fd3a6f3ef2ab5c5a0c3a846f0a5ea4631ad6ab9fb83fcb42291ab127011",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:mongodb-inc",
+   "valid_from": "2026-01-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the list names no single contracting entity",
+    "specificity": 0.9
+   },
+   "id": "7ac3c5219051b7b3f9fcb1e81a905a96bd63f869329f21e297687964dd9d45bb",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "datadog:sub-processor-list",
+     "published": "2026-11-20",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "559f90d745df22f5864f2a6dadab467547ec2df8b63a156b5eb11a82be41cfd0",
+     "tier": "contractual_disclosure",
+     "url": "https://datadoghq.com/ja/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:datadog-inc",
+   "valid_from": "2026-11-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Twilio Inc. (Sendgrid)",
+    "purpose": "Email and SaaS alerting",
+    "spec_note": "listed as Twilio Inc. (Sendgrid)",
+    "specificity": 0.85
+   },
+   "id": "7c141d7ec601adb2d38008b2e25ff99d9923cd2442fb165739437d4af656e602",
+   "object": "org:grafana-labs",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:twilio-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "named_as": "Microsoft Azure",
+    "spec_note": "named by short name or product; the entity appears only in the copyright line; the page shows no date",
+    "specificity": 0.9
+   },
+   "id": "7f4ab385764a31e491e953ddca1e801a61c6d81539694fd32a3796b093d0e5d3",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "newrelic:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+     "tier": "contractual_disclosure",
+     "url": "https://newrelic.com/sub-processors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Auth0",
+    "purpose": "Login authentication",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "807cdfc0719044753dc175ce9740115d7a4d130d7cde45436d70ca8c605e6fc1",
+   "object": "org:zilliz",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:auth0-llc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Cloudflare, Ltd.",
+    "purpose": "Content delivery network and web hosting",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "834e20ef2cf45c96d526b09a359ab15eeaea5612c0cbd4053b1cbb3da3c2e40e",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cloudflare-ltd",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a newer list dated 2026-10-12 exists on the company's site and was not read; this list shows no locations",
+    "specificity": 0.9
+   },
+   "id": "8583bd0bbd5418a921bedda4ad4405d3e9574a6b12195674685a6e41d1aa4fe4",
+   "object": "org:cloudflare-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "supabase:sub-processor-list",
+     "published": "2026-06-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "0a9cfd8d6a7788887e8aa0715d292816e59b9aa4eeac01314f6a48b196eb413f",
+     "tier": "contractual_disclosure",
+     "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:supabase-inc",
+   "valid_from": "2026-06-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "FI,SG",
+    "named_as": "Google Cloud Platform",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "86dc0a9205e9b776211a23b125f7f9a933ed5067a31d42e413e5bb25a7d325fb",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "stated in the data processing addendum",
+    "date_basis": "first observed, the page shows no date",
+    "state": "Delaware"
+   },
+   "id": "874d9fe4f4025c4048427956344d4f5d7d1aba4a665d5d6c80de54ddbe2988a1",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "pinecone:dpa",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "947f0a58f7e293f91bb35ee4208b616686ec5f3a987fc6210079fb9eec08543d",
+     "tier": "contractual_disclosure",
+     "url": "https://pinecone.io/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pinecone-systems-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Anthropic",
+    "optional": "true",
+    "purpose": "optional AI feature",
+    "spec_note": "optional feature only",
+    "specificity": 0.85
+   },
+   "id": "8859be27dc17f548996995915c8f85138e6d2424f5787695477a6cb0855c8cea",
+   "object": "org:grafana-labs",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "OpenAI",
+    "optional": "true",
+    "purpose": "optional AI feature",
+    "spec_note": "optional feature only",
+    "specificity": 0.85
+   },
+   "id": "8d436c986b7fbb5c5fabcd9bb4f419028f42f5d52581106f8a3b7c3a79bbfbf8",
+   "object": "org:grafana-labs",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "named_as": "OpenAI",
+    "purpose": "Generative AI services",
+    "spec_note": "the page names no Upstash entity and no date",
+    "specificity": 0.85
+   },
+   "id": "905ce9cefbfb5b458ef24672121e172bf99a0a9eaa3329ec20e45af85cb4f957",
+   "object": "org:upstash-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "New Relic",
+    "purpose": "Platform Monitoring",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "9112c32e81ff4237dfac4be0c07b0b6af20d4ac397babb4685f5349c3b82561c",
+   "object": "org:cohere-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "named_as": "Google Cloud Platform (GCP)",
+    "spec_note": "the fetch summary may be partial; the location is given as EU",
+    "specificity": 0.95
+   },
+   "id": "9146b397f39b15816663ca33da9ccef471cc6ab0e5a8ecbff9085dc9cffcfb29",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "chroma:subprocessor-list",
+     "published": "2026-03-20",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+     "tier": "contractual_disclosure",
+     "url": "https://www.trychroma.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:chroma",
+   "valid_from": "2026-03-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Cloudflare, Inc.",
+    "spec_note": "the page names no Upstash entity, gives no date",
+    "specificity": 0.85
+   },
+   "id": "9197c7f7ccdd70314eb7f837fd4fbfb597748cced0b540f33eff1c23880823a1",
+   "object": "org:cloudflare-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:upstash-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US,IN",
+    "named_as": "Microsoft Azure",
+    "spec_note": "regions are given as groups such as EU and AP, and the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "91b8b36b3a7245ac2f1521d76b11181522a450f923cc4e1e42b3fc40359194f4",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:zilliz",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "named_as": "Google",
+    "spec_note": "named by short name or product; the entity appears only in the copyright line; the page shows no date",
+    "specificity": 0.9
+   },
+   "id": "93ec3f0ce6082c21a45240f5e4e70dfc38b8360eaba8dfcca370dd4b0cbbc74b",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "newrelic:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+     "tier": "contractual_disclosure",
+     "url": "https://newrelic.com/sub-processors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a newer list dated 2026-10-12 exists on the company's site and was not read; this list shows no locations",
+    "specificity": 0.9
+   },
+   "id": "9554ebe502b43ccccc6c9b087c90371b588085ada55d13b6fe5438956097abeb",
+   "object": "org:vercel-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "supabase:sub-processor-list",
+     "published": "2026-06-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "0a9cfd8d6a7788887e8aa0715d292816e59b9aa4eeac01314f6a48b196eb413f",
+     "tier": "contractual_disclosure",
+     "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:supabase-inc",
+   "valid_from": "2026-06-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report, read from the company's copy of the filing",
+    "state": "Delaware"
+   },
+   "id": "96b57adac38012a24835e2d0c8673252944e86d3ed764d1b73f217b59493a0ea",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "block:fy2025-annual-report",
+     "published": "2026-02-27",
+     "retrieved_at": "2026-12-01T07:09:16Z",
+     "sha256": "0e7ee1d6633c06c711ed0ab17bd3cbbde52f5bff5c3222f3d2bd471f12de184f",
+     "tier": "regulatory_filing_mirror",
+     "url": "https://s29.q4cdn.com/628966176/files/doc_financials/2026/ar/Block-Inc-2025-ARS.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:block-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report, read from a mirror of the filing on fortune.com",
+    "state": "Delaware"
+   },
+   "id": "97deb6a7d17309c9a8e189f53aef16f7e80e439fc26b5be8f04edaac66045521",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "oracle:fy2026-annual-report",
+     "published": "2026-06-22",
+     "retrieved_at": "2026-12-01T07:09:48Z",
+     "sha256": "bea8a929f02df5dcc04f7737e04c261fb232caa0dc59058213292fd1fa555ad6",
+     "tier": "regulatory_filing_mirror",
+     "url": "https://fortune.com/company-assets/1744/quartr/annual-report-10-k-13b73e9da8dc7704ee6eb61cab54860c-2026-06-22-20-13-49.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:oracle-corp",
+   "valid_from": "2026-05-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "98c94810294ae5035f58e5d43ededd1b8c9538ef4227b8190b78395b899abafb",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "coreweave:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:53Z",
+     "sha256": "dc528fe7b23db2deaefe01dac49bae13665fee597aead63a33dc4e861586ac86",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:coreweave-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "9ba2e3e3ccc660408f077e93b8fa76a625b2a267a0c48c54031e3fdf18ce5106",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "datadog:fy2020-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "a6621d144e427f95884025d9e38e21fec01cab6e9ab6de2c9be00b2f3e98a9b4",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000156459021009770/ddog-10k_20201231.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:datadog-inc",
+   "valid_from": "2020-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Anthropic, PBC",
+    "purpose": "AI-backed services"
+   },
+   "id": "9db0baf86bcf40f89f889bcdd5ccc5d589aa7dd1bb11e0754abb6e29f6719201",
+   "object": "org:databricks-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "databricks:subprocessor-list",
+     "published": "2026-06-09",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "1d100ec2d98f7954f78e0326f14580ca185aebceeea5f7266d2d24bfae41c763",
+     "tier": "contractual_disclosure",
+     "url": "https://www.databricks.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-06-09",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "scope": "Stripe Data Pipeline only",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "9de21462f6d3e398658dad6441ad175893a3e4e87f870fd99bcb935dc8d5c234",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "locations": "customer-selected region",
+    "named_as": "Microsoft Corporation",
+    "selectable": "customer",
+    "spec_note": "hosting location is selected by the customer",
+    "specificity": 0.95
+   },
+   "id": "a1bdcf4b26988091823884bbe8f7832c0cc569f5dad4e9a689f8ac807d8251ef",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "databricks:subprocessor-list",
+     "published": "2026-06-09",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "1d100ec2d98f7954f78e0326f14580ca185aebceeea5f7266d2d24bfae41c763",
+     "tier": "contractual_disclosure",
+     "url": "https://www.databricks.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:databricks-inc",
+   "valid_from": "2026-06-09",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US,CA,PH",
+    "named_as": "Accenture International Limited",
+    "purpose": "Customer support and content moderation",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "a2035c2fea9d45de5059c695ad97dca3e74b268c4a9da0b00d7c64827a3beed7",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:accenture-international-limited",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US,CA,SG,JP",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "regions are given as groups such as EU and AP, and the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "a309ee1bf1c48469ea25065e4b12e5a9fa4c3e2a8db5219d2c312d783e619b36",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:zilliz",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "jurs": "EU,US",
+    "named_as": "Google LLC (Google Cloud Platform)"
+   },
+   "id": "a57690da986731bfa85c9b7ac2251f64244f929262d83a65661f2faac4a9645d",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "sentry:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "015d0076ed5cff287cfe314f02d5d11d0e42ce120d7a087bd424077253a56476",
+     "tier": "contractual_disclosure",
+     "url": "https://sentry.io/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:sentry",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "named_as": "Twilio",
+    "purpose": "Email, alerts, and marketing communications",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "a9a0a0be43266752f1adf5a09cf057d5644fb751997a8d729fc07076c9c259a9",
+   "object": "org:weaviate-bv",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "weaviate:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "154f4019154b9c039ab0e74069cd5efcabf2c9d3adcfd798cb47c56906140fc9",
+     "tier": "contractual_disclosure",
+     "url": "https://weaviate.io/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:twilio-inc",
+   "valid_from": "2026-09-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "jurs": "US,SG",
+    "named_as": "Google Cloud Service",
+    "spec_note": "regions are given as groups such as EU and AP, and the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "acdb4398c10f2791568992a7453873faabeacfd23223445d4150dd524c654f24",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:zilliz",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "b05a6cb9a542c86d2841ce99aff8effc97c1fc82d3c4322214377aa9b5c6a72b",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "okta:fy2021-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "2d97da117063a82c06484887c43b02b4410e5346a728349abde2481f1a1ba269",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013421000007/okta-20210131.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:okta-inc",
+   "valid_from": "2021-01-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report",
+    "state": "Delaware"
+   },
+   "id": "b3ef18f6437f3cdb86a2946ac0a3fae2e55912f1c6bc629755c7f773e8d51fb1",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cloudflare:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:43:00Z",
+     "sha256": "71a5f90119e18449694d4d7385bb6e3ea7901df94090a2eebf220240ec9735b9",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:cloudflare-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the page does not name the Resend legal entity",
+    "specificity": 0.9
+   },
+   "id": "b4cf2e11b8fcd5578c43dec3c9f82d0d3d97f55946db949703211e3324a8f6c4",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "resend:sub-processor-list",
+     "published": "2026-11-05",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+     "tier": "contractual_disclosure",
+     "url": "https://resend.com/legal/subprocessors.md"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:resend",
+   "valid_from": "2026-11-05",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Stripe",
+    "purpose": "Billing and payment processing",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "b5cfac73943c1ca0546b6fb2a5432c9a4306f098003d844789ebfdf194f8cdfa",
+   "object": "org:zilliz",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US",
+    "named_as": "Microsoft Corporation (Azure)",
+    "selectable": "customer",
+    "spec_note": "default region is the United States and the customer may choose others; the fetch summary counts nine entries and shows eight",
+    "specificity": 0.85
+   },
+   "id": "b93b72d9308340c4314a16f03d25cba3991c9ce5700f7af6bb52f0f8baa6c028",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:grafana-labs",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "named_as": "MongoDB",
+    "purpose": "Storage of billing and provisioning data",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "bb4b731a67739617b5bae2fca5e8b8575c9bdbcca2413ef4798f3eff7ed2770b",
+   "object": "org:weaviate-bv",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "weaviate:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "154f4019154b9c039ab0e74069cd5efcabf2c9d3adcfd798cb47c56906140fc9",
+     "tier": "contractual_disclosure",
+     "url": "https://weaviate.io/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:mongodb-inc",
+   "valid_from": "2026-09-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "DE,US",
+    "locations": "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)"
+   },
+   "id": "c0cf0337b0ee892cac1cc7b8a78828c1aca4873ea13b8222b055ae050dc1b570",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "posthog:sub-processor-list",
+     "published": "2026-11-06",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "7e1a24c2413efe480825ca1a5b8dc1fa9bc87e041a6325b35b2732990385f9e2",
+     "tier": "contractual_disclosure",
+     "url": "https://posthog.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:posthog-inc",
+   "valid_from": "2026-11-06",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a subsidiary as of the date stated; the start of ownership is not stated",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "c337a622c0f2a79bd5dfb88fb94f765d3160a236484a8c2e0c7ebaf5e617da41",
+   "object": "org:google-llc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "alphabet:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6547d25c76aa61a8bf1f02c79e061668f5fab783b97d194c02d4f325d0a37229",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/googexhibit2101q42025.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:alphabet-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a newer list dated 2026-10-12 exists on the company's site and was not read; this list shows no locations",
+    "specificity": 0.9
+   },
+   "id": "c35dba318b4ce9e320e5d6f0ab3fef04fbe19a51d48412ae7e8b9b3a9f17a09e",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "supabase:sub-processor-list",
+     "published": "2026-06-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "0a9cfd8d6a7788887e8aa0715d292816e59b9aa4eeac01314f6a48b196eb413f",
+     "tier": "contractual_disclosure",
+     "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:supabase-inc",
+   "valid_from": "2026-06-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "page says Effective Date May 2026",
+    "jurs": "US,CA,IN,DE,IE,AU,JP",
+    "spec_note": "the page is dated May 2026 with no day",
+    "specificity": 0.9
+   },
+   "id": "c6ccb4522f318a08932b41c972a077e66e8ad0f79b9ac2e30b1d2302537ab759",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "okta:sub-processor-list",
+     "published": "2026-05-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "435536f738e0927e4bb879bdb07eb4d42f31e7c88bbf726344164e45e04ea124",
+     "tier": "contractual_disclosure",
+     "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:okta-inc",
+   "valid_from": "2026-05-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "date is when the structure was announced",
+    "precision": "roughly",
+    "share": 0.27
+   },
+   "id": "c96150e8186ea0f401ac0a6111cd5765f2e0af5b2c7abcd964c3e0f335d97db9",
+   "object": "org:openai-group-pbc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:structure",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6fe5e009385634f4e6f492574f26c33703c1295bcb9551ea879b9e08f060876d",
+     "tier": "company_statement",
+     "url": "https://openai.com/our-structure"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:microsoft-corp",
+   "valid_from": "2025-10-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US,CA,IN,DE,BE,AU,JP",
+    "scope": "Okta Identity Governance and Privileged Access",
+    "spec_note": "named Google, Inc. on the page, and for two products only",
+    "specificity": 0.85
+   },
+   "id": "c9cc6783c009ca7bc2187e328c1000a61a07753c6a265f664b17f7dafbea067c",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "okta:sub-processor-list",
+     "published": "2026-05-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "435536f738e0927e4bb879bdb07eb4d42f31e7c88bbf726344164e45e04ea124",
+     "tier": "contractual_disclosure",
+     "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:okta-inc",
+   "valid_from": "2026-05-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US,DE,BE,NL",
+    "scope": "Privileged Access",
+    "spec_note": "the page is dated May 2026 with no day",
+    "specificity": 0.9
+   },
+   "id": "cd5d1ea0b7515da062176f85edfa59c9d0a08f81f3b368169a2239de0fa01981",
+   "object": "org:mongodb-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "okta:sub-processor-list",
+     "published": "2026-05-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "435536f738e0927e4bb879bdb07eb4d42f31e7c88bbf726344164e45e04ea124",
+     "tier": "contractual_disclosure",
+     "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:okta-inc",
+   "valid_from": "2026-05-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the page does not name the Resend legal entity",
+    "specificity": 0.9
+   },
+   "id": "d246645d5e9832ea7116b12e18eba1504abc81e73962e407de893ba10532ffd4",
+   "object": "org:vercel-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "resend:sub-processor-list",
+     "published": "2026-11-05",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+     "tier": "contractual_disclosure",
+     "url": "https://resend.com/legal/subprocessors.md"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:resend",
+   "valid_from": "2026-11-05",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "WorkOS, Inc.",
+    "purpose": "Cross-domain identity management",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "d36c30ced3bfa57cc1c9cbda49d755aa6125d1fc978fdc1ec352d70d19e7c9f1",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:workos-inc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "d693aca96313763b8164fe3f4fa015dd246bba30d65fc17ca134298325798058",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Vercel",
+    "spec_note": "the fetch summary may be partial; location is the data center closest to the end user",
+    "specificity": 0.95
+   },
+   "id": "d87b56c73ce9e7604bd11a32fcf34aed6eec7cb30fde0fae40dd9cbf3cf5d1b3",
+   "object": "org:vercel-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "chroma:subprocessor-list",
+     "published": "2026-03-20",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+     "tier": "contractual_disclosure",
+     "url": "https://www.trychroma.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:chroma",
+   "valid_from": "2026-03-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "state of incorporation on the cover page of the filing",
+    "state": "Delaware"
+   },
+   "id": "d8a2095053ad7e621b0ad3f0eb49072e4f31b1966796abde8f0663f5a739b572",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "twilio:segment-acquisition-2020-11-02",
+     "published": "2020-11-02",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0b363d619d75732ee86a95026227dc853e62aafe174812919d10d117fde892b1",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1447669/000119312520283451/d35452d8k.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:twilio-inc",
+   "valid_from": "2020-11-02",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "cover page of the annual report, read from a copy on the company's investor site",
+    "state": "Delaware"
+   },
+   "id": "e0d5d5a3d97bcfd5e26ee47d1b511a81b02050dbd2603f885a9542f1d618d655",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "snowflake:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "b8fe781cf22fcd0126ee1747d2c88fede7d6b6ee6d7c35d2368c9232d5e52b0d",
+     "tier": "regulatory_filing_mirror",
+     "url": "https://s26.q4cdn.com/463892824/files/doc_financials/2025/q4/663fb935-b123-4bbb-8827-905bcbb8953c.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:snowflake-inc",
+   "valid_from": "2025-01-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Pylon Labs",
+    "purpose": "Customer support",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "e1b2ef37f95f6f9af24ff7ec25ec077fa1526d0ac923d64a6daa0097a86d4af5",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pylon-labs",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Segment",
+    "purpose": "Event and Error Handling",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "e1d282a856701039c8e1938385c3fa1b8b88a33762d74142b1511b95c03ca398",
+   "object": "org:cohere-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:segment-io-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "jurisdiction column of the subsidiary list",
+    "state": "Delaware"
+   },
+   "id": "e226231f53a8fffd58cc757e60f51dbe5096a2e4f3505c943b19d459ac142f1b",
+   "object": "jur:US",
+   "predicate": "domiciled_in",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "amazon.com:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "8118ff1542275ea9b830189f90e4be7bc3ba83abe54a007545c92307e4607615",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm"
+    }
+   ],
+   "status": "verified",
+   "subject": "org:amazon-web-services-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "Cloudflare",
+    "purpose": "Content delivery",
+    "spec_note": "the page names no publishing entity and carries no date",
+    "specificity": 0.9
+   },
+   "id": "e2f88e429cc12fe4c8ab8b86e61f2676d72af3c1b3352d7a4f78725a7f334780",
+   "object": "org:x-ai",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "xai:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "3fbf77a1dfeb41f522b200e7e163cfe344cc88eea5344976de2ed4e983434fd0",
+     "tier": "contractual_disclosure",
+     "url": "https://x.ai/legal/subprocessor-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cloudflare-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "jurs": "US",
+    "named_as": "Google Cloud Platform",
+    "spec_note": "from a privacy policy effective March 2023; EMEA is not a country",
+    "specificity": 0.85
+   },
+   "id": "e4fbf7a5765d7e5d6fccda2e3bc66ff02475d740ad1cf688e9a45b71eee2db80",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the page does not name the Resend legal entity",
+    "specificity": 0.9
+   },
+   "id": "e69fbf4078c1d043f45c076d616e1ec6ee998118824ba8cecff16e8dafa49f01",
+   "object": "org:datadog-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "resend:sub-processor-list",
+     "published": "2026-11-05",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+     "tier": "contractual_disclosure",
+     "url": "https://resend.com/legal/subprocessors.md"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:resend",
+   "valid_from": "2026-11-05",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "e861018ac7dd0231d4adeb4fe2b61eef959643c39aded2a0cfc82d50d159b265",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Microsoft Azure",
+    "spec_note": "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations",
+    "specificity": 0.85
+   },
+   "id": "eaf0bab29e109c65fbedd4de67a26d890c79a488f9030de9654e435426a9d774",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "vercel:dpa",
+     "published": "2026-03-17",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+     "tier": "contractual_disclosure",
+     "url": "https://vercel.com/legal/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:vercel-inc",
+   "valid_from": "2026-03-17",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "eb4289c394b91cb4f5f10028ac6be38f654e32d0c391cfedd5c5ae64002e722f",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "named_as": "Google Cloud Platform (GCP)",
+    "spec_note": "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations",
+    "specificity": 0.85
+   },
+   "id": "ed651a7309e52f43147c6dad3d0c926379d78ddde0c7a0064ec49bb3f7bebad7",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "vercel:dpa",
+     "published": "2026-03-17",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+     "tier": "contractual_disclosure",
+     "url": "https://vercel.com/legal/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:vercel-inc",
+   "valid_from": "2026-03-17",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Amazon Web Services",
+    "spec_note": "the page names no Upstash entity, gives no date and lists the provider as a cloud provider without saying which data is hosted",
+    "specificity": 0.85
+   },
+   "id": "ed89e6f7545dfa60158c1888f884075b78cf9e0e386493da36ac5779a8006fb5",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:upstash-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "independent reporting of support for the clouds, not a statement of where the service runs",
+    "specificity": 0.85
+   },
+   "id": "eee38cf6e0dfd5d5b5d35d4e4548c2a3074ac7fafaef561b80c0eb178bf7ae2e",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "blocksandfiles:pinecone-2026-09-24",
+     "published": "2026-09-24",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffa5dab542f325ddb0e3fb6ad52db7207a95e3981ccea94aacc0d98ff1ca4d74",
+     "tier": "independent_reporting",
+     "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pinecone-systems-inc",
+   "valid_from": "2026-09-24",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "entity_note": "the list names Stripe, LLC only in its footer",
+    "jurs": "US",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "f2d62a9e7d60de50ebf256563d1fc5b3ebbcb93aa4a41d2ccb5ce71125f1f0c9",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US,CA",
+    "named_as": "Cerebras",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "f51c91eeafbdd98a8428ef41f750f085e3f71c0a2cb50c5a32709353c7d29391",
+   "object": "org:cerebras",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "AU,BR,CA,FR,DE,IN,ID,IE,IT,JP,SG,ZA,KR,SE,CH,NL,AE,GB,US",
+    "named_as": "Salesforce",
+    "purpose": "Customer support",
+    "spec_note": "the summary of the table may be partial",
+    "specificity": 0.9
+   },
+   "id": "f749219834df96bba1c7ace6646524fbc6b495fdc96b1af435481da025375253",
+   "object": "org:openai-group-pbc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:55:00Z",
+     "sha256": "d5646338baedb934cae9c8d6fab959f66da2b56a27cdfc70ff884a058e53eeda",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:salesforce",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "the annual report lists Oracle Cloud Infrastructure among Oracle's own cloud offerings; it is a service, not a separate legal entity",
+    "spec_note": "a product line, not a registered subsidiary",
+    "specificity": 0.85
+   },
+   "id": "f7ae5f3f6923f613241edd4035c9a64ae499f4f8591c04b784a0e88a11d405e4",
+   "object": "org:oracle-cloud-infrastructure",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "oracle:fy2026-annual-report",
+     "published": "2026-06-22",
+     "retrieved_at": "2026-12-01T07:09:48Z",
+     "sha256": "bea8a929f02df5dcc04f7737e04c261fb232caa0dc59058213292fd1fa555ad6",
+     "tier": "regulatory_filing_mirror",
+     "url": "https://fortune.com/company-assets/1744/quartr/annual-report-10-k-13b73e9da8dc7704ee6eb61cab54860c-2026-06-22-20-13-49.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:oracle-corp",
+   "valid_from": "2026-05-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the page does not name the Resend legal entity",
+    "specificity": 0.9
+   },
+   "id": "f98653643748f522dcd46bb16bf41062fea1bdb6c93aefeea1d492a845d8c71d",
+   "object": "org:cloudflare-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "resend:sub-processor-list",
+     "published": "2026-11-05",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+     "tier": "contractual_disclosure",
+     "url": "https://resend.com/legal/subprocessors.md"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:resend",
+   "valid_from": "2026-11-05",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "independent reporting of support for the clouds, not a statement of where the service runs",
+    "specificity": 0.85
+   },
+   "id": "f987fbc5302aad02d5ad95be76781189001dadc5716d6c8e424d79d0190fefb0",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "blocksandfiles:pinecone-2026-09-24",
+     "published": "2026-09-24",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffa5dab542f325ddb0e3fb6ad52db7207a95e3981ccea94aacc0d98ff1ca4d74",
+     "tier": "independent_reporting",
+     "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pinecone-systems-inc",
+   "valid_from": "2026-09-24",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the page does not name the Resend legal entity",
+    "specificity": 0.9
+   },
+   "id": "fa75fcc280a5eb31ce35162fa36e711f7f55992f2fd8bb94541db6c368f6ea60",
+   "object": "org:planetscale-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "resend:sub-processor-list",
+     "published": "2026-11-05",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+     "tier": "contractual_disclosure",
+     "url": "https://resend.com/legal/subprocessors.md"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:resend",
+   "valid_from": "2026-11-05",
+   "valid_to": null
+  }
+ ],
+ "denominator": 40,
+ "id": "united-states-ties",
+ "method": "A company counts if the United States appears in any documented jurisdiction for it. The first denominator includes companies with no documented jurisdiction. The alternate excludes them.",
+ "numerator": 32,
+ "population": "companies",
+ "population_detail": {
+  "meaning": "listed providers that are companies in their own right; products of a larger company (Google AI, Google Cloud, Firebase, Microsoft Azure, Microsoft Entra, Alibaba Qwen, Alibaba Cloud, SendGrid, Slack, Oracle Cloud) are excluded because a parent's ties say nothing about the product's own",
+  "members": [
+   "Adyen",
+   "Amazon Web Services",
+   "Anthropic",
+   "Block (Square)",
+   "Chroma",
+   "Clerk",
+   "Cloudflare",
+   "Cohere",
+   "CoreWeave",
+   "Databricks",
+   "Datadog",
+   "DeepSeek",
+   "Grafana Labs",
+   "Groq",
+   "Hugging Face",
+   "Meta (Llama)",
+   "Mistral AI",
+   "MongoDB Atlas",
+   "Moonshot AI",
+   "Neon",
+   "New Relic",
+   "Okta (Auth0)",
+   "OpenAI",
+   "PayPal",
+   "Pinecone",
+   "Plaid",
+   "PostHog",
+   "Qdrant",
+   "Resend",
+   "Segment",
+   "Sentry",
+   "Snowflake",
+   "Stripe",
+   "Supabase",
+   "Twilio",
+   "Upstash",
+   "Vercel",
+   "Weaviate",
+   "Zilliz",
+   "xAI"
+  ],
+  "size": 40
+ },
+ "providers": [
+  "Amazon Web Services",
+  "Anthropic",
+  "Block (Square)",
+  "Chroma",
+  "Cloudflare",
+  "Cohere",
+  "CoreWeave",
+  "Databricks",
+  "Datadog",
+  "Grafana Labs",
+  "Hugging Face",
+  "Meta (Llama)",
+  "MongoDB Atlas",
+  "New Relic",
+  "Okta (Auth0)",
+  "OpenAI",
+  "PayPal",
+  "Pinecone",
+  "Plaid",
+  "PostHog",
+  "Resend",
+  "Segment",
+  "Sentry",
+  "Snowflake",
+  "Stripe",
+  "Supabase",
+  "Twilio",
+  "Upstash",
+  "Vercel",
+  "Weaviate",
+  "Zilliz",
+  "xAI"
+ ],
+ "reproduce": "python3 tools/dispatch_analysis.py --as-of 2026-12-01 --evidence",
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "source_documents": "extracts: summaries returned by the fetch tool, hashed as saved. No claim is yet anchored to an archived primary document.",
+ "source_grade": {
+  "reported": 104,
+  "verified": 11
+ },
+ "statement": "32 of 40 companies have a documented tie to the United States (domicile of the company or a documented owner, host or processor, or a stated data location); 32 of 36 companies with any documented jurisdiction",
+ "unit": "providers"
+}

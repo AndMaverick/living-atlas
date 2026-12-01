@@ -1,0 +1,602 @@
+{
+ "as_of": "2026-12-01",
+ "claims": [
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "from a privacy policy effective March 2023",
+    "specificity": 0.85
+   },
+   "id": "0c78943500acf4e4d95aedf10ab10d580df0e4b3c99b3eb3105d59871034fa2b",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US,AU,IT,JP,GB",
+    "spec_note": "the list names no single contracting entity",
+    "specificity": 0.9
+   },
+   "id": "1961fe2f24440e20715e049bca6e5fb716bb6fcfda9ddcfc69ceaabf129ce6b3",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "datadog:sub-processor-list",
+     "published": "2026-11-20",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "559f90d745df22f5864f2a6dadab467547ec2df8b63a156b5eb11a82be41cfd0",
+     "tier": "contractual_disclosure",
+     "url": "https://datadoghq.com/ja/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:datadog-inc",
+   "valid_from": "2026-11-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "1c9f9c91f972878b995a12deba9daa7113f6d13da4bdfe16e6c487d9edf42f07",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services",
+    "spec_note": "stated in a privacy policy, not a sub-processor list",
+    "specificity": 0.9
+   },
+   "id": "1ca2c30a5d03dd0951b3fb35020092e5fb19ed62b9cdd785b0f4370497d99c4e",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "plaid:legal-policy",
+     "published": "2025-12-08",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "b989ba4047188adaf072a2c2ba83aad55089f50a5bff9c1211d52f49c15f64b9",
+     "tier": "official_documentation",
+     "url": "https://plaid.com/legal/end-user-services-agreement/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:plaid-inc",
+   "valid_from": "2025-12-08",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a newer list dated 2026-10-12 exists on the company's site and was not read; this list shows no locations",
+    "specificity": 0.9
+   },
+   "id": "3c688dbd88264b47fa25791a0b2de090d814d7772769d8b7bc0154362ac630cd",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "supabase:sub-processor-list",
+     "published": "2026-06-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "0a9cfd8d6a7788887e8aa0715d292816e59b9aa4eeac01314f6a48b196eb413f",
+     "tier": "contractual_disclosure",
+     "url": "https://supabase.com/legal/subprocessor-list/June-1-2026.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:supabase-inc",
+   "valid_from": "2026-06-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a significant subsidiary; the start of ownership is not stated, date is the period of the annual report",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "3fdc0bc80f26c9c360e8a6b42c0b7b16632e47842766c17fc341b99cca6ddbbe",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "amazon.com:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "8118ff1542275ea9b830189f90e4be7bc3ba83abe54a007545c92307e4607615",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:amazon.com-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "named by short name or product; the entity appears only in the copyright line; the page shows no date",
+    "specificity": 0.9
+   },
+   "id": "426f85638eb9df64f13252036b9a544b397b473b32fe2c3845c87a6c53be0bfd",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "newrelic:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+     "tier": "contractual_disclosure",
+     "url": "https://newrelic.com/sub-processors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "jurs": "EU,US"
+   },
+   "id": "4a2f46667dfacf0c71b1837f42a83473be3f1c6d5b60e920feacc313c0e26bae",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "sentry:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "015d0076ed5cff287cfe314f02d5d11d0e42ce120d7a087bd424077253a56476",
+     "tier": "contractual_disclosure",
+     "url": "https://sentry.io/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:sentry",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "AWS",
+    "spec_note": "the page names no publishing entity and carries no date",
+    "specificity": 0.9
+   },
+   "id": "509195a61fa62cdeae12a45cb38b7154af6fcd3d3cc6b550225ea4468b3079d4",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "xai:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "3fbf77a1dfeb41f522b200e7e163cfe344cc88eea5344976de2ed4e983434fd0",
+     "tier": "contractual_disclosure",
+     "url": "https://x.ai/legal/subprocessor-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:x-ai",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations",
+    "specificity": 0.85
+   },
+   "id": "557bb23e48e688e72ab91b4e1189e00714b7f6f8e24a00192376c8fd98a41f20",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "vercel:dpa",
+     "published": "2026-03-17",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+     "tier": "contractual_disclosure",
+     "url": "https://vercel.com/legal/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:vercel-inc",
+   "valid_from": "2026-03-17",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "the fetch summary may be partial",
+    "specificity": 0.95
+   },
+   "id": "74ed1a2f73192f8a6f32c16693844968c6ae2e0913cae0a1664e41263051a327",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "chroma:subprocessor-list",
+     "published": "2026-03-20",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "ba35f1916e2bd5682477a9edfb08d30817d0d8ce4fac2cc4dee0f896f84e8335",
+     "tier": "contractual_disclosure",
+     "url": "https://www.trychroma.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:chroma",
+   "valid_from": "2026-03-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US,CA,SG,JP",
+    "named_as": "Amazon Web Services (AWS)",
+    "spec_note": "regions are given as groups such as EU and AP, and the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "a309ee1bf1c48469ea25065e4b12e5a9fa4c3e2a8db5219d2c312d783e619b36",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:zilliz",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the page does not name the Resend legal entity",
+    "specificity": 0.9
+   },
+   "id": "b4cf2e11b8fcd5578c43dec3c9f82d0d3d97f55946db949703211e3324a8f6c4",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "resend:sub-processor-list",
+     "published": "2026-11-05",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c92e7f341dc2b3414469ed8604281e894fcb3026a30e866f017deee27f5df136",
+     "tier": "contractual_disclosure",
+     "url": "https://resend.com/legal/subprocessors.md"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:resend",
+   "valid_from": "2026-11-05",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "DE,US",
+    "locations": "USA (PostHog US Cloud) or Germany (PostHog EU Cloud)"
+   },
+   "id": "c0cf0337b0ee892cac1cc7b8a78828c1aca4873ea13b8222b055ae050dc1b570",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "posthog:sub-processor-list",
+     "published": "2026-11-06",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "7e1a24c2413efe480825ca1a5b8dc1fa9bc87e041a6325b35b2732990385f9e2",
+     "tier": "contractual_disclosure",
+     "url": "https://posthog.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:posthog-inc",
+   "valid_from": "2026-11-06",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "page says Effective Date May 2026",
+    "jurs": "US,CA,IN,DE,IE,AU,JP",
+    "spec_note": "the page is dated May 2026 with no day",
+    "specificity": 0.9
+   },
+   "id": "c6ccb4522f318a08932b41c972a077e66e8ad0f79b9ac2e30b1d2302537ab759",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "okta:sub-processor-list",
+     "published": "2026-05-01",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "435536f738e0927e4bb879bdb07eb4d42f31e7c88bbf726344164e45e04ea124",
+     "tier": "contractual_disclosure",
+     "url": "https://www.okta.com/legal/trustandcompliance/subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:okta-inc",
+   "valid_from": "2026-05-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "d693aca96313763b8164fe3f4fa015dd246bba30d65fc17ca134298325798058",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Amazon Web Services",
+    "spec_note": "the page names no Upstash entity, gives no date and lists the provider as a cloud provider without saying which data is hosted",
+    "specificity": 0.85
+   },
+   "id": "ed89e6f7545dfa60158c1888f884075b78cf9e0e386493da36ac5779a8006fb5",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:upstash-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "entity_note": "the list names Stripe, LLC only in its footer",
+    "jurs": "US",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "f2d62a9e7d60de50ebf256563d1fc5b3ebbcb93aa4a41d2ccb5ce71125f1f0c9",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "independent reporting of support for the clouds, not a statement of where the service runs",
+    "specificity": 0.85
+   },
+   "id": "f987fbc5302aad02d5ad95be76781189001dadc5716d6c8e424d79d0190fefb0",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "blocksandfiles:pinecone-2026-09-24",
+     "published": "2026-09-24",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffa5dab542f325ddb0e3fb6ad52db7207a95e3981ccea94aacc0d98ff1ca4d74",
+     "tier": "independent_reporting",
+     "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pinecone-systems-inc",
+   "valid_from": "2026-09-24",
+   "valid_to": null
+  }
+ ],
+ "denominator": 40,
+ "id": "reach-of-amazon.com-inc",
+ "method": "A company counts once if the ultimate parent is behind any of its documented hosts, owners or processors. Hosts the customer chooses are not counted. Companies with nothing documented stay in the denominator.",
+ "numerator": 19,
+ "population": "companies",
+ "population_detail": {
+  "meaning": "listed providers that are companies in their own right; products of a larger company (Google AI, Google Cloud, Firebase, Microsoft Azure, Microsoft Entra, Alibaba Qwen, Alibaba Cloud, SendGrid, Slack, Oracle Cloud) are excluded because a parent's ties say nothing about the product's own",
+  "members": [
+   "Adyen",
+   "Amazon Web Services",
+   "Anthropic",
+   "Block (Square)",
+   "Chroma",
+   "Clerk",
+   "Cloudflare",
+   "Cohere",
+   "CoreWeave",
+   "Databricks",
+   "Datadog",
+   "DeepSeek",
+   "Grafana Labs",
+   "Groq",
+   "Hugging Face",
+   "Meta (Llama)",
+   "Mistral AI",
+   "MongoDB Atlas",
+   "Moonshot AI",
+   "Neon",
+   "New Relic",
+   "Okta (Auth0)",
+   "OpenAI",
+   "PayPal",
+   "Pinecone",
+   "Plaid",
+   "PostHog",
+   "Qdrant",
+   "Resend",
+   "Segment",
+   "Sentry",
+   "Snowflake",
+   "Stripe",
+   "Supabase",
+   "Twilio",
+   "Upstash",
+   "Vercel",
+   "Weaviate",
+   "Zilliz",
+   "xAI"
+  ],
+  "size": 40
+ },
+ "providers": [
+  "Amazon Web Services",
+  "Anthropic",
+  "Chroma",
+  "Datadog",
+  "Hugging Face",
+  "New Relic",
+  "Okta (Auth0)",
+  "OpenAI",
+  "Pinecone",
+  "Plaid",
+  "PostHog",
+  "Resend",
+  "Sentry",
+  "Stripe",
+  "Supabase",
+  "Upstash",
+  "Vercel",
+  "Zilliz",
+  "xAI"
+ ],
+ "reproduce": "python3 tools/dispatch_analysis.py --as-of 2026-12-01 --evidence",
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "source_documents": "extracts: summaries returned by the fetch tool, hashed as saved. No claim is yet anchored to an archived primary document.",
+ "source_grade": {
+  "reported": 19
+ },
+ "statement": "Amazon.com, Inc. appears in the documented infrastructure, ownership or processing of 19 of 40 companies",
+ "unit": "providers"
+}

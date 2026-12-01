@@ -39,14 +39,14 @@ Status: verified at 0.90 or above, otherwise reported.
 
 Weights are set by hand and versioned. They are not tuned on data.
 
-## Sovereignty Fingerprint (method 0.1)
+## Sovereignty Fingerprint (method 0.2)
 
 Five dimensions from 0 to 100, with the arithmetic printed beside each, and "not scorable" where the data does not support a number.
 
 1. Geographic visibility: providers whose location the repository states, over all providers.
-2. Ownership transparency: providers the Atlas resolves to ultimate parents with a documented domicile, over all providers.
+2. Ownership transparency: among providers whose ownership has been researched, those whose owners are named by a source. Where the owners are domiciled is a jurisdiction question and lives in dimension 4, so a gap in the Atlas never lowers this score.
 3. Infrastructure independence: 100 times one minus the largest share of providers resting on one ultimate parent. Needs two providers with known infrastructure.
-4. Jurisdictional diversity: 100 times one minus the sum of squared shares of controlling jurisdictions.
+4. Jurisdictional diversity: 100 times one minus the sum of squared shares of controlling jurisdictions. Needs two providers whose owners and domicile the Atlas resolves; with one, it says not scorable instead of 0.
 5. Data flow visibility: geographic visibility weighted by the consequence of each provider's data.
 
 Counts shown beside it: providers, ultimate parents, jurisdictions.
@@ -90,3 +90,6 @@ The first 50 providers are listed in `living_atlas/data/atlas/targets.json` acro
 - Anthropic and Pinecone publish sub-processors on trust sites the fetch tool cannot read. Stripe, Auth0 and most private providers have ownership and governance not yet sourced.
 - Amazon and Microsoft domicile are read from mirrors of their filings.
 - The fetch tool returns summaries with short quotes. Extracts are labelled as such.
+
+
+Method 0.2 replaced 0.1 after a real repository showed ownership transparency at 0 for a provider whose owners are documented, because one owner's domicile had not been researched. That penalised the Atlas's gap, not the architecture.

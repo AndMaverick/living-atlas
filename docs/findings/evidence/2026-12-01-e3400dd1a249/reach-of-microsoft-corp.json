@@ -1,0 +1,429 @@
+{
+ "as_of": "2026-12-01",
+ "claims": [
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "DE,US",
+    "named_as": "Microsoft Corporation",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "0496c4703a135ef267475d55e5fa8f7c5d64dc0eda9475755c450e2b6f4b4061",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "entity_note": "named as OpenAI, L.L.C.; the Atlas treats it as the OpenAI group on the strength of the name",
+    "jurs": "US",
+    "named_as": "OpenAI, L.L.C.",
+    "purpose": "AI-backed services"
+   },
+   "id": "05ef0d5a87f14bb06d0f7c8c1e6f279443f7d3854024cf3336719b102eeb23b2",
+   "object": "org:databricks-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "databricks:subprocessor-list",
+     "published": "2026-06-09",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "1d100ec2d98f7954f78e0326f14580ca185aebceeea5f7266d2d24bfae41c763",
+     "tier": "contractual_disclosure",
+     "url": "https://www.databricks.com/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-06-09",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "independent reporting of support for the clouds, not a statement of where the service runs",
+    "specificity": 0.85
+   },
+   "id": "1e146f224364ffde567819b7724abfc73f4a9d5dc7128267f51835d20ddece60",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "blocksandfiles:pinecone-2026-09-24",
+     "published": "2026-09-24",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffa5dab542f325ddb0e3fb6ad52db7207a95e3981ccea94aacc0d98ff1ca4d74",
+     "tier": "independent_reporting",
+     "url": "https://www.blocksandfiles.com/ai-ml/2026/09/24/byoc-pinecone-vector-database-managed-service-expands-to-aws-azure-gcp/5298778"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:pinecone-systems-inc",
+   "valid_from": "2026-09-24",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the operating entity is named only as Stripe, LLC in the page footer",
+    "specificity": 0.9
+   },
+   "id": "5c8e66ea0fd54abd1d8fbf458f0d425ff686e4b66d3bd696d89246df5de4f0da",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "stripe:sub-processor-list",
+     "published": "2026-09-27",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ed0ec1b28299c1079545720d69183f787ac10246264d918a2fab74cd4f10fc20",
+     "tier": "contractual_disclosure",
+     "url": "https://stripe.com/en-be/legal/service-providers"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:stripe",
+   "valid_from": "2026-09-27",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "date is when the structure was announced",
+    "share": 0.26
+   },
+   "id": "6527ddb7e5b1f29aaa69cb4ee263fe13d3acc55098430117fc81c5cdcfa82476",
+   "object": "org:openai-group-pbc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:structure",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6fe5e009385634f4e6f492574f26c33703c1295bcb9551ea879b9e08f060876d",
+     "tier": "company_statement",
+     "url": "https://openai.com/our-structure"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-foundation",
+   "valid_from": "2025-10-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "spec_note": "the list names no single contracting entity",
+    "specificity": 0.9
+   },
+   "id": "7ac3c5219051b7b3f9fcb1e81a905a96bd63f869329f21e297687964dd9d45bb",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "datadog:sub-processor-list",
+     "published": "2026-11-20",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "559f90d745df22f5864f2a6dadab467547ec2df8b63a156b5eb11a82be41cfd0",
+     "tier": "contractual_disclosure",
+     "url": "https://datadoghq.com/ja/legal/subprocessors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:datadog-inc",
+   "valid_from": "2026-11-20",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "date_basis": "first observed, the page shows no date",
+    "named_as": "Microsoft Azure",
+    "spec_note": "named by short name or product; the entity appears only in the copyright line; the page shows no date",
+    "specificity": 0.9
+   },
+   "id": "7f4ab385764a31e491e953ddca1e801a61c6d81539694fd32a3796b093d0e5d3",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "newrelic:sub-processor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "ffdb8f77552dc9f425f8c9318567e40b69129a2a6ef83820061e990bb4d2031d",
+     "tier": "contractual_disclosure",
+     "url": "https://newrelic.com/sub-processors"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:new-relic-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "jurs": "US",
+    "named_as": "OpenAI",
+    "optional": "true",
+    "purpose": "optional AI feature",
+    "spec_note": "optional feature only",
+    "specificity": 0.85
+   },
+   "id": "8d436c986b7fbb5c5fabcd9bb4f419028f42f5d52581106f8a3b7c3a79bbfbf8",
+   "object": "org:grafana-labs",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "grafana:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+     "tier": "contractual_disclosure",
+     "url": "https://grafana.com/legal/list-of-subprocessors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "named_as": "OpenAI",
+    "purpose": "Generative AI services",
+    "spec_note": "the page names no Upstash entity and no date",
+    "specificity": 0.85
+   },
+   "id": "905ce9cefbfb5b458ef24672121e172bf99a0a9eaa3329ec20e45af85cb4f957",
+   "object": "org:upstash-inc",
+   "predicate": "subprocessor_of",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "upstash:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+     "tier": "contractual_disclosure",
+     "url": "https://upstash.com/trust/subprocessors.pdf"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "jurs": "US,IN",
+    "named_as": "Microsoft Azure",
+    "spec_note": "regions are given as groups such as EU and AP, and the fetch summary may be partial",
+    "specificity": 0.9
+   },
+   "id": "91b8b36b3a7245ac2f1521d76b11181522a450f923cc4e1e42b3fc40359194f4",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "zilliz:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:11:18Z",
+     "sha256": "14fcc662f60878f7d24321a2dd3c1147c9723a8c7fb3129c55a5eb7fa0068b64",
+     "tier": "contractual_disclosure",
+     "url": "https://zilliz.com/trust-center/subprocessors-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:zilliz",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "date is when the structure was announced",
+    "precision": "roughly",
+    "share": 0.27
+   },
+   "id": "c96150e8186ea0f401ac0a6111cd5765f2e0af5b2c7abcd964c3e0f335d97db9",
+   "object": "org:openai-group-pbc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:structure",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6fe5e009385634f4e6f492574f26c33703c1295bcb9551ea879b9e08f060876d",
+     "tier": "company_statement",
+     "url": "https://openai.com/our-structure"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:microsoft-corp",
+   "valid_from": "2025-10-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "named_as": "Microsoft Azure",
+    "spec_note": "named as infrastructure in the DPA, which says it is not a formal sub-processor list; no locations",
+    "specificity": 0.85
+   },
+   "id": "eaf0bab29e109c65fbedd4de67a26d890c79a488f9030de9654e435426a9d774",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "vercel:dpa",
+     "published": "2026-03-17",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5f4edcbbbf523d0ba6c44b1d9eb4563781881990683b5005c7ec71356263c8d0",
+     "tier": "contractual_disclosure",
+     "url": "https://vercel.com/legal/dpa"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:vercel-inc",
+   "valid_from": "2026-03-17",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "eb4289c394b91cb4f5f10028ac6be38f654e32d0c391cfedd5c5ae64002e722f",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  }
+ ],
+ "denominator": 40,
+ "id": "reach-of-microsoft-corp",
+ "method": "A company counts once if the ultimate parent is behind any of its documented hosts, owners or processors. Hosts the customer chooses are not counted. Companies with nothing documented stay in the denominator.",
+ "numerator": 11,
+ "population": "companies",
+ "population_detail": {
+  "meaning": "listed providers that are companies in their own right; products of a larger company (Google AI, Google Cloud, Firebase, Microsoft Azure, Microsoft Entra, Alibaba Qwen, Alibaba Cloud, SendGrid, Slack, Oracle Cloud) are excluded because a parent's ties say nothing about the product's own",
+  "members": [
+   "Adyen",
+   "Amazon Web Services",
+   "Anthropic",
+   "Block (Square)",
+   "Chroma",
+   "Clerk",
+   "Cloudflare",
+   "Cohere",
+   "CoreWeave",
+   "Databricks",
+   "Datadog",
+   "DeepSeek",
+   "Grafana Labs",
+   "Groq",
+   "Hugging Face",
+   "Meta (Llama)",
+   "Mistral AI",
+   "MongoDB Atlas",
+   "Moonshot AI",
+   "Neon",
+   "New Relic",
+   "Okta (Auth0)",
+   "OpenAI",
+   "PayPal",
+   "Pinecone",
+   "Plaid",
+   "PostHog",
+   "Qdrant",
+   "Resend",
+   "Segment",
+   "Sentry",
+   "Snowflake",
+   "Stripe",
+   "Supabase",
+   "Twilio",
+   "Upstash",
+   "Vercel",
+   "Weaviate",
+   "Zilliz",
+   "xAI"
+  ],
+  "size": 40
+ },
+ "providers": [
+  "Anthropic",
+  "Databricks",
+  "Datadog",
+  "Grafana Labs",
+  "New Relic",
+  "OpenAI",
+  "Pinecone",
+  "Stripe",
+  "Upstash",
+  "Vercel",
+  "Zilliz"
+ ],
+ "reproduce": "python3 tools/dispatch_analysis.py --as-of 2026-12-01 --evidence",
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "source_documents": "extracts: summaries returned by the fetch tool, hashed as saved. No claim is yet anchored to an archived primary document.",
+ "source_grade": {
+  "reported": 13
+ },
+ "statement": "Microsoft Corporation appears in the documented infrastructure, ownership or processing of 11 of 40 companies",
+ "unit": "providers"
+}

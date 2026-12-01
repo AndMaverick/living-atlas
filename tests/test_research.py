@@ -142,3 +142,11 @@ def test_dispatch_analysis_counts_only_documented_providers():
     model = res["diversification"]["model"]
     assert model["documented"] + len(model["undocumented"]) == model["providers"]
     assert not any(j.startswith("jur:") for j in res["jurisdictions"]["outside_us"])
+
+
+def test_every_mapped_provider_points_at_an_organization_the_targets_know():
+    from living_atlas.exposure import VENDOR_ORG
+    targets = {t["org"] for t in json.load(open(os.path.join(os.path.dirname(dz.__file__), "data", "atlas", "targets.json")))["targets"]}
+    atlas_orgs = {c.subject for c in load_atlas().all_claims()} | {c.object for c in load_atlas().all_claims()}
+    unknown = {v: o for v, o in VENDOR_ORG.items() if o not in targets and o not in atlas_orgs}
+    assert not unknown, unknown

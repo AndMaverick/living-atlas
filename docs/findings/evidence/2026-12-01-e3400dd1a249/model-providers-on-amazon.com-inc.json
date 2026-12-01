@@ -1,0 +1,172 @@
+{
+ "as_of": "2026-12-01",
+ "claims": [
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "from a privacy policy effective March 2023",
+    "specificity": 0.85
+   },
+   "id": "0c78943500acf4e4d95aedf10ab10d580df0e4b3c99b3eb3105d59871034fa2b",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "1c9f9c91f972878b995a12deba9daa7113f6d13da4bdfe16e6c487d9edf42f07",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a significant subsidiary; the start of ownership is not stated, date is the period of the annual report",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "3fdc0bc80f26c9c360e8a6b42c0b7b16632e47842766c17fc341b99cca6ddbbe",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "amazon.com:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "8118ff1542275ea9b830189f90e4be7bc3ba83abe54a007545c92307e4607615",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:amazon.com-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "AWS",
+    "spec_note": "the page names no publishing entity and carries no date",
+    "specificity": 0.9
+   },
+   "id": "509195a61fa62cdeae12a45cb38b7154af6fcd3d3cc6b550225ea4468b3079d4",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "xai:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "3fbf77a1dfeb41f522b200e7e163cfe344cc88eea5344976de2ed4e983434fd0",
+     "tier": "contractual_disclosure",
+     "url": "https://x.ai/legal/subprocessor-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:x-ai",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "d693aca96313763b8164fe3f4fa015dd246bba30d65fc17ca134298325798058",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  }
+ ],
+ "denominator": 5,
+ "id": "model-providers-on-amazon.com-inc",
+ "method": "A provider counts if any documented host resolves to this ultimate parent.",
+ "numerator": 4,
+ "population": "model_documented",
+ "population_detail": {
+  "meaning": "model providers with documented infrastructure, out of 10 model providers listed",
+  "members": [
+   "Anthropic",
+   "Cohere",
+   "Hugging Face",
+   "OpenAI",
+   "xAI"
+  ],
+  "size": 5
+ },
+ "providers": [
+  "Anthropic",
+  "Hugging Face",
+  "OpenAI",
+  "xAI"
+ ],
+ "reproduce": "python3 tools/dispatch_analysis.py --as-of 2026-12-01 --evidence",
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "source_documents": "extracts: summaries returned by the fetch tool, hashed as saved. No claim is yet anchored to an archived primary document.",
+ "source_grade": {
+  "reported": 5
+ },
+ "statement": "4 of 5 model providers with documented infrastructure document Amazon.com, Inc. among their hosts",
+ "unit": "providers"
+}

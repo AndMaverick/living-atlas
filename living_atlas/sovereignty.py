@@ -25,7 +25,7 @@ from .exposure import VENDOR_ORG, org_label, placed_by_vendor, vendors_in
 from .findings import CLASS_BASE, MODEL_VENDORS, VECTOR_VENDORS, Report, _consequence, signals
 from .store import Atlas, ultimate_parents
 
-VERSION = "0.1"
+VERSION = "0.2"
 
 
 @dataclass(frozen=True)
@@ -102,9 +102,9 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
     notes = dz.load()
     studied = [v for v in names if VENDOR_ORG.get(v) and dz.states(atlas, VENDOR_ORG[v], as_of, notes.get(VENDOR_ORG[v]))["ownership"][0] in ("documented", "not_disclosed")]
     if studied:
-        k = sum(1 for v in studied if v in resolved)
+        k = sum(1 for v in studied if dz.states(atlas, VENDOR_ORG[v], as_of, notes.get(VENDOR_ORG[v]))["ownership"][0] == "documented")
         dims.append(Dimension("ownership", "Ownership transparency", _pct(k, len(studied)),
-                              f"of {len(studied)} provider{'s' if len(studied) != 1 else ''} with researched ownership, {k} {'resolves' if k == 1 else 'resolve'} to ultimate parents with a documented domicile"))
+                              f"of {len(studied)} provider{'s' if len(studied) != 1 else ''} with researched ownership, {k} {'has' if k == 1 else 'have'} owners named by a source"))
     else:
         dims.append(Dimension("ownership", "Ownership transparency", None, "no provider here has had its ownership researched yet"))
     # 3 infrastructure independence
@@ -120,7 +120,7 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
         dims.append(Dimension("infrastructure", "Infrastructure independence", None,
                               f"needs two providers with known infrastructure, the Atlas has {len(infra_of)}"))
     # 4 jurisdictional diversity
-    if juris_of:
+    if len(juris_of) >= 2:
         share: dict = {}
         for v, js in juris_of.items():
             for j in js:
@@ -130,7 +130,8 @@ def compute(report: Report, evidence: tuple, atlas: Atlas, as_of: str) -> Finger
         dims.append(Dimension("jurisdictions", "Jurisdictional diversity", int(round(100 * simpson)),
                               f"the {len(juris_of)} provider{'s' if len(juris_of) != 1 else ''} the Atlas resolves {'sits' if len(juris_of) == 1 else 'sit'} under {len(share)} jurisdiction{'s' if len(share) != 1 else ''}"))
     else:
-        dims.append(Dimension("jurisdictions", "Jurisdictional diversity", None, "the Atlas resolves no providers yet"))
+        dims.append(Dimension("jurisdictions", "Jurisdictional diversity", None,
+                              f"needs two providers whose owners and domicile the Atlas resolves, it resolves {len(juris_of)}"))
     # 5 data flow visibility
     if n:
         total_w = seen_w = 0.0

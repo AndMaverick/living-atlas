@@ -1,0 +1,435 @@
+{
+ "as_of": "2026-12-01",
+ "claims": [
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "DE,US",
+    "named_as": "Microsoft Corporation",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "0496c4703a135ef267475d55e5fa8f7c5d64dc0eda9475755c450e2b6f4b4061",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "from a privacy policy effective March 2023",
+    "specificity": 0.85
+   },
+   "id": "0c78943500acf4e4d95aedf10ab10d580df0e4b3c99b3eb3105d59871034fa2b",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "1c9f9c91f972878b995a12deba9daa7113f6d13da4bdfe16e6c487d9edf42f07",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a significant subsidiary; the start of ownership is not stated, date is the period of the annual report",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "3fdc0bc80f26c9c360e8a6b42c0b7b16632e47842766c17fc341b99cca6ddbbe",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "amazon.com:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "8118ff1542275ea9b830189f90e4be7bc3ba83abe54a007545c92307e4607615",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231xex211.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:amazon.com-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "AWS",
+    "spec_note": "the page names no publishing entity and carries no date",
+    "specificity": 0.9
+   },
+   "id": "509195a61fa62cdeae12a45cb38b7154af6fcd3d3cc6b550225ea4468b3079d4",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "xai:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:13:39Z",
+     "sha256": "3fbf77a1dfeb41f522b200e7e163cfe344cc88eea5344976de2ed4e983434fd0",
+     "tier": "contractual_disclosure",
+     "url": "https://x.ai/legal/subprocessor-list"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:x-ai",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Google Cloud",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "71958fb68d6b70761cfb81372a850d298689ef889d32ed6786bc7f1cc49cc597",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cohere-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "FI,SG",
+    "named_as": "Google Cloud Platform",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "86dc0a9205e9b776211a23b125f7f9a933ed5067a31d42e413e5bb25a7d325fb",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a subsidiary as of the date stated; the start of ownership is not stated",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "c337a622c0f2a79bd5dfb88fb94f765d3160a236484a8c2e0c7ebaf5e617da41",
+   "object": "org:google-llc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "alphabet:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6547d25c76aa61a8bf1f02c79e061668f5fab783b97d194c02d4f325d0a37229",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/googexhibit2101q42025.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:alphabet-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "US",
+    "named_as": "Amazon Web Services, Inc.",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "d693aca96313763b8164fe3f4fa015dd246bba30d65fc17ca134298325798058",
+   "object": "org:amazon-web-services-inc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "jurs": "US",
+    "named_as": "Google Cloud Platform",
+    "spec_note": "from a privacy policy effective March 2023; EMEA is not a country",
+    "specificity": 0.85
+   },
+   "id": "e4fbf7a5765d7e5d6fccda2e3bc66ff02475d740ad1cf688e9a45b71eee2db80",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "e861018ac7dd0231d4adeb4fe2b61eef959643c39aded2a0cfc82d50d159b265",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "eb4289c394b91cb4f5f10028ac6be38f654e32d0c391cfedd5c5ae64002e722f",
+   "object": "org:microsoft-corp",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  }
+ ],
+ "denominator": 10,
+ "id": "model-pairs-sharing-a-parent",
+ "method": "Each provider's documented hosts are resolved to ultimate parents through ownership claims. A pair counts if the two sets intersect. Hosts the customer chooses are excluded. Providers with no documented infrastructure are not in the population.",
+ "numerator": 9,
+ "pairs": [
+  [
+   "OpenAI",
+   "Anthropic",
+   [
+    "org:alphabet-inc",
+    "org:amazon.com-inc",
+    "org:microsoft-corp"
+   ]
+  ],
+  [
+   "OpenAI",
+   "Cohere",
+   [
+    "org:alphabet-inc"
+   ]
+  ],
+  [
+   "OpenAI",
+   "xAI",
+   [
+    "org:amazon.com-inc"
+   ]
+  ],
+  [
+   "OpenAI",
+   "Hugging Face",
+   [
+    "org:alphabet-inc",
+    "org:amazon.com-inc"
+   ]
+  ],
+  [
+   "Anthropic",
+   "Cohere",
+   [
+    "org:alphabet-inc"
+   ]
+  ],
+  [
+   "Anthropic",
+   "xAI",
+   [
+    "org:amazon.com-inc"
+   ]
+  ],
+  [
+   "Anthropic",
+   "Hugging Face",
+   [
+    "org:alphabet-inc",
+    "org:amazon.com-inc"
+   ]
+  ],
+  [
+   "Cohere",
+   "xAI",
+   []
+  ],
+  [
+   "Cohere",
+   "Hugging Face",
+   [
+    "org:alphabet-inc"
+   ]
+  ],
+  [
+   "xAI",
+   "Hugging Face",
+   [
+    "org:amazon.com-inc"
+   ]
+  ]
+ ],
+ "population": "model_documented",
+ "population_detail": {
+  "meaning": "model providers with documented infrastructure, out of 10 model providers listed",
+  "members": [
+   "Anthropic",
+   "Cohere",
+   "Hugging Face",
+   "OpenAI",
+   "xAI"
+  ],
+  "size": 5
+ },
+ "reproduce": "python3 tools/dispatch_analysis.py --as-of 2026-12-01 --evidence",
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "source_documents": "extracts: summaries returned by the fetch tool, hashed as saved. No claim is yet anchored to an archived primary document.",
+ "source_grade": {
+  "reported": 12
+ },
+ "statement": "9 of 10 pairs of model providers with documented infrastructure share at least one ultimate parent among their documented hosts",
+ "unit": "pairs"
+}

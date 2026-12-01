@@ -1,0 +1,175 @@
+{
+ "as_of": "2026-12-01",
+ "claims": [
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "stated",
+    "jurs": "US",
+    "named_as": "Google Cloud",
+    "spec_note": "page shows a partial list or a summary of the table",
+    "specificity": 0.85
+   },
+   "id": "71958fb68d6b70761cfb81372a850d298689ef889d32ed6786bc7f1cc49cc597",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "cohere:subprocessor-list",
+     "published": "",
+     "retrieved_at": "2026-12-01T07:14:03Z",
+     "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
+     "tier": "contractual_disclosure",
+     "url": "https://trustcenter.cohere.com"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:cohere-inc",
+   "valid_from": "2026-12-01",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "entity_note": "the list is headed OpenAI; the operating entity is not named",
+    "jurs": "FI,SG",
+    "named_as": "Google Cloud Platform",
+    "spec_note": "location list may be partial",
+    "specificity": 0.9
+   },
+   "id": "86dc0a9205e9b776211a23b125f7f9a933ed5067a31d42e413e5bb25a7d325fb",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "openai:sub-processor-list",
+     "published": "2026-10-14",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "0205d41c747e07279cd0403c9aedbef5dd7eead032c9692a80f9f082213f3528",
+     "tier": "contractual_disclosure",
+     "url": "https://openai.com/policies/sub-processor-list/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:openai-group-pbc",
+   "valid_from": "2026-10-14",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "basis": "listed as a subsidiary as of the date stated; the start of ownership is not stated",
+    "spec_note": "start of ownership not stated",
+    "specificity": 0.85
+   },
+   "id": "c337a622c0f2a79bd5dfb88fb94f765d3160a236484a8c2e0c7ebaf5e617da41",
+   "object": "org:google-llc",
+   "predicate": "owns",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "alphabet:fy2025-annual-report",
+     "published": "",
+     "retrieved_at": "2026-12-01T06:40:00Z",
+     "sha256": "6547d25c76aa61a8bf1f02c79e061668f5fab783b97d194c02d4f325d0a37229",
+     "tier": "regulatory_filing",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/googexhibit2101q42025.htm"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:alphabet-inc",
+   "valid_from": "2025-12-31",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "alias_basis": "Google LLC (Google Cloud Platform) on sentry.io/legal/subprocessors",
+    "coverage": "partial",
+    "jurs": "US",
+    "named_as": "Google Cloud Platform",
+    "spec_note": "from a privacy policy effective March 2023; EMEA is not a country",
+    "specificity": 0.85
+   },
+   "id": "e4fbf7a5765d7e5d6fccda2e3bc66ff02475d740ad1cf688e9a45b71eee2db80",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "huggingface:privacy-policy",
+     "published": "2023-03-28",
+     "retrieved_at": "2026-12-01T07:18:02Z",
+     "sha256": "5bc8ebfe828b420521a2eb7de3e6b27341d510b485e524ff84144e0608419c12",
+     "tier": "official_documentation",
+     "url": "https://huggingface.co/privacy"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:hugging-face-inc",
+   "valid_from": "2023-03-28",
+   "valid_to": null
+  },
+  {
+   "attrs": {
+    "coverage": "stated",
+    "spec_note": "a model generated summary on a third party page; the company's own list was not read",
+    "specificity": 0.8
+   },
+   "id": "e861018ac7dd0231d4adeb4fe2b61eef959643c39aded2a0cfc82d50d159b265",
+   "object": "org:google-llc",
+   "predicate": "runs_on",
+   "recorded_at": "2026-12-01T07:18:42Z",
+   "sources": [
+    {
+     "hash_of": "extract",
+     "origin": "conductatlas:anthropic-sub-processors",
+     "published": "2026-10-15",
+     "retrieved_at": "2026-12-01T07:00:00Z",
+     "sha256": "c86e6170a6c4acb35a4b76fa761ab9aed92178adae49bb19e007e199a879c849",
+     "tier": "independent_reporting",
+     "url": "https://conductatlas.com/platform/anthropic/anthropic-sub-processors/"
+    }
+   ],
+   "status": "reported",
+   "subject": "org:anthropic",
+   "valid_from": "2026-10-15",
+   "valid_to": null
+  }
+ ],
+ "denominator": 5,
+ "id": "model-providers-on-alphabet-inc",
+ "method": "A provider counts if any documented host resolves to this ultimate parent.",
+ "numerator": 4,
+ "population": "model_documented",
+ "population_detail": {
+  "meaning": "model providers with documented infrastructure, out of 10 model providers listed",
+  "members": [
+   "Anthropic",
+   "Cohere",
+   "Hugging Face",
+   "OpenAI",
+   "xAI"
+  ],
+  "size": 5
+ },
+ "providers": [
+  "Anthropic",
+  "Cohere",
+  "Hugging Face",
+  "OpenAI"
+ ],
+ "reproduce": "python3 tools/dispatch_analysis.py --as-of 2026-12-01 --evidence",
+ "snapshot": "2026-12-01-e3400dd1a249",
+ "source_documents": "extracts: summaries returned by the fetch tool, hashed as saved. No claim is yet anchored to an archived primary document.",
+ "source_grade": {
+  "reported": 5
+ },
+ "statement": "4 of 5 model providers with documented infrastructure document Alphabet Inc. among their hosts",
+ "unit": "providers"
+}

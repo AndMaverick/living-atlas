@@ -63,6 +63,13 @@ def _map(args) -> int:
     return 0
 
 
+def _ordered(exp) -> list:
+    """The shared dependency first, then who owns whom, then the rest."""
+    d = describe(exp)
+    lead = [l for l in d if l.startswith("Different ")]
+    return lead + list(exp.lineage) + [l for l in d if l not in lead]
+
+
 def _categories(evidence) -> dict:
     from .sovereignty import category_of
     return {v: category_of(v, evidence) for v in vendors_in(evidence)}
@@ -103,13 +110,13 @@ def _exposure(args) -> int:
     if args.json:
         print(json.dumps({
             "as_of": exp.as_of, "snapshot": snap.id, "placed": list(exp.placed), "unknown": list(exp.unknown),
-            "lines": list(exp.lineage) + describe(exp),
+            "lines": _ordered(exp),
             "vendors": [{"name": v.name, "behind": [org_label(p) for p in v.parents],
                          "hosts": [{"org": org_label(h.org), "data_locations": list(h.jurs), "coverage": h.coverage, "status": h.status, "claim": h.claim[:12]} for h in v.hosts]}
                         for v in exp.vendors],
         }, indent=2))
         return 0
-    lines = list(exp.lineage) + describe(exp)
+    lines = _ordered(exp)
     print(f"Who stands behind these providers, as of {exp.as_of}")
     for l in lines or ["Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction."]:
         print(f"  {l}")

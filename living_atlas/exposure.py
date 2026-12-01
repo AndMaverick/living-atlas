@@ -27,6 +27,12 @@ VENDOR_ORG = {
     "Stripe": "org:stripe", "Datadog": "org:datadog-inc", "New Relic": "org:new-relic-inc", "Supabase": "org:supabase-inc",
     "Resend": "org:resend", "Okta": "org:okta-inc", "Auth0": "org:auth0-llc",
     "Cohere": "org:cohere-inc", "Weaviate": "org:weaviate-bv", "Zilliz": "org:zilliz",
+    "Mistral": "org:mistral-ai", "Groq": "org:groq-inc", "DeepSeek": "org:deepseek", "Moonshot": "org:moonshot-ai",
+    "Hugging Face": "org:hugging-face-inc", "Qdrant": "org:qdrant-solutions", "Vercel": "org:vercel-inc", "PayPal": "org:paypal-holdings-inc",
+    "xAI": "org:x-ai", "Upstash": "org:upstash-inc",
+    # products of a larger company, mapped to that company as targets.json records them
+    "Google AI": "org:google-llc", "Firebase": "org:google-llc", "Microsoft Entra": "org:microsoft-corp", "Alibaba Qwen": "org:alibaba-group",
+    "SendGrid": "org:twilio-inc", "Slack": "org:salesforce-inc", "Salesforce": "org:salesforce-inc",
 }
 
 
@@ -48,7 +54,10 @@ NAMES = {
     "org:amazon-internet-services-private-limited": "Amazon Internet Services Private Limited", "org:databricks-inc": "Databricks, Inc.",
     "org:datadog-inc": "Datadog, Inc.", "org:okta-inc": "Okta, Inc.", "org:auth0-llc": "Auth0, LLC", "org:mongodb-inc": "MongoDB, Inc.",
     "org:supabase-inc": "Supabase, Inc.", "org:fly-io-inc": "Fly.io, Inc.", "org:vercel-inc": "Vercel, Inc.", "org:upstash-inc": "Upstash, Inc.",
-    "org:resend": "Resend", "org:cohere-inc": "Cohere", "org:weaviate-bv": "Weaviate B.V.", "org:zilliz": "Zilliz", "org:chroma": "Chroma",
+    "org:resend": "Resend", "org:cohere-inc": "Cohere", "org:mistral-ai": "Mistral AI", "org:groq-inc": "Groq", "org:deepseek": "DeepSeek", "org:moonshot-ai": "Moonshot AI",
+    "org:hugging-face-inc": "Hugging Face, Inc.", "org:qdrant-solutions": "Qdrant Solutions GmbH", "org:x-ai": "xAI", "org:alibaba-group": "Alibaba Group Holding Limited",
+    "org:grafana-labs": "Grafana Labs", "org:adyen-nv": "Adyen N.V.", "org:plaid-inc": "Plaid Inc.", "org:t-rowe-price-group-inc": "T. Rowe Price Group, Inc.",
+    "org:ovhcloud": "OVHcloud", "org:hugging-face-sas": "Hugging Face, SAS", "org:weaviate-bv": "Weaviate B.V.", "org:zilliz": "Zilliz", "org:chroma": "Chroma",
     "org:oracle-corp": "Oracle Corporation", "org:meta-platforms-inc": "Meta Platforms, Inc.", "org:paypal-holdings-inc": "PayPal Holdings, Inc.",
     "org:block-inc": "Block, Inc.", "org:salesforce-inc": "Salesforce, Inc.", "org:slack-technologies-inc": "Slack Technologies, Inc.", "org:planetscale-inc": "PlanetScale, Inc.", "org:new-relic-inc": "New Relic, Inc.", "org:fastly-inc": "Fastly",
     "org:workos-inc": "WorkOS, Inc.", "org:merge-api-inc": "Merge API, Inc.", "org:cloudflare-ltd": "Cloudflare, Ltd.",
@@ -374,6 +383,7 @@ def describe(exp: Exposure) -> list:
     for j in exp.outside:
         who = sorted({r.vendor for r in exp.reach if r.jur == j})
         lines.append(f"{_list(who)} {'is' if len(who) == 1 else 'are'} tied to {jur_label(j)}, where this repository states no location.")
+    lines.sort(key=lambda l: not l.startswith("Different "))  # the shared dependency leads; stable for the rest
     return lines
 
 

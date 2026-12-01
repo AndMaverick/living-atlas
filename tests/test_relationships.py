@@ -123,7 +123,7 @@ def test_cli_sphere_fingerprint_and_coverage(tmp_path, capsys):
     capsys.readouterr()
     assert main(["fingerprint", str(tmp_path), "--as-of", "2026-12-01", "--json"]) == 0
     fp = json.loads(capsys.readouterr().out)
-    assert fp["method"] == "0.1" and len(fp["dimensions"]) == 5 and fp["providers"] == 2
+    assert fp["method"] == "0.2" and len(fp["dimensions"]) == 5 and fp["providers"] == 2
     assert main(["coverage", "--json"]) == 0
     cov = json.loads(capsys.readouterr().out)
     assert len(cov["providers"]) == 50 and cov["documented"] > 0 and cov["researched"] >= cov["documented"]
