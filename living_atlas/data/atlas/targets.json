@@ -1,0 +1,265 @@
+{
+ "version": "0.1",
+ "note": "The first 50 providers to document in full. Each needs all five relationships documented before the list grows. A product that belongs to a larger company shows ~ where only the parent company is documented, since a parent's ownership says nothing about the product's own infrastructure or processing.",
+ "targets": [
+  {
+   "name": "OpenAI",
+   "category": "model",
+   "org": "org:openai-group-pbc"
+  },
+  {
+   "name": "Anthropic",
+   "category": "model",
+   "org": "org:anthropic-pbc"
+  },
+  {
+   "name": "Google AI (Gemini)",
+   "category": "model",
+   "org": "org:google-llc",
+   "product_of_org": true
+  },
+  {
+   "name": "Mistral AI",
+   "category": "model",
+   "org": "org:mistral-ai"
+  },
+  {
+   "name": "Cohere",
+   "category": "model",
+   "org": "org:cohere-inc"
+  },
+  {
+   "name": "Meta (Llama)",
+   "category": "model",
+   "org": "org:meta-platforms-inc"
+  },
+  {
+   "name": "xAI",
+   "category": "model",
+   "org": "org:x-ai"
+  },
+  {
+   "name": "DeepSeek",
+   "category": "model",
+   "org": "org:deepseek"
+  },
+  {
+   "name": "Moonshot AI",
+   "category": "model",
+   "org": "org:moonshot-ai"
+  },
+  {
+   "name": "Alibaba Qwen",
+   "category": "model",
+   "org": "org:alibaba-group",
+   "product_of_org": true
+  },
+  {
+   "name": "Groq",
+   "category": "model",
+   "org": "org:groq-inc"
+  },
+  {
+   "name": "Hugging Face",
+   "category": "model",
+   "org": "org:hugging-face-inc"
+  },
+  {
+   "name": "Amazon Web Services",
+   "category": "cloud",
+   "org": "org:amazon-web-services-inc"
+  },
+  {
+   "name": "Microsoft Azure",
+   "category": "cloud",
+   "org": "org:microsoft-corp",
+   "product_of_org": true
+  },
+  {
+   "name": "Google Cloud",
+   "category": "cloud",
+   "org": "org:google-llc",
+   "product_of_org": true
+  },
+  {
+   "name": "Oracle Cloud",
+   "category": "cloud",
+   "org": "org:oracle-cloud-infrastructure"
+  },
+  {
+   "name": "CoreWeave",
+   "category": "cloud",
+   "org": "org:coreweave-inc"
+  },
+  {
+   "name": "Cloudflare",
+   "category": "cloud",
+   "org": "org:cloudflare-inc"
+  },
+  {
+   "name": "Alibaba Cloud",
+   "category": "cloud",
+   "org": "org:alibaba-group",
+   "product_of_org": true
+  },
+  {
+   "name": "Vercel",
+   "category": "cloud",
+   "org": "org:vercel-inc"
+  },
+  {
+   "name": "Pinecone",
+   "category": "vector",
+   "org": "org:pinecone-systems-inc"
+  },
+  {
+   "name": "Weaviate",
+   "category": "vector",
+   "org": "org:weaviate-bv"
+  },
+  {
+   "name": "Qdrant",
+   "category": "vector",
+   "org": "org:qdrant-solutions"
+  },
+  {
+   "name": "Zilliz",
+   "category": "vector",
+   "org": "org:zilliz"
+  },
+  {
+   "name": "Chroma",
+   "category": "vector",
+   "org": "org:chroma"
+  },
+  {
+   "name": "Stripe",
+   "category": "payments",
+   "org": "org:stripe-inc"
+  },
+  {
+   "name": "PayPal",
+   "category": "payments",
+   "org": "org:paypal-holdings-inc"
+  },
+  {
+   "name": "Adyen",
+   "category": "payments",
+   "org": "org:adyen-nv"
+  },
+  {
+   "name": "Block (Square)",
+   "category": "payments",
+   "org": "org:block-inc"
+  },
+  {
+   "name": "Plaid",
+   "category": "payments",
+   "org": "org:plaid-inc"
+  },
+  {
+   "name": "Okta (Auth0)",
+   "category": "identity",
+   "org": "org:okta-inc"
+  },
+  {
+   "name": "Microsoft Entra",
+   "category": "identity",
+   "org": "org:microsoft-corp",
+   "product_of_org": true
+  },
+  {
+   "name": "Clerk",
+   "category": "identity",
+   "org": "org:clerk"
+  },
+  {
+   "name": "Firebase",
+   "category": "identity",
+   "org": "org:google-llc",
+   "product_of_org": true
+  },
+  {
+   "name": "Datadog",
+   "category": "observability",
+   "org": "org:datadog-inc"
+  },
+  {
+   "name": "Sentry",
+   "category": "observability",
+   "org": "org:sentry"
+  },
+  {
+   "name": "New Relic",
+   "category": "observability",
+   "org": "org:new-relic-inc"
+  },
+  {
+   "name": "PostHog",
+   "category": "observability",
+   "org": "org:posthog-inc"
+  },
+  {
+   "name": "Segment",
+   "category": "observability",
+   "org": "org:segment-io-inc"
+  },
+  {
+   "name": "Grafana Labs",
+   "category": "observability",
+   "org": "org:grafana-labs"
+  },
+  {
+   "name": "Supabase",
+   "category": "data",
+   "org": "org:supabase-inc"
+  },
+  {
+   "name": "Snowflake",
+   "category": "data",
+   "org": "org:snowflake-inc"
+  },
+  {
+   "name": "Databricks",
+   "category": "data",
+   "org": "org:databricks-inc"
+  },
+  {
+   "name": "MongoDB Atlas",
+   "category": "data",
+   "org": "org:mongodb-inc"
+  },
+  {
+   "name": "Neon",
+   "category": "data",
+   "org": "org:neon"
+  },
+  {
+   "name": "Upstash",
+   "category": "data",
+   "org": "org:upstash"
+  },
+  {
+   "name": "Twilio",
+   "category": "comms",
+   "org": "org:twilio-inc"
+  },
+  {
+   "name": "SendGrid",
+   "category": "comms",
+   "org": "org:twilio-inc",
+   "product_of_org": true
+  },
+  {
+   "name": "Resend",
+   "category": "comms",
+   "org": "org:resend"
+  },
+  {
+   "name": "Slack",
+   "category": "comms",
+   "org": "org:salesforce-inc",
+   "product_of_org": true
+  }
+ ]
+}

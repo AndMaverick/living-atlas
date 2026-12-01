@@ -1,0 +1,18 @@
+source: https://openai.com/policies/sub-processor-list/
+retrieved_at: 2026-12-01T06:55:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: List every sub-processor whose purpose is NOT cloud infrastructure, as: entity name in quotation marks, purpose in quotation marks, location(s) in quotation marks. Use only exact words from the table. Also give the name of the OpenAI entity the list applies to if stated, in quotation marks.
+---
+- **"Cloudflare, Ltd."**, **"Content delivery network provider"**, **"Processing is performed at the data center that is closest to the End User."**
+- **"Cloudflare, Ltd."**, **"Web Hosting"**, **"United States"**
+- **"Snowflake, Inc."**, **"Data warehousing"**, **"United States"**
+- **"TaskUs, LLC"**, **"Customer support"**, **"Moderation of content"**, **"Moderation of GPTs"**, **"Philippines"**
+- **"Salesforce"**, **"Customer support"**, **"Australia"**, **"Brazil"**, **"Canada"**, **"France"**, **"Germany"**, **"India"**, **"Indonesia"**, **"Ireland"**, **"Italy"**, **"Japan"**, **"Singapore"**, **"South Africa"**, **"South Korea"**, **"Sweden"**, **"Switzerland"**, **"The Netherlands"**, **"United Arab Emirates"**, **"United Kingdom"**, **"United States"**
+- **"Pylon Labs"**, **"Customer support"**, **"United States"**
+- **"Accenture International Limited"**, **"Customer support"**, **"Moderation of content"**, **"United States"**, **"Canada"**, **"Philippines"**
+- **"Fivetran, Inc."**, **"ETL provider"**, **"United States"**
+- **"Cinder Technologies, Inc."**, **"Platform for content moderation"**, **"Platform for moderation of GPTs"**, **"United States"**
+- **"WorkOS, Inc."**, **"Cross-domain identity management"**, **"United States"**
+- **"Merge API, Inc."**, **"Infrastructure management"**, **"Australia"**, **"Canada"**, **"France"**, **"India"**, **"Ireland"**, **"Japan"**, **"Singapore"**, **"South Korea"**, **"Sweden"**, **"United Kingdom"**, **"United States"**
+
+No single OpenAI entity is named as the entity this list applies to.

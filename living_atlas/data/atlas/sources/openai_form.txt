@@ -1,0 +1,12 @@
+source: https://openai.com/our-structure
+retrieved_at: 2026-12-01T06:55:00Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: Give short exact quotes in quotation marks (each under 120 characters) that state the legal form and state of incorporation of OpenAI Group PBC, and the legal form and state of the OpenAI Foundation. If not stated, say so. Do not paraphrase inside quotation marks.
+---
+**OpenAI Group PBC**
+- **Legal form:** The page calls it a public benefit corporation: "The for-profit is now a public benefit corporation, called OpenAI Group PBC"
+- **State of incorporation:** Not stated.
+
+**OpenAI Foundation**
+- **Legal form:** The page describes it only as the successor to the nonprofit: "The nonprofit is now the OpenAI Foundation." It also says "OpenAI was founded in 2015 as a nonprofit." No more specific legal form is given.
+- **State of incorporation:** Not stated.

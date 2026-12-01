@@ -20,8 +20,23 @@ PREDICATES = {
     "operates": ("org", "region"),
     "sits_in": ("region", "jur"),
     "processes_in": ("service", "region"),
-    "subprocessor_of": ("org", "org"),
+    "subprocessor_of": ("org", "org"),   # processing: handles customer data for
+    "governs": ("org", "org"),           # governance: holds decision making authority over
+    "runs_on": ("org", "org"),           # infrastructure: whose computing infrastructure supports it
 }
+
+# The five relationships a customer can query on their own. Jurisdiction has three predicates.
+RELATIONSHIPS = {
+    "ownership": ("owns",),
+    "governance": ("governs",),
+    "infrastructure": ("runs_on",),
+    "processing": ("subprocessor_of",),
+    "jurisdiction": ("domiciled_in", "operates", "sits_in", "processes_in"),
+}
+
+# How a source came to be, in descending authority. The weights live in evidence.py.
+TIERS = ("regulatory_filing", "corporate_registry", "contractual_disclosure", "regulatory_filing_mirror",
+         "official_documentation", "company_statement", "independent_reporting")
 
 STATUSES = ("disputed", "inferred", "reported", "verified")
 RANK = {name: i for i, name in enumerate(STATUSES)}
@@ -35,7 +50,7 @@ CLAIM_KEYS = {
     "kind", "subject", "predicate", "object", "valid_from", "valid_to", "recorded_at",
     "sources", "status", "backfilled", "derived_from", "attrs",
 }
-SOURCE_KEYS = {"url", "retrieved_at", "sha256", "hash_of"}
+SOURCE_KEYS = {"url", "retrieved_at", "sha256", "hash_of", "tier", "origin", "published"}
 SOURCE_REQUIRED = {"url", "retrieved_at", "sha256"}
 HASH_OF = ("page", "extract")
 SUPERSEDE_KEYS = {"kind", "claim_id", "at", "reason"}
@@ -82,6 +97,9 @@ class Source:
     retrieved_at: str
     sha256: str
     hash_of: str = "page"  # "page": the archived page itself. "extract": the table or text pulled out of it.
+    tier: str = ""         # what kind of document this is; empty means not graded
+    origin: str = ""       # who made the statement: two documents with one origin are one voice, not two
+    published: str = ""    # the date the document says it was published or last updated, YYYY-MM-DD
 
     def __post_init__(self) -> None:
         if self.hash_of not in HASH_OF:
@@ -89,11 +107,21 @@ class Source:
         if not (isinstance(self.url, str) and self.url.startswith("https://") and " " not in self.url and len(self.url) > 12):
             raise ValueError(f"source url must be an https address: {self.url!r}")
         check_stamp(self.retrieved_at, "source retrieved_at")
+        if self.tier and self.tier not in TIERS:
+            raise ValueError(f"source tier must be one of {list(TIERS)}")
+        if self.published:
+            check_date(self.published, "source published")
+        if not isinstance(self.origin, str) or len(self.origin) > 120:
+            raise ValueError("source origin must be short text")
         if not (isinstance(self.sha256, str) and _HEX64.match(self.sha256)):
             raise ValueError("source sha256 must be 64 lowercase hex characters (the hash of the archived page)")
 
     def to_dict(self) -> dict:
-        return {"url": self.url, "retrieved_at": self.retrieved_at, "sha256": self.sha256, "hash_of": self.hash_of}
+        out = {"url": self.url, "retrieved_at": self.retrieved_at, "sha256": self.sha256, "hash_of": self.hash_of}
+        for k in ("tier", "origin", "published"):
+            if getattr(self, k):
+                out[k] = getattr(self, k)
+        return out
 
     @classmethod
     def from_dict(cls, d: Any) -> "Source":
@@ -105,7 +133,8 @@ class Source:
         missing = SOURCE_REQUIRED - set(d)
         if missing:
             raise ValueError(f"source is missing: {sorted(missing)}")
-        return cls(d["url"], d["retrieved_at"], d["sha256"], d.get("hash_of", "page"))
+        return cls(d["url"], d["retrieved_at"], d["sha256"], d.get("hash_of", "page"),
+                   d.get("tier", ""), d.get("origin", ""), d.get("published", ""))
 
 
 @dataclass(frozen=True)

@@ -12,7 +12,8 @@ import time
 from .exposure import build as build_exposure, describe, history as exposure_history, jur_label, load_atlas, org_label, placed_by_vendor, placed_jurisdictions, unknown_text, vendors_in
 from .extract import scan
 from .findings import analyze
-from .render import _behind, render_html
+from .render import _behind, _fingerprint, render_html
+from .sovereignty import compute as compute_fingerprint
 from .store import Atlas, Node
 
 
@@ -47,14 +48,15 @@ def _map(args) -> int:
     print(report.findings[0].headline if report.findings else "No gaps found in what this repo says about where things run.")
     print(f"  {result.files_scanned} files read, first discovery in {first:.2f}s")
     out = args.out or f"{repo}.sovereign-map.html"
-    behind = ""
+    behind = fp_html = ""
     try:
         atlas = load_atlas()
+        fp_html = _fingerprint(compute_fingerprint(report, result.evidence, atlas, date.today().isoformat()))
         exp = build_exposure(vendors_in(result.evidence), atlas, date.today().isoformat(), placed_jurisdictions(report), placed_by_vendor(report))
         behind = _behind(tuple(describe(exp)), exp.lineage, exp.unknown, atlas.snapshot().id, exp.as_of)
     except (OSError, ValueError):
         behind = ""
-    page = render_html(report, repo, result.files_scanned, result.seconds, behind)
+    page = render_html(report, repo, result.files_scanned, result.seconds, behind, fp_html)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"  map written to {out}")
@@ -108,8 +110,109 @@ def _exposure(args) -> int:
         print(f"  {l}")
     if exp.unknown:
         print(f"  Not yet in the Atlas: {unknown_text(exp.unknown)}.")
-    print("  This records ownership, domicile and hosting. It does not say what any law requires.")
+    print("  This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires.")
     print(f"  AndMaverick Living Atlas, snapshot {snap.id}.")
+    return 0
+
+
+def _end(text: str) -> str:
+    return text if text.endswith(".") else text + "."
+
+
+def _resolve_org(atlas, query: str, as_of: str):
+    """An organization id, a Atlas name, or part of one. Returns (id, None) or (None, why)."""
+    from .exposure import NAMES
+    known = {o for c in atlas.true_at(as_of) for o in (c.subject, c.object) if o.startswith("org:")}
+    if query in known:
+        return query, None
+    q = query.lower()
+    hits = sorted(o for o in known if q in o.lower() or q in NAMES.get(o, "").lower())
+    if len(hits) > 1:
+        owned = {c.object for c in atlas.true_at(as_of, predicate="owns") if (c.attr("share") is None or c.attr("share") > 0.5)}
+        top = [h for h in hits if h not in owned]
+        hits = top if len(top) == 1 else hits
+    if len(hits) == 1:
+        return hits[0], None
+    return None, (f"no organization in the Atlas matches {query!r}" if not hits else f"{query!r} matches several: {', '.join(hits)}")
+
+
+def _sphere(args) -> int:
+    from .exposure import VENDOR_ORG
+    from .relations import sphere_of_repo, subsidiaries
+    if not os.path.isdir(args.path):
+        print(f"living-atlas: not a directory: {args.path}", file=sys.stderr)
+        return 2
+    atlas = load_atlas()
+    org, why = _resolve_org(atlas, args.org, args.as_of)
+    if not org:
+        print(f"living-atlas: {why}", file=sys.stderr)
+        return 2
+    result = scan(args.path)
+    names = vendors_in(result.evidence)
+    ties = sphere_of_repo(atlas, {n: VENDOR_ORG[n] for n in names if n in VENDOR_ORG}, org, args.as_of)
+    inside = sorted(subsidiaries(atlas, org, args.as_of) - {org})
+    snap = atlas.snapshot()
+    if args.json:
+        print(json.dumps({"org": org, "as_of": args.as_of, "snapshot": snap.id, "controls": inside,
+                          "ties": [{"vendor": t.vendor, "relationship": t.relationship, "note": t.note, "status": t.status,
+                                    "claim": t.claim[:12]} for t in ties]}, indent=2))
+        return 0
+    print(f"{org_label(org)} across this repository, as of {args.as_of}")
+    if inside:
+        print("  It controls: " + _end(", ".join(org_label(o) for o in inside)))
+    for t in ties:
+        note = t.note.replace(t.via, org_label(t.via)) if t.via else t.note
+        print(f"  {t.vendor}: {t.relationship}, {note}" + (f" ({t.status})" if t.status else ""))
+    if not ties:
+        print("  Nothing the Atlas documents ties this repository's providers to it.")
+    print(f"  AndMaverick Living Atlas, snapshot {snap.id}.")
+    return 0
+
+
+def _fingerprint_cmd(args) -> int:
+    if not os.path.isdir(args.path):
+        print(f"living-atlas: not a directory: {args.path}", file=sys.stderr)
+        return 2
+    atlas = load_atlas()
+    result = scan(args.path)
+    report = analyze(result.evidence)
+    fp = compute_fingerprint(report, result.evidence, atlas, args.as_of)
+    if args.json:
+        print(json.dumps({"as_of": fp.as_of, "method": fp.version, "providers": fp.providers, "ultimate_parents": fp.ultimate_parents,
+                          "jurisdictions": fp.jurisdictions,
+                          "dimensions": [{"name": d.label, "score": d.score, "arithmetic": d.why} for d in fp.dimensions]}, indent=2))
+        return 0
+    print(f"Sovereignty Fingerprint, method {fp.version}, as of {fp.as_of}")
+    for d in fp.dimensions:
+        print(f"  {d.label:<28}{(str(d.score) + '/100') if d.score is not None else 'not scorable':<14}{d.why}")
+    print(f"  Providers {fp.providers}   Ultimate parents {fp.ultimate_parents}   Jurisdictions {fp.jurisdictions}")
+    return 0
+
+
+def _coverage(args) -> int:
+    from .relations import relationships
+    atlas = load_atlas()
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "atlas", "targets.json")
+    targets = json.load(open(path, encoding="utf-8"))["targets"]
+    names = ("ownership", "governance", "infrastructure", "processing", "jurisdiction")
+    rows, filled = [], 0
+    for t in targets:
+        rel = relationships(atlas, t["org"], args.as_of)
+        have = tuple(bool(rel[n]) for n in names)
+        inherited = bool(t.get("product_of_org"))
+        if not inherited:
+            filled += sum(have)
+        rows.append((t["name"], t["category"], have, inherited))
+    if args.json:
+        print(json.dumps({"as_of": args.as_of, "cells_filled": filled, "cells": len(rows) * 5,
+                          "providers": [{"name": n, "category": c, **dict(zip(names, h))} for n, c, h, _ in rows]}, indent=2))
+        return 0
+    print(f"{'provider':<22}{'category':<15}" + "".join(f"{n[:5]:<7}" for n in names))
+    for n, c, h, inh in rows:
+        print(f"{n:<22}{c:<15}" + "".join(f"{('~' if inh else 'x') if x else '.':<7}" for x in h))
+    own = sum(1 for r in rows if not r[3])
+    print(f"{filled} of {own * 5} cells documented across {own} providers that are companies in their own right.")
+    print(f"{len(rows) - own} are products of a larger company and show ~ where only the parent is documented.")
     return 0
 
 
@@ -131,7 +234,19 @@ def main(argv=None) -> int:
     x.add_argument("--since", help="compare with this earlier date instead")
     x.add_argument("--atlas", help="a claims file to use instead of the one shipped")
     x.add_argument("--json", action="store_true")
+    sp = sub.add_parser("sphere", help="what one organization touches across a repository")
+    sp.add_argument("path"); sp.add_argument("org"); sp.add_argument("--as-of", default=date.today().isoformat()); sp.add_argument("--json", action="store_true")
+    fpc = sub.add_parser("fingerprint", help="the Sovereignty Fingerprint of a repository")
+    fpc.add_argument("path"); fpc.add_argument("--as-of", default=date.today().isoformat()); fpc.add_argument("--json", action="store_true")
+    cv = sub.add_parser("coverage", help="how deeply the first 50 providers are documented")
+    cv.add_argument("--as-of", default=date.today().isoformat()); cv.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
+    if args.cmd == "sphere":
+        return _sphere(args)
+    if args.cmd == "fingerprint":
+        return _fingerprint_cmd(args)
+    if args.cmd == "coverage":
+        return _coverage(args)
     if args.cmd == "map":
         return _map(args)
     if args.cmd == "exposure":

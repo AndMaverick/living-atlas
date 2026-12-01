@@ -38,7 +38,10 @@ NAMES = {
     "org:openai-foundation": "the OpenAI Foundation", "org:openai-group-pbc": "OpenAI Group PBC",
     "org:posthog-inc": "PostHog Inc.", "org:sentry": "Sentry", "org:cloudflare-inc": "Cloudflare, Inc.",
     "org:coreweave-inc": "CoreWeave, Inc.", "org:oracle-cloud-infrastructure": "Oracle Cloud Infrastructure",
-    "org:cerebras": "Cerebras",
+    "org:cerebras": "Cerebras", "org:snowflake-inc": "Snowflake, Inc.", "org:taskus-llc": "TaskUs, LLC", "org:salesforce": "Salesforce",
+    "org:pylon-labs": "Pylon Labs", "org:accenture-international-limited": "Accenture International Limited",
+    "org:fivetran-inc": "Fivetran, Inc.", "org:cinder-technologies-inc": "Cinder Technologies, Inc.",
+    "org:workos-inc": "WorkOS, Inc.", "org:merge-api-inc": "Merge API, Inc.", "org:cloudflare-ltd": "Cloudflare, Ltd.",
 }
 
 
@@ -74,6 +77,7 @@ class Vendor:
     stakes: tuple              # (owner, share or None, claim id) for direct owners
     domiciles: tuple           # (organization, jurisdiction, state, claim id) across the ownership chain
     hosts: tuple
+    processors: tuple = ()     # (organization, purpose, claim id): entities that handle this vendor's data
 
 
 @dataclass(frozen=True)
@@ -123,9 +127,7 @@ def _orgs_in(node: Node) -> set:
 
 def _hosts(atlas: Atlas, org: str, as_of: str) -> tuple:
     out = []
-    for c in atlas.true_at(as_of, predicate="subprocessor_of", subject=org):
-        if c.attr("role") != "hosting":
-            continue
+    for c in atlas.true_at(as_of, predicate="runs_on", subject=org):
         parents = tuple(ultimate_parents(atlas.chain(c.object, as_of)))
         jurs = tuple(x for x in (c.attr("jurs", "") or "").split(",") if x)
         out.append(Host(c.object, parents, jurs, c.attr("coverage", "stated"), c.id, c.status, c.attr("named_as", "")))
@@ -186,14 +188,18 @@ def build(vendor_names: Iterable, atlas: Atlas, as_of: Optional[str] = None, pla
             continue
         node = atlas.chain(org, as_of)
         hosts = _hosts(atlas, org, as_of)
-        anything = bool(node.owners or node.domiciles or hosts)
+        anything = bool(node.owners or node.domiciles or hosts or atlas.true_at(as_of, predicate="subprocessor_of", obj=org))
         orgs = _orgs_in(node)
         dom = tuple((c.subject, c.object.split(":", 1)[1], c.attr("state", ""), c.id) for c in _domicile_claims(atlas, orgs, as_of))
         if not anything:
             unknown.append(name)
             continue
-        vendors.append(Vendor(name, org, True, tuple(ultimate_parents(node)), _owner_stakes(node), dom, hosts))
+        procs = tuple(sorted((c.subject, c.attr("purpose", ""), c.id) for c in atlas.true_at(as_of, predicate="subprocessor_of", obj=org)))
+        vendors.append(Vendor(name, org, True, tuple(ultimate_parents(node)), _owner_stakes(node), dom, hosts, procs))
         _lineage(atlas, node, lineage)
+        for o in sorted(_orgs_in(node)):
+            for c in atlas.true_at(as_of, predicate="governs", obj=o):
+                lineage.append(f"{org_label(o)} is governed by {org_label(c.subject)} ({c.attr('basis', '').split(';')[0]}, {c.status}).")
 
     # Concentration: who stands behind more than one vendor, by owning it, hosting it or being it.
     members: dict = {}
@@ -284,6 +290,10 @@ def history(vendor_names: Iterable, atlas: Atlas, t1: str, t2: str, placed: Iter
     return tuple(out)
 
 
+def _end(text: str) -> str:
+    return text if text.endswith(".") else text + "."
+
+
 def unknown_text(unknown: tuple, limit: int = 8) -> str:
     if len(unknown) <= limit:
         return _list(list(unknown))
@@ -302,6 +312,11 @@ def describe(exp: Exposure) -> list:
         where = _list([jur_label(j) for j in here])
         owners = sorted({f"{org_label(o)} ({jur_label(j)}{', ' + st if st else ''})" for o, j, st, _ in elsewhere})
         lines.append(f"{v_name} lists {where} among its data locations. Its host, {org_label(host)}, has an ownership chain domiciled elsewhere: {_list(owners)}.")
+    for v in exp.vendors:
+        if v.processors:
+            first = [org_label(o) for o, _, _ in v.processors[:4]]
+            shown = (", ".join(first) + f" and {len(v.processors) - 4} more") if len(v.processors) > 4 else _list(first)
+            lines.append(_end(f"{v.name} documents {len(v.processors)} processors that handle its data, including {shown}"))
     for g in exp.groups:
         names = sorted({m[0] for m in g.members})
         rels = {m[0]: m[1] for m in g.members}

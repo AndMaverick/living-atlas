@@ -67,6 +67,19 @@ border-radius:8px;padding:7px 10px;overflow-x:auto;white-space:pre;color:#c9d6e4
 .sig{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12.5px;line-height:1.7}
 .sig code{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d6e4;word-break:break-all}
 .sig b{color:var(--text);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.fp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 10px}
+.fp div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fp b{display:block;font-size:clamp(24px,4vw,34px);line-height:1.1;font-weight:650}
+.fp b small{font-size:13px;color:var(--dim);font-weight:500}
+.fp span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.fp u{display:block;height:4px;border-radius:3px;background:var(--line);margin:8px 0 6px;overflow:hidden;text-decoration:none}
+.fp u i{display:block;height:100%;background:var(--cross)}
+.fp em{display:block;font-style:normal;font-size:12px;color:var(--dim);line-height:1.4}
+.fpc{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.fpc span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--dim)}
+.fpc b{color:var(--text);font-weight:650}
+@media (max-width:760px){.fp{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.fp{grid-template-columns:1fr}}
 .behind{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .behind p{margin:0 0 9px;color:var(--text)}
 .behind p.lin{color:var(--dim);font-size:14px;margin:0 0 5px}
@@ -241,6 +254,21 @@ def _sources() -> str:
     return "<br>".join(rows)
 
 
+def _fingerprint(fp) -> str:
+    cells = []
+    for d in fp.dimensions:
+        if d.score is None:
+            cells.append(f'<div><b><small>not scorable</small></b><span>{_e(d.label)}</span><u></u><em>{_e(d.why)}</em></div>')
+        else:
+            cells.append(f'<div><b>{d.score}<small>/100</small></b><span>{_e(d.label)}</span>'
+                         f'<u><i style="width:{d.score}%"></i></u><em>{_e(d.why)}</em></div>')
+    counts = (f'<div class="fpc"><span><b>{fp.providers}</b> providers</span><span><b>{fp.ultimate_parents}</b> ultimate parents</span>'
+              f'<span><b>{fp.jurisdictions}</b> jurisdictions</span></div>')
+    note = (f'<p class="why">Method {_e(fp.version)}, as of {_e(fp.as_of)}. Every score is plain arithmetic on what the repository states and what the '
+            f'Atlas documents, shown beside the score. A low ownership score can mean the Atlas has not researched a provider yet.</p>')
+    return f'<h2>Sovereignty fingerprint</h2>{counts}<div class="fp">{"".join(cells)}</div>{note}'
+
+
 def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: str) -> str:
     if not (lines or lineage or unknown):
         return ""
@@ -250,11 +278,11 @@ def _behind(lines: tuple, lineage: tuple, unknown: tuple, snapshot: str, as_of: 
         rows = "<p>Nothing the Atlas holds links these providers to a shared owner, host or jurisdiction.</p>"
     miss = f" Not yet in the Atlas: {unknown_text(unknown)}." if unknown else ""
     return (f"<h2>Who stands behind these providers</h2><div class=\"behind\">{rows}"
-            f'<p class="note">As of {_e(as_of)}.{_e(miss)} This records ownership, domicile and hosting. It does not say what any law requires. '
+            f'<p class="note">As of {_e(as_of)}.{_e(miss)} This records ownership, governance, infrastructure, processing and jurisdiction. It does not say what any law requires. '
             f"AndMaverick Living Atlas, snapshot {_e(snapshot)}.</p></div>")
 
 
-def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "") -> str:
+def render_html(report: Report, repo: str, files_scanned: int, seconds: float, behind: str = "", fingerprint: str = "") -> str:
     if report.findings:
         top = report.findings[0]
         title, lede = top.headline, top.detail
@@ -271,7 +299,7 @@ def render_html(report: Report, repo: str, files_scanned: int, seconds: float, b
         f'<span><i style="border-color:var(--stay)"></i>stays in the home country</span>'
         f'<span><i class="dash" style="border-color:var(--fog)"></i>repo does not say where</span>'
         f'<span><i style="border-color:var(--stay);border-top-style:dotted"></i>internal service</span></div></div>'
-        f"{behind}<h2>Everything found, ranked</h2>{_cards(report)}"
+        f"{fingerprint}{behind}<h2>Everything found, ranked</h2>{_cards(report)}"
         f'<div class="sig"><b>sovereign.map</b> by AndMaverick. Read only: the repository was read as text and nothing left this machine.<br>'
         f"Run fingerprint <code>{_e(report.fingerprint[:24])}</code><br>{_sources()}<br>"
         f"Map positions are the middle of a country, drawn for orientation. They are not data center locations.</div></div>"
