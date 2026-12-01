@@ -28,6 +28,9 @@ Built by `tools/build_release.py` from a reduced snapshot signed with the perman
 | Findings from the reduced snapshot match the full Atlas | Identical on the four fixture repositories, apart from the snapshot id |
 | The release key | Done. Generated on AndMaverick's computer, kept outside every repository. Backup is his to make. |
 | Cryptography | Uses the `cryptography` package for signing and verification. No custom cryptography in the product. |
+| First scheduled source review | Run once by hand on GitHub. 54 of 54 primary pages fetched, including SEC filings. See `docs/findings/primary-verification-2026-12-01.md`. |
+| Primary quotes confirmed | 50 of 268 quoted passages found in the primary words. No claim is re-anchored yet. |
+| Key backup | Encrypted backup in Drive and beside the key. Rotation and recovery in `docs/release/key-rotation.md`. |
 | Independent audit | Not done. The package was inspected by hand from the unzipped archive by the same author, which is not independent. |
 | SKILL.md and the listing copy | Drafted as plain product description. Not yet read or approved by AndMaverick. |
 | Licence | Proprietary, drafted in `release_template/LICENSE.txt`. Counsel review and the governing law are outstanding. A final release is refused until the governing law is set. |

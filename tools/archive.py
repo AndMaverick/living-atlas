@@ -45,7 +45,28 @@ class _Text(HTMLParser):
             self.parts.append(data)
 
 
+def _pdf_text(raw: bytes) -> str:
+    """Text of a PDF page set, or "" when no reader is available (the grade then says missing, not a guess)."""
+    try:
+        import io
+        from pypdf import PdfReader
+        return ba._norm(" ".join((pg.extract_text() or "") for pg in PdfReader(io.BytesIO(raw)).pages))
+    except Exception:
+        pass
+    try:
+        import subprocess
+        import tempfile
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+            f.write(raw)
+            f.flush()
+            return ba._norm(subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=120).stdout.decode("utf-8", "replace"))
+    except Exception:
+        return ""
+
+
 def to_text(raw: bytes) -> str:
+    if raw[:5] == b"%PDF-":
+        return _pdf_text(raw)
     p = _Text()
     p.feed(raw.decode("utf-8", "replace"))
     return ba._norm(" ".join(p.parts))

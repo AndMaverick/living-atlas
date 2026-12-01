@@ -290,3 +290,30 @@ def test_a_tampered_install_refuses_to_run(release, signed, tmp_path):
     run = subprocess.run([sys.executable, "-m", "living_atlas", "exposure", os.path.join(FIXTURES, "ai_startup")], cwd=root, env=_env(), capture_output=True, text=True)
     assert run.returncode == 2
     assert "has changed since the snapshot was signed" in run.stderr
+
+
+# --- the key backup -----------------------------------------------------------------------------------
+
+import key_backup as kb  # noqa: E402
+
+
+def test_a_key_backup_round_trips_and_hides_the_key(tmp_path):
+    keyfile = str(tmp_path / "k.key")
+    ss.keygen(keyfile)
+    plain = open(keyfile, "rb").read()
+    blob = kb.encrypt(plain, "a long enough passphrase")
+    assert b"PRIVATE KEY" not in blob and plain not in blob
+    assert kb.decrypt(blob, "a long enough passphrase") == plain
+    assert ss._raw_public(ss.load_key(keyfile))        # the original is untouched
+
+
+def test_a_key_backup_fails_closed(tmp_path):
+    blob = kb.encrypt(b"secret material", "a long enough passphrase")
+    with pytest.raises(SystemExit, match="wrong passphrase"):
+        kb.decrypt(blob, "a different long passphrase")
+    with pytest.raises(SystemExit, match="altered"):
+        kb.decrypt(blob[:-1] + bytes([blob[-1] ^ 1]), "a long enough passphrase")
+    with pytest.raises(SystemExit, match="not a key backup"):
+        kb.decrypt(b"nothing", "a long enough passphrase")
+    with pytest.raises(SystemExit, match="16 characters"):
+        kb.encrypt(b"x", "short")

@@ -213,3 +213,20 @@ def test_the_scheduled_review_archives_logs_and_survives_a_dead_site(tmp_path, m
     ok = next(r for r in lines if "error" not in r)
     assert ok["page_sha256"] and (tmp_path / (ok["extract"] + ".page")).exists()
     assert ok["extract"] not in sr.targets(datetime.date(2026, 12, 2))     # archived and not due, so not fetched again
+
+
+def test_archive_reads_text_out_of_a_pdf():
+    import archive as ar
+    body = b"BT /F1 12 Tf 72 720 Td (Amazon Web Services, Inc. Delaware) Tj ET"
+    objs = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+            b"<< /Length %d >>\nstream\n" % len(body) + body + b"\nendstream", b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offs = b"%PDF-1.4\n", []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)
+    assert ar.grade("Amazon Web Services, Inc. Delaware", ar.to_text(out)) == "exact"
+    assert ar.to_text(b"%PDF-1.4 not really a pdf") == ""
