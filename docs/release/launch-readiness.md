@@ -1,6 +1,6 @@
 # sovereign.map launch readiness, 2026-12-01
 
-Package: sovereign-map.zip, version 1.0.0-rc11, sha256 `4d7a07f0acdd9f0139af8c65f2145f1a15cfbb2d4f27dd7184a8ce3c1c16514b`.
+Package: sovereign-map.zip, version 1.0.0-rc11, sha256 `0a5e8b1fc5f0bab32b105b7a9507ffe93a046775ae2d7d556b35742dca7f9e40`.
 Snapshot: 2026-12-01-a590a3c4c1da, 140 claims, signed by release-2026-12 (key held on AndMaverick's MacBook, signed there).
 Standard: Level 4, against `acceptance-criteria.md`.
 
@@ -57,7 +57,7 @@ Of 148 claims reviewed: A 139, C 3, D 5, S 1, B 0. Shipped: 139 A and 1 S. The 1
 3. 218 of 268 saved quotations do not match the archived page text word for word, because the earlier extracts were summaries from a fetch tool. The grades were set from the archived pages, not the quotations. The quotations are not shipped. They have not been rebuilt.
 4. Fourteen claims carry reviewer flags: Stripe (scope, now checked), Upstash on Vercel (listed for the website), Datadog and Okta domicile (filings from fiscal 2020 and 2021), and six annual reports read from a third party mirror, not sec.gov.
 5. Research coverage is partial and reported as such: 49 of 200 relationship cells across 40 providers documented.
-6. The estate view reads each immediate subfolder as one repository and counts a provider per repository, not volume of data. Tested on Linux only. Python 3.11+ is enforced. macOS and Windows are untested.
+6. The estate view reads each immediate subfolder as one repository and counts a provider per repository, not volume of data. Python 3.11+ is enforced. Platforms: see the platform verification section.
 7. The scanner reads source, configuration and documentation by file type and does not read notebooks, `.vue`, `.bicep`, Makefiles, Gradle files or `go.mod`. It can misread a blocklist or text as a connection. Documented in SKILL.md.
 8. Google Cloud regions are not placed.
 
@@ -68,7 +68,6 @@ Of 148 claims reviewed: A 139, C 3, D 5, S 1, B 0. Shipped: 139 A and 1 S. The 1
 - Read more file types (notebooks, `.vue`, `.bicep`, Gradle, `go.mod`).
 - Rebuild quotations from primary text and archive the SEC copies of the six mirrored filings.
 - Human second read of the research record; first grade B claims.
-- macOS and Windows test passes.
 - Level 5 foundations already in place: bitemporal log, content hashed claims, evidence grades, scheduled weekly source review, private repo. Nothing was added toward Level 5 or 6 here.
 
 ## Decisions that need AndMaverick
@@ -102,3 +101,7 @@ Two headlines said more than the evidence does. The opening finding now reads "I
 ## Anthropic evidence restored (rc10)
 
 Anthropic's own sub-processor list was read first hand, archived with its hash, and the three Anthropic hosting claims were regraded from C (a third party, model written summary) to A. The page lists Amazon Web Services, Google Cloud Platform and Microsoft Azure as cloud infrastructure for all products, with no regions and no date. The snapshot grew from 137 to 140 claims and was signed again by release-2026-12 on the MacBook. The five listing images were re-rendered from the signed rc10 package. Gate result: tests 329 passed, acceptance 37 of 38, the open check being the governing law clause.
+
+## Platform verification (rc11)
+
+The full test suite, a build of the release package and a run of the shipped command line (map, card, portfolio on the bundled samples) passed on ubuntu, macOS and Windows runners, each on Python 3.11, 3.12 and 3.13 (nine of nine, GitHub hosted runners, workflow `platforms.yml`). The run found and fixed three real issues. The card module contained a line Python 3.11 cannot parse, so the card failed on 3.11 (Python 3.12 and later were unaffected). Finding locations used backslashes on Windows and now use forward slashes everywhere. A build tool wrote Windows line endings, which did not affect the product. Two test assumptions were also corrected (illegal folder characters on Windows, line ending conversion on checkout). This is verification on CI runners, not on a customer's machine: a corporate Windows image, a non English locale or an unusual Python install were not tested.

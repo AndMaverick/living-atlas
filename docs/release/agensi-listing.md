@@ -44,7 +44,7 @@ It is not legal or compliance advice and makes no statement about what any law r
 
 ## Requirements
 
-Python 3.11 or newer and one package, `cryptography`, installed once with `pip install -r requirements.txt`. Developed and tested on Linux. It is plain Python, so it is expected to run on macOS and Windows, but only Linux has been verified.
+Python 3.11 or newer and one package, `cryptography`, installed once with `pip install -r requirements.txt`. Tested on Linux, macOS and Windows with Python 3.11, 3.12 and 3.13.
 
 ## Install and first run
 
