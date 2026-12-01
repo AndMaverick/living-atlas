@@ -373,5 +373,21 @@
   "tier": "company_statement",
   "origin": "databricks:neon-announcement-2025-05-14",
   "published": "2025-05-14"
+ },
+ "coreweave_10k.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+  "retrieved_at": "2026-12-01T07:14:53Z",
+  "hash_of": "extract",
+  "sha256": "dc528fe7b23db2deaefe01dac49bae13665fee597aead63a33dc4e861586ac86",
+  "tier": "regulatory_filing",
+  "origin": "coreweave:fy2025-annual-report"
+ },
+ "alibaba_20f.txt": {
+  "url": "https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm",
+  "retrieved_at": "2026-12-01T07:14:53Z",
+  "hash_of": "extract",
+  "sha256": "6265efbac3be959ceaa02982d1ed072a2532a2102dd97c727f67410f1a9f3e36",
+  "tier": "regulatory_filing",
+  "origin": "alibaba:fy2026-annual-report"
  }
 }

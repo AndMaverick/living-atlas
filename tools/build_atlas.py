@@ -25,7 +25,7 @@ from living_atlas.store import Atlas  # noqa: E402
 
 SRC = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources")
 OUT = os.path.join(ROOT, "living_atlas", "data", "atlas", "claims.jsonl")
-RECORDED_AT = "2026-12-01T07:14:13Z"
+RECORDED_AT = "2026-12-01T07:15:11Z"
 TODAY = date(2026, 12, 1)  # the date freshness is measured from, fixed so the build is repeatable
 
 # Each entry: subject, predicate, object, valid_from, attrs, support=[(extract, [quotes])]
@@ -405,6 +405,15 @@ CLAIMS += [
     dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
          attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Generative AI services", "named_as": "OpenAI"},
          support=[("upstash_subprocessors", ['OpenAI | San Francisco, CA, US (address truncated) | Generative AI services'])]),
+]
+
+
+CLAIMS += [
+    _domicile("org:coreweave-inc", "coreweave_10k", ['"CoreWeave, Inc."', '"Delaware"', '"For the fiscal year ended December 31, 2025"'], "2025-12-31"),
+    dict(s="org:alibaba-group", p="domiciled_in", o="jur:KY", vf="2026-03-31",
+         attrs={"state": "Cayman Islands", "basis": "the annual report states that the company is incorporated in the Cayman Islands and calls it a Cayman Islands holding company; the fetch summary did not show a cover page jurisdiction line",
+                "specificity": 0.9, "spec_note": "read from the introduction and Item 3, not the cover page"},
+         support=[("alibaba_20f", ['a company incorporated in the Cayman Islands with limited liability on June 28, 1999', 'Alibaba Group Holding Limited is a Cayman Islands holding company'])]),
 ]
 
 

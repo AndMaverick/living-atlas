@@ -1,0 +1,27 @@
+{
+ "provider": "CoreWeave",
+ "org": "org:coreweave-inc",
+ "category": "cloud",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "public company; principal holders and board control not yet sourced from a proxy statement"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "CoreWeave operates its own data centers; whether it documents any third party infrastructure has not been read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "its sub-processor list was found but not yet read"
+  }
+ },
+ "unresolved": [
+  "Which data center operators and landlords CoreWeave relies on."
+ ]
+}

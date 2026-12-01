@@ -1,0 +1,12 @@
+source: https://www.sec.gov/Archives/edgar/data/0001577552/000119312526231755/baba-20260331.htm
+retrieved_at: 2026-12-01T07:14:53Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Registrant name (cover page):** "Alibaba Group Holding Limited"
+
+The document states that Alibaba Group Holding Limited was incorporated in the Cayman Islands in the conventions section: "a company incorporated in the Cayman Islands with limited liability on June 28, 1999."
+
+It also describes the company as "Alibaba Group Holding Limited is a Cayman Islands holding company," in the Item 3 discussion of the VIE structure.
+
+The cover page has no "Cayman Islands" line, and no "For the fiscal year ended March 31, 2026" line appears there. The cover page shows only a blank "For the transition period from to" line.

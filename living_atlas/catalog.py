@@ -54,7 +54,7 @@ COUNTRY_NAME = {
     "GB": "the United Kingdom", "IT": "Italy", "FR": "France", "ES": "Spain", "SE": "Sweden",
     "CH": "Switzerland", "IL": "Israel", "MX": "Mexico", "BH": "Bahrain", "AE": "the UAE", "BR": "Brazil",
     "AT": "Austria", "BE": "Belgium", "CL": "Chile", "DK": "Denmark", "NO": "Norway", "PL": "Poland",
-    "QA": "Qatar", "SA": "Saudi Arabia", "EU": "the EU",
+    "QA": "Qatar", "SA": "Saudi Arabia", "EU": "the EU", "KY": "the Cayman Islands", "NL": "the Netherlands", "CN": "China",
 }
 
 AWS_CODE = re.compile(r"\b(?:us|eu|ap|af|sa|ca|me|il|mx)-[a-z]+-\d[a-f]?\b")  # a trailing letter is an availability zone

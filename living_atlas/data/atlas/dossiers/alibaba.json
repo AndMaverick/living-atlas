@@ -1,0 +1,28 @@
+{
+ "provider": "Alibaba (Qwen and Alibaba Cloud)",
+ "org": "org:alibaba-group",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced; the annual report describes a Cayman Islands holding company with operations in China through contractual arrangements, not yet recorded as relationships"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced; the annual report describes a Cayman Islands holding company with operations in China through contractual arrangements, not yet recorded as relationships"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "no Alibaba Cloud sub-processor or hosting list has been read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "no sub-processor list has been read"
+  }
+ },
+ "unresolved": [
+  "How the contractual (VIE) structure described in Item 3 maps to ownership and governance relationships.",
+  "Which Alibaba entity contracts for Qwen and Alibaba Cloud outside China."
+ ]
+}
