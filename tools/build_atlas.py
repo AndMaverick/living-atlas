@@ -25,7 +25,7 @@ from living_atlas.store import Atlas  # noqa: E402
 
 SRC = os.path.join(ROOT, "living_atlas", "data", "atlas", "sources")
 OUT = os.path.join(ROOT, "living_atlas", "data", "atlas", "claims.jsonl")
-RECORDED_AT = "2026-12-01T07:11:58Z"
+RECORDED_AT = "2026-12-01T07:14:13Z"
 TODAY = date(2026, 12, 1)  # the date freshness is measured from, fixed so the build is repeatable
 
 # Each entry: subject, predicate, object, valid_from, attrs, support=[(extract, [quotes])]
@@ -333,6 +333,78 @@ CLAIMS += [
     dict(s="org:segment-io-inc", p="subprocessor_of", o="org:cohere-inc", vf="2026-12-01",
          attrs={"specificity": 0.85, "spec_note": PARTIAL, "purpose": "Event and Error Handling", "jurs": "US", "named_as": "Segment"},
          support=[("cohere_trustcenter", ['Segment', 'Event and Error Handling'])]),
+]
+
+
+OPT = "optional AI feature"
+CLAIMS += [
+    # Databricks
+    _runs_on("org:databricks-inc", AWS, "databricks_subprocessors", ['Amazon Web Services, Inc. | Cloud hosting | United States | Customer selected (Geo-based)'], "2026-06-09", "", 0.95,
+             "hosting location is selected by the customer", named_as="Amazon Web Services, Inc.", locations="customer-selected region", selectable="customer"),
+    _runs_on("org:databricks-inc", GOOG, "databricks_subprocessors", ['Google LLC | Cloud hosting | United States | Customer selected (Geo-based)'], "2026-06-09", "", 0.95,
+             "hosting location is selected by the customer", named_as="Google LLC", locations="customer-selected region", selectable="customer"),
+    _runs_on("org:databricks-inc", MSFT, "databricks_subprocessors", ['Microsoft Corporation | Cloud hosting | United States | Customer selected (Geo-based)'], "2026-06-09", "", 0.95,
+             "hosting location is selected by the customer", named_as="Microsoft Corporation", locations="customer-selected region", selectable="customer"),
+    _runs_on("org:databricks-inc", "org:oracle-corp", "databricks_subprocessors", ['Oracle Corporation | Cloud hosting | United States | Customer selected (Geo-based)'], "2026-06-09", "", 0.95,
+             "hosting location is selected by the customer", named_as="Oracle Corporation", locations="customer-selected region", selectable="customer"),
+    dict(s="org:anthropic", p="subprocessor_of", o="org:databricks-inc", vf="2026-06-09",
+         attrs={"purpose": "AI-backed services", "jurs": "US", "named_as": "Anthropic, PBC"},
+         support=[("databricks_subprocessors", ['Anthropic, PBC | AI-backed services | United States | Customer selected'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:databricks-inc", vf="2026-06-09",
+         attrs={"purpose": "AI-backed services", "jurs": "US", "named_as": "OpenAI, L.L.C.", "entity_note": "named as OpenAI, L.L.C.; the Atlas treats it as the OpenAI group on the strength of the name"},
+         support=[("databricks_subprocessors", ['OpenAI, L.L.C. | AI-backed services | United States | Customer selected'])]),
+    dict(s="org:twilio-inc", p="subprocessor_of", o="org:databricks-inc", vf="2026-06-09",
+         attrs={"purpose": "Customer messaging, including in-product and email", "jurs": "US", "named_as": "Twilio Inc."},
+         support=[("databricks_subprocessors", ['Twilio Inc. | Customer messaging, including in-product and email | United States'])]),
+    # xAI
+    _runs_on("org:x-ai", AWS, "xai_subprocessors", ['AWS | Cloud infrastructure | US'], "2026-12-01", "US", 0.9,
+             "the page names no publishing entity and carries no date", named_as="AWS"),
+    dict(s="org:cloudflare-inc", p="subprocessor_of", o="org:x-ai", vf="2026-12-01",
+         attrs={"specificity": 0.9, "spec_note": "the page names no publishing entity and carries no date", "purpose": "Content delivery", "jurs": "US", "named_as": "Cloudflare"},
+         support=[("xai_subprocessors", ['Cloudflare | Content delivery | US'])]),
+    # Grafana Labs
+    _runs_on("org:grafana-labs", "org:alphabet-inc", "grafana_subprocessors", ['Alphabet Inc., Google (GCP) | USA (Default)* | Infrastructure and cloud hosting'], "2026-12-01", "US", 0.85,
+             "default region is the United States and the customer may choose others; the fetch summary counts nine entries and shows eight", named_as="Alphabet Inc., Google (GCP)", coverage="partial", selectable="customer"),
+    _runs_on("org:grafana-labs", "org:amazon.com-inc", "grafana_subprocessors", ['Amazon.com Inc. (AWS) | USA (Default)* | Infrastructure and cloud hosting'], "2026-12-01", "US", 0.85,
+             "default region is the United States and the customer may choose others; the fetch summary counts nine entries and shows eight", named_as="Amazon.com Inc. (AWS)", coverage="partial", selectable="customer"),
+    _runs_on("org:grafana-labs", MSFT, "grafana_subprocessors", ['Microsoft Corporation (Azure) | USA (Default)* | Infrastructure and cloud hosting'], "2026-12-01", "US", 0.85,
+             "default region is the United States and the customer may choose others; the fetch summary counts nine entries and shows eight", named_as="Microsoft Corporation (Azure)", coverage="partial", selectable="customer"),
+    dict(s="org:anthropic", p="subprocessor_of", o="org:grafana-labs", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "optional feature only", "purpose": OPT, "jurs": "US", "named_as": "Anthropic", "optional": "true"},
+         support=[("grafana_subprocessors", ['Anthropic | USA (Default) | Optional AI feature'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:grafana-labs", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "optional feature only", "purpose": OPT, "jurs": "US", "named_as": "OpenAI", "optional": "true"},
+         support=[("grafana_subprocessors", ['OpenAI | USA (Default) | Optional AI feature'])]),
+    dict(s="org:twilio-inc", p="subprocessor_of", o="org:grafana-labs", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "listed as Twilio Inc. (Sendgrid)", "purpose": "Email and SaaS alerting", "jurs": "US", "named_as": "Twilio Inc. (Sendgrid)"},
+         support=[("grafana_subprocessors", ['Twilio Inc. (Sendgrid) | USA (Default) | Email and SaaS alerting'])]),
+    # Upstash
+    _runs_on("org:upstash-inc", AWS, "upstash_subprocessors", ['Amazon Web Services | Seattle, WA, US | Cloud provider'], "2026-12-01", "", 0.85,
+             "the page names no Upstash entity, gives no date and lists the provider as a cloud provider without saying which data is hosted", named_as="Amazon Web Services", coverage="partial"),
+    _runs_on("org:upstash-inc", GOOG, "upstash_subprocessors", ['Google | Mountain View, CA, US | G-Suite (email, calendar, office documents); web site analytics; cloud provider'], "2026-12-01", "", 0.75,
+             "listed only as Google, among several purposes; no date and no Upstash entity named", named_as="Google", coverage="partial"),
+    _runs_on("org:upstash-inc", CF, "upstash_subprocessors", ['Cloudflare, Inc. | San Francisco, CA, US | Generative AI services; cloud provider'], "2026-12-01", "", 0.85,
+             "the page names no Upstash entity, gives no date", named_as="Cloudflare, Inc.", coverage="partial"),
+    _runs_on("org:upstash-inc", "org:vercel-inc", "upstash_subprocessors", ['Vercel, Inc | Covina, CA, US | Website hosting'], "2026-12-01", "", 0.85,
+             "listed for website hosting; the page names no Upstash entity and no date", named_as="Vercel, Inc", coverage="partial"),
+    dict(s="org:auth0-llc", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Authentication/identity provider", "named_as": "Auth0"},
+         support=[("upstash_subprocessors", ['Auth0 | Bellevue, WA, US | Authentication/identity provider'])]),
+    dict(s="org:stripe", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Credit card payment", "named_as": "Stripe"},
+         support=[("upstash_subprocessors", ['Stripe | San Francisco (address garbled) | Credit card payment'])]),
+    dict(s="org:posthog-inc", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Customer analytics", "named_as": "Posthog, Inc."},
+         support=[("upstash_subprocessors", ['Posthog, Inc. | San Francisco, CA, US | Customer analytics'])]),
+    dict(s="org:clerk", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Authentication/identity provider", "named_as": "Clerk, Inc."},
+         support=[("upstash_subprocessors", ['Clerk, Inc. | San Francisco, CA, US | Authentication/identity provider'])]),
+    dict(s="org:anthropic", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Generative AI services", "named_as": "Anthropic"},
+         support=[("upstash_subprocessors", ['Anthropic | San Francisco, CA, US | Generative AI services'])]),
+    dict(s="org:openai-group-pbc", p="subprocessor_of", o="org:upstash-inc", vf="2026-12-01",
+         attrs={"specificity": 0.85, "spec_note": "the page names no Upstash entity and no date", "purpose": "Generative AI services", "named_as": "OpenAI"},
+         support=[("upstash_subprocessors", ['OpenAI | San Francisco, CA, US (address truncated) | Generative AI services'])]),
 ]
 
 

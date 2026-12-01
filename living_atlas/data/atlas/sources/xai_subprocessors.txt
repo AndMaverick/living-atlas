@@ -1,0 +1,23 @@
+source: https://x.ai/legal/subprocessor-list
+retrieved_at: 2026-12-01T07:13:39Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Page title:** "xAI Subprocessor List"
+
+**Publishing entity:** The page doesn't name a specific publisher. It refers to "xAI" and to the "xAI Data Processing Agreement."
+
+**Last updated:** No date appears on the page.
+
+**Subprocessors:**
+
+| Subprocessor | Purpose | Location |
+|---|---|---|
+| AWS | Cloud infrastructure | US |
+| xAI affiliates | Cloud Infrastructure | US |
+| Cloudflare | Content delivery | US |
+| xAI affiliates | Services and support | US |
+| Wiz | Services and support | US |
+| Chronosphere | Services and support | US |
+
+**Truncation:** The list doesn't appear cut off. The table closes normally, and the page ends with instructions to sign up for notifications or contact privacy+enterprise@x.ai.

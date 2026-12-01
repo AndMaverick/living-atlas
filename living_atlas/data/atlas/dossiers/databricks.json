@@ -1,0 +1,24 @@
+{
+ "provider": "Databricks",
+ "org": "org:databricks-inc",
+ "category": "data",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the sub-processor page lists 23 affiliates in as many countries but does not say where the parent is incorporated"
+  }
+ },
+ "unresolved": [
+  "Where Databricks, Inc. is incorporated.",
+  "Which affiliate contracts with customers in each region."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "Grafana Labs",
+ "org": "org:grafana-labs",
+ "category": "observability",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "incorporation not yet sourced"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "Palantir (Federal Cloud customers) and AlphaAI Technologies (Tavily) rows were not recorded"
+  }
+ },
+ "unresolved": [
+  "The fetch summary says nine entries and shows eight; the ninth was not seen.",
+  "The k6 and regional availability lists linked from the page."
+ ]
+}

@@ -83,7 +83,10 @@ def test_openai_shows_ownership_governance_and_infrastructure_separately():
     assert {r.other for r in rel["ownership"]} == {"org:microsoft-corp", "org:openai-foundation"}
     assert [r.other for r in rel["governance"]] == ["org:openai-foundation"]
     assert "org:microsoft-corp" in {r.other for r in rel["infrastructure"]}
-    assert len(rel["processing"]) == 10 and all(r.direction == "behind" for r in rel["processing"])
+    behind = [r for r in rel["processing"] if r.direction == "behind"]
+    under = {r.other for r in rel["processing"] if r.direction == "under"}
+    assert len(behind) == 10
+    assert {"org:databricks-inc", "org:grafana-labs", "org:upstash-inc"} <= under  # OpenAI is itself a processor for these
     assert "org:snowflake-inc" in {r.other for r in rel["processing"]}
 
 

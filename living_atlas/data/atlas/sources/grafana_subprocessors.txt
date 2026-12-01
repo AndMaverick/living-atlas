@@ -1,0 +1,23 @@
+source: https://grafana.com/legal/list-of-subprocessors/
+retrieved_at: 2026-12-01T07:13:39Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Page title:** "List of Subprocessors | Grafana Labs"
+
+**Last updated date:** None is shown. The only date is "Copyright 2026 © Grafana Labs" in the footer.
+
+**Cut off?** No. The table has nine entries and ends before the footnotes. The page also links to separate k6 subprocessors and regional availability pages, which are not included here.
+
+| Entity Name | Country | Purpose |
+|---|---|---|
+| AlphaAI Technologies (Tavily) | USA (Default) | Optional AI feature |
+| Alphabet Inc., Google (GCP) | USA (Default)* | Infrastructure and cloud hosting; optional AI feature |
+| Amazon.com Inc. (AWS) | USA (Default)* | Infrastructure and cloud hosting; optional AI feature |
+| Anthropic | USA (Default) | Optional AI feature |
+| Microsoft Corporation (Azure) | USA (Default)* | Infrastructure and cloud hosting |
+| OpenAI | USA (Default) | Optional AI feature |
+| Palantir Technologies Inc. | USA (Default) | Federal Cloud offering customers |
+| Twilio Inc. (Sendgrid) | USA (Default) | Email and SaaS alerting |
+
+**Footnote:** The asterisk (*) marks entries with other regions. The page says, "Additional regions such as EU are available." Customers can choose other regions, subject to availability.

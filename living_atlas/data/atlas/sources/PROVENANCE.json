@@ -326,10 +326,52 @@
  },
  "cohere_trustcenter.txt": {
   "url": "https://trustcenter.cohere.com",
-  "retrieved_at": "2026-12-01T07:11:18Z",
+  "retrieved_at": "2026-12-01T07:14:03Z",
   "hash_of": "extract",
-  "sha256": "b8ece0530f76a28c8a89b68e1eb65da6f3613dbd5c5deec60c2361998fb506a9",
+  "sha256": "7c3450563cd2917ce76b64417ceece913d7434cc1570f2d5be8cb42480cfafcb",
   "tier": "contractual_disclosure",
   "origin": "cohere:subprocessor-list"
+ },
+ "databricks_subprocessors.txt": {
+  "url": "https://www.databricks.com/subprocessors",
+  "retrieved_at": "2026-12-01T07:13:39Z",
+  "hash_of": "extract",
+  "sha256": "1d100ec2d98f7954f78e0326f14580ca185aebceeea5f7266d2d24bfae41c763",
+  "tier": "contractual_disclosure",
+  "origin": "databricks:subprocessor-list",
+  "published": "2026-06-09"
+ },
+ "xai_subprocessors.txt": {
+  "url": "https://x.ai/legal/subprocessor-list",
+  "retrieved_at": "2026-12-01T07:13:39Z",
+  "hash_of": "extract",
+  "sha256": "3fbf77a1dfeb41f522b200e7e163cfe344cc88eea5344976de2ed4e983434fd0",
+  "tier": "contractual_disclosure",
+  "origin": "xai:subprocessor-list"
+ },
+ "grafana_subprocessors.txt": {
+  "url": "https://grafana.com/legal/list-of-subprocessors/",
+  "retrieved_at": "2026-12-01T07:13:39Z",
+  "hash_of": "extract",
+  "sha256": "8ca6d00d54571639393cadd88b8f90d0d662052d0524981780bcee834afef4bc",
+  "tier": "contractual_disclosure",
+  "origin": "grafana:subprocessor-list"
+ },
+ "upstash_subprocessors.txt": {
+  "url": "https://upstash.com/trust/subprocessors.pdf",
+  "retrieved_at": "2026-12-01T07:13:39Z",
+  "hash_of": "extract",
+  "sha256": "ee05357dfd5f6f3d4a0dc81fb5e051a46698944f5198a9a4f5db3c094255cc00",
+  "tier": "contractual_disclosure",
+  "origin": "upstash:subprocessor-list"
+ },
+ "databricks_neon_announcement.txt": {
+  "url": "https://databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems",
+  "retrieved_at": "2026-12-01T07:13:19Z",
+  "hash_of": "extract",
+  "sha256": "e4f5b30826ed7c766bd8c5b0607e5c91ba8942ee42a85b718ce49c6ef886912a",
+  "tier": "company_statement",
+  "origin": "databricks:neon-announcement-2025-05-14",
+  "published": "2025-05-14"
  }
 }

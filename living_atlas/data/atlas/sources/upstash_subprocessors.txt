@@ -1,0 +1,49 @@
+source: https://upstash.com/trust/subprocessors.pdf
+retrieved_at: 2026-12-01T07:13:39Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Document title:** "Upstash Subcontractors" (the page heading; no formal document title is given)
+**Upstash entity name:** Not stated. The page refers only to "Upstash."
+**Dates:** None appear in the content.
+
+**Sub-processors (28 entries, exact names as listed):**
+
+| # | Entity name | Location (as listed) | Purpose |
+|---|---|---|---|
+| 1 | Intercom | San Francisco, CA, US | Web site analytics; CRM |
+| 2 | Google | Mountain View, CA, US | G-Suite (email, calendar, office documents); web site analytics; cloud provider |
+| 3 | Slack Technologies, Ltd. | Dublin, Ireland | Chat; notifications |
+| 4 | Notion | San Francisco, CA, US | Internal company documentation and communication |
+| 5 | OpsGenie | Mountain View, CA, US | Alerting |
+| 6 | StatusPage | Mountain View, CA, US | Monitoring |
+| 7 | Linear | San Francisco, CA, US | Internal issue tracking |
+| 8 | Amazon Web Services | Seattle, WA, US | Cloud provider |
+| 9 | Stripe | San Francisco (address garbled) | Credit card payment |
+| 10 | Auth0 | Bellevue, WA, US | Authentication/identity provider |
+| 11 | GitHub, Inc. | San Francisco, CA, US | Source code hosting |
+| 12 | Vercel, Inc | Covina, CA, US | Website hosting |
+| 13 | Mintlify | Not listed | Website hosting |
+| 14 | Humio | Aarhus, Denmark | Logging |
+| 15 | Posthog, Inc. | San Francisco, CA, US | Customer analytics |
+| 16 | Customer.io, Inc | Portland, Oregon, US | Customer relationship management |
+| 17 | Clerk, Inc. | San Francisco, CA, US | Authentication/identity provider |
+| 18 | Cloudflare, Inc. | San Francisco, CA, US | Generative AI services; cloud provider |
+| 19 | Supabase, Inc. | Singapore | Context7 database |
+| 20 | Plus Five Five, Inc. (Resend) | San Francisco, CA, US | Context7 email services |
+| 21 | Plain Not Just Tickets Ltd | Altrincham, Cheshire, UK | Context7 support service |
+| 22 | Anthropic | San Francisco, CA, US | Generative AI services |
+| 23 | OpenAI | San Francisco, CA, US (address truncated) | Generative AI services |
+| 24 | OpenCode | San Francisco, CA, US | Generative AI services |
+| 25 | Granola AI | London, UK | AI-powered note-taking |
+| 26 | OpenRouter, Inc | New York, NY, US | Generative AI services |
+| 27 | ClickHouse, Inc. | San Francisco, CA, US (no street address) | Analytics data storage |
+| 28 | ByDefault, Inc. | San Francisco, CA, US | AI traffic analytics |
+
+**Possible cut-off or incomplete content:**
+- **The list may be complete.** It ends with ByDefault, Inc., and no closing marker suggests more entries.
+- **OpenAI's address is truncated** ("Californi").
+- **Stripe's address is garbled** ("San Francisco, San Francisco.").
+- **Mintlify has no location listed.**
+- **ClickHouse has no street address.**
+- **The Context7 labels are ambiguous.** They appear to apply to Supabase, Plus Five Five (Resend), and Plain, but the page does not clearly link them.

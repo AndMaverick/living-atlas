@@ -1,0 +1,31 @@
+{
+ "provider": "Clerk",
+ "org": "org:clerk",
+ "category": "identity",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "the page points to a trust center that the fetch tool cannot read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "as for infrastructure"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "incorporation not yet sourced"
+  }
+ },
+ "unresolved": [
+  "Clerk's sub-processor list, published on its trust center."
+ ]
+}

@@ -1,0 +1,57 @@
+source: https://www.databricks.com/subprocessors
+retrieved_at: 2026-12-01T07:13:39Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Page title:** "Databricks Subprocessors | Databricks"
+
+**Last updated:** "Last Updated: June 9, 2026"
+
+**Third-party subprocessors (table)**
+
+| Entity Name | Purpose | Entity Country | Location of Processing |
+|---|---|---|---|
+| Amazon Web Services, Inc. | Cloud hosting | United States | Customer selected (Geo-based) |
+| Google LLC | Cloud hosting | United States | Customer selected (Geo-based) |
+| Microsoft Corporation | Cloud hosting | United States | Customer selected (Geo-based) |
+| Oracle Corporation | Cloud hosting | United States | Customer selected (Geo-based) |
+| Anthropic, PBC | AI-backed services | United States | Customer selected |
+| OpenAI, L.L.C. | AI-backed services | United States | Customer selected |
+| Twilio Inc. | Customer messaging, including in-product and email | United States | See subprocessor resources |
+| Atlassian Pty Ltd. | Customer support ticket handling | Australia | See subprocessor resources |
+| Microsoft Corporation | Customer support via Microsoft Teams | United States | See subprocessor resources |
+| salesforce.com, inc. | Customer support ticketing | United States | See subprocessor resources |
+| Slack Technologies, Inc. | Customer support | United States | See subprocessor resources |
+| SupportLogic, Inc. | Monitoring support ticket response quality | United States | See subprocessor resources |
+
+Processing locations may depend on the customer's selected region, end users' locations, the entity country, or the locations in each vendor's resources. Designated Services are processed geographically in line with the customer's selected region.
+
+**Databricks affiliates (list, not a table)**
+
+The page lists these as members of the Databricks Group that may act as subprocessors. Only Databricks Federal LLC has a stated purpose (technical and operational support for Databricks Services). The page gives no purpose or processing location for the others.
+
+- Databricks Federal LLC (United States)
+- Databricks B.V. (The Netherlands)
+- Databricks U.K. Limited (United Kingdom)
+- Databricks Australia Pty Ltd (Australia)
+- Databricks SARL (France)
+- Databricks GmBH (Germany)
+- Databricks Asiapac Unified Analytics Pte. Ltd. (Singapore)
+- Databricks Japan K.K. (Japan)
+- Databricks India Private Limited (India)
+- Databricks Canada ULC (Canada)
+- Databricks Italy S.r.l. (Italy)
+- Databricks Sweden AB (Sweden)
+- Databricks Switzerland GmbH (Switzerland)
+- Databricks Spain S.L. (Spain)
+- Databricks Korea LLC (South Korea)
+- Databricks New Zealand Limited (New Zealand)
+- Databricks Costa Rica SRL (Costa Rica)
+- Databricks doo Beograd (Serbia)
+- Databricks Brazil Ltda. (Brazil)
+- Databricks Arabia Ltd (Saudi Arabia)
+- Databricks Denmark Lps (Denmark)
+- Databricks Mexico S. de R.L. de C.V. (Mexico)
+- Databricks Israel Ltd (Israel)
+
+**Cut-off check:** The list does not appear truncated. The third-party table has 12 rows with its footnotes, the affiliates list ends at Databricks Israel Ltd, and the "Last Updated" line follows. The page's metadata shows a different modification timestamp (07/21/2026), but the visible date is June 9, 2026.

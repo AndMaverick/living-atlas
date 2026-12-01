@@ -1,0 +1,9 @@
+source: https://databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems
+retrieved_at: 2026-12-01T07:13:19Z
+note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
+prompt: 
+---
+**Headline:** "Databricks Agrees to Acquire Neon to Deliver Serverless Postgres for Developers + AI Agents"
+**Date:** "May 14, 2025"
+**What Databricks agreed to do:** "today announced its intent to acquire Neon, a leading serverless Postgres company."
+**Closing conditions:** "The proposed acquisition is subject to customary closing conditions, including any required regulatory clearances."

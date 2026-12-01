@@ -1,0 +1,27 @@
+{
+ "provider": "Upstash",
+ "org": "org:upstash-inc",
+ "category": "data",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the list names no Upstash entity"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "16 of the 28 listed entities were not recorded as claims; many are internal tools"
+  }
+ },
+ "unresolved": [
+  "Which Upstash entity the list belongs to."
+ ]
+}

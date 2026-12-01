@@ -1,0 +1,32 @@
+{
+ "provider": "Neon",
+ "org": "org:neon",
+ "category": "data",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "Databricks announced its intent to acquire Neon on 2025-05-14, subject to closing conditions; completion has not been sourced, so no ownership is recorded"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "infrastructure": {
+   "state": "gap",
+   "reason": "neon.com/subprocessors redirects to a Databricks page that lists no Neon entries; Neon's own list was not read"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "as for infrastructure"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "incorporation not yet sourced"
+  }
+ },
+ "unresolved": [
+  "Whether the Databricks acquisition of Neon completed, and on what date.",
+  "Whether Neon data is now processed under the Databricks sub-processor list."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "provider": "xAI",
+ "org": "org:x-ai",
+ "category": "model",
+ "researched": "2026-12-01",
+ "relationships": {
+  "ownership": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "governance": {
+   "state": "gap",
+   "reason": "owners and control not yet sourced"
+  },
+  "jurisdiction": {
+   "state": "gap",
+   "reason": "the page names no publishing entity"
+  },
+  "processing": {
+   "state": "gap",
+   "reason": "only the Cloudflare row was recorded; the remaining rows were not read as entities"
+  }
+ },
+ "unresolved": [
+  "Which entity publishes the list and contracts with customers.",
+  "What the two 'xAI affiliates' rows (cloud infrastructure, services and support) refer to, since affiliates are not named."
+ ]
+}

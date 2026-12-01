@@ -1,5 +1,5 @@
 source: https://trustcenter.cohere.com
-retrieved_at: 2026-12-01T07:11:18Z
+retrieved_at: 2026-12-01T07:14:03Z
 note: WebFetch answers a prompt about the page and returns a short summary with exact quotes. The text below is that answer as received. It is an extract, not the page.
 prompt: 
 ---
@@ -17,4 +17,4 @@ The sub-processor list is in the **Subprocessors** section. It shows **9 entries
 | 8 | Sendgrid | "Email Communications" | USA | None |
 | 9 | Vercel | "Web Application Hosting" | USA | None |
 
-**Status: possibly incomplete.** The section ends with a "View all" link to trustcenter.cohere.com/subprocessors, which is not included in the content provided. The full list may contain more entries. No list date appears in the content.
+**Status: possibly incomplete.** The section ends with a "View all" link to trustcenter.cohere.com/subprocessors, which is not included in the content provided. The full list may contain more entries. No list date appears in the content. The timestamps in the image URLs are file-signing parameters, not list dates, so I did not treat them as dates.
