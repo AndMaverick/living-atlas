@@ -1,6 +1,6 @@
 # Living Atlas
 
-Dated, sourced claims about who owns, operates and hosts AI infrastructure, with two clocks. Private. Not for publication.
+Dated, sourced claims about who owns, operates and hosts AI infrastructure, with two clocks. Proprietary. All rights reserved.
 
 ## The two clocks
 
@@ -47,3 +47,21 @@ Every fixture is synthetic. The tests check the bitemporal rules by hand, then c
 ## What is not here yet
 
 No real claim has been recorded. The first real claims come only from pages that were fetched, archived and reviewed. Nothing is filled in from memory.
+
+<!-- connected-work:start -->
+## Connected work
+
+Part of **Borders and language** in the AndMaverick body of work. Whose jurisdiction, whose script, whose data.
+
+**Read:**
+
+- [Your AI Has a Passport Problem](https://blog.andmaverick.com/your-ai-has-a-passport-problem)
+
+**Next to this:**
+
+- [sovereign.map](https://github.com/AndMaverick/sovereign.map). sovereign.map checks an architecture against your rules. living-atlas holds the dated, sourced ownership facts the rules depend on.
+
+**The problem area behind it:** working across borders. Built independently, with no employer or client material.
+
+[The whole map](https://github.com/AndMaverick/AndMaverick#how-it-connects)
+<!-- connected-work:end -->
